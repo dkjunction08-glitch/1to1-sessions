@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Isabella 1-to-1 Training</title>
+<style>:root{color-scheme:dark;
+  --bg:#07080A; --bg2:#0C0D11; --panel:#111218; --panel2:#171821; --line:#23252F; --line2:#2E3140;
+  --ink:#F3F1EA; --ink2:#B9B6C6; --mute:#7D7A8C;
+  --gold:#F5C542; --gold2:#FFD966; --goldDim:rgba(245,197,66,.14);
+  --pur:#A07BFF; --pur2:#C4ADFF; --purDim:rgba(160,123,255,.16);
+  --green:#34D399; --greenDim:rgba(52,211,153,.14); --red:#F87171; --amber:#FBBF24;
+  --SH:#FF9A3C; --DR:#A07BFF; --PA:#38BDF8; --DE:#F87171; --RB:#34D399; --FW:#FACC15;
+  --r:14px; --disp:'Bahnschrift','DIN Alternate','Segoe UI Semibold','Segoe UI',system-ui,sans-serif;
+  --body:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+body{min-height:100vh;background:
+  radial-gradient(900px 500px at 100% -10%,rgba(160,123,255,.14),transparent 60%),
+  radial-gradient(700px 420px at -10% 0%,rgba(245,197,66,.08),transparent 60%),var(--bg);background-attachment:fixed}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold)}
+.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+/* NAV */
+.nav{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:rgba(10,11,15,.85);backdrop-filter:blur(8px);display:flex;flex-direction:column;padding:18px 14px;gap:4px;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 6px 18px}
+.brand .mark{width:42px;height:42px;border-radius:12px;border:1.5px solid var(--gold);display:grid;place-items:center;box-shadow:0 0 0 4px var(--goldDim),0 0 24px rgba(160,123,255,.35)}
+.brand b{font-family:var(--disp);font-size:15px;letter-spacing:.06em;text-transform:uppercase;display:block}
+.brand small{color:var(--mute);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink2);font-weight:500;border:1px solid transparent}
+.nav button svg{width:18px;height:18px;flex:none;opacity:.85}
+.nav button:hover{background:var(--panel);color:var(--ink)}
+.nav button.on{background:linear-gradient(90deg,var(--purDim),transparent);border-color:var(--line2);color:var(--ink)}
+.nav button.on svg{color:var(--gold);opacity:1}
+.nav .sep{height:1px;background:var(--line);margin:10px 4px}
+.nav .next{margin-top:auto;border:1px solid var(--line2);border-radius:12px;padding:12px;background:var(--panel)}
+.nav .next small{color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.nav .next b{display:block;font-family:var(--disp);font-size:18px;color:var(--gold);margin:2px 0}
+.nav .next span{color:var(--ink2);font-size:12px}
+/* MAIN */
+main{padding:26px 34px 60px;min-width:0}
+.page{display:none;animation:fade .25s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--pur2);font-weight:600}
+h1{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:.02em;margin:4px 0 0;text-transform:uppercase}
+h1 .o{color:transparent;-webkit-text-stroke:1.2px var(--gold)}
+h2{font-family:var(--disp);font-size:17px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px;font-weight:600}
+h3{font-size:14px;margin:0 0 6px}
+.sub{color:var(--ink2);margin:6px 0 0;max-width:720px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;min-width:0}
+.card.glow{box-shadow:0 0 0 1px rgba(160,123,255,.18),0 18px 50px -20px rgba(160,123,255,.35)}
+.card .ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.card .ch h2{margin:0}
+.muted{color:var(--mute)} .ink2{color:var(--ink2)} .small{font-size:12px}
+/* HERO */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:20px;padding:28px 30px;background:
+ linear-gradient(120deg,rgba(160,123,255,.18),rgba(7,8,10,0) 55%),linear-gradient(180deg,#12121A,#0B0B10);margin-bottom:18px}
+.hero:after{content:"";position:absolute;right:-60px;top:-80px;width:360px;height:360px;border-radius:50%;border:1.5px solid rgba(245,197,66,.25);box-shadow:inset 0 0 0 30px rgba(245,197,66,.03)}
+.hero .big{font-family:var(--disp);font-size:52px;line-height:.95;text-transform:uppercase;font-weight:700;margin:6px 0 10px;letter-spacing:.01em}
+.hero .big .o{color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);font-size:12px;color:var(--ink2);white-space:nowrap}
+.pill b{color:var(--ink)}
+.pill.gold{border-color:rgba(245,197,66,.45);color:var(--gold2);background:var(--goldDim)}
+.pill.pur{border-color:rgba(160,123,255,.45);color:var(--pur2);background:var(--purDim)}
+.pill.green{border-color:rgba(52,211,153,.4);color:var(--green);background:var(--greenDim)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+/* KPI */
+.kpi{padding:16px 18px}
+.kpi small{display:block;color:var(--mute);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.kpi b{display:block;font-family:var(--disp);font-size:32px;font-weight:700;margin-top:4px;letter-spacing:.01em}
+.kpi span{color:var(--ink2);font-size:12px}
+/* BUTTONS */
+.btn{cursor:pointer;border:1px solid var(--line2);background:var(--panel2);padding:8px 14px;border-radius:10px;font-weight:600;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--pur);background:#1C1B28}
+.btn.pri{background:var(--gold);color:#16130A;border-color:var(--gold)}
+.btn.pri:hover{background:var(--gold2)}
+.btn.pur{background:var(--pur);border-color:var(--pur);color:#0E0A1C}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px;font-size:12px;border-radius:8px}
+.btn.icon{padding:6px 8px}
+.btn.danger:hover{border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{background:#0C0D12;border:1px solid var(--line2);border-radius:10px;padding:8px 11px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--pur);box-shadow:0 0 0 3px var(--purDim)}
+textarea{width:100%;resize:vertical;min-height:64px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--ink2)}
+label.f > span{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--mute)}
+/* CHIPS */
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{cursor:pointer;border:1px solid var(--line2);background:transparent;border-radius:99px;padding:5px 12px;font-size:12px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px}
+.chip:hover{color:var(--ink);border-color:var(--mute)}
+.chip.on{background:var(--goldDim);border-color:rgba(245,197,66,.6);color:var(--gold2)}
+.chip .n{opacity:.65;font-size:11px}
+.bchip{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px;border:1px solid}
+/* LIBRARY */
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.dcard{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 14px 12px 18px;position:relative;overflow:hidden;transition:.15s;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.dcard:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.dcard:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:0 12px 30px -16px var(--c)}
+.dcard h3{font-size:15px;margin:0;font-weight:650}
+.dcard p{margin:0;color:var(--ink2);font-size:12.5px;flex:1}
+.dcard .meta{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--mute);flex-wrap:wrap}
+.lv{display:inline-flex;gap:2px}.lv i{width:6px;height:6px;border-radius:2px;background:var(--line2)}.lv i.f{background:var(--gold)}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:6px;border:1px solid var(--line2);color:var(--ink2)}
+.tag.w{border-color:rgba(52,211,153,.45);color:var(--green)}
+.tag.t{border-color:rgba(245,197,66,.45);color:var(--gold2)}
+.tag.m{border-color:rgba(160,123,255,.5);color:var(--pur2)}
+.fav{position:absolute;right:10px;top:10px;color:var(--gold);font-size:14px}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(3,3,6,.72);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:40px 16px;overflow:auto}
+.modal.on{display:flex}
+.mbox{width:min(920px,100%);background:linear-gradient(180deg,#15151E,#0F1015);border:1px solid var(--line2);border-radius:18px;padding:22px 24px;position:relative;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.mbox .x{position:absolute;right:14px;top:14px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px}
+.dgrid ol,.dgrid ul{margin:6px 0 14px;padding-left:20px;color:var(--ink2)}
+.dgrid li{margin:4px 0}
+.dgrid h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:12px 0 4px}
+.court{width:100%;border-radius:12px;border:1px solid var(--line);background:#0B0C10;display:block}
+/* PLANNER */
+.tl{display:flex;height:40px;border-radius:10px;overflow:hidden;border:1px solid var(--line2);background:#0B0C10}
+.tl div{height:100%;display:block;line-height:40px;padding:0 6px;font-size:11px;font-weight:700;color:#0B0B0F;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-right:2px solid #0B0C10;min-width:0}
+.tl .rest{background:repeating-linear-gradient(45deg,#1b1c24 0 6px,#14151b 6px 12px);color:var(--mute)}
+.tlscale{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.items{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.item{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:start;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 12px 12px 14px;position:relative}
+.item:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--c)}
+.item .time{font-family:var(--disp);font-size:15px;color:var(--gold2)}
+.item .time small{display:block;color:var(--mute);font-family:var(--body);font-size:11px}
+.item .nm{font-weight:650;font-size:14.5px;cursor:pointer}
+.item .nm:hover{color:var(--gold2)}
+.item .flds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.item .flds input{width:100%}
+.item .ctl{display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+.stepper button{all:unset;cursor:pointer;padding:4px 9px;color:var(--ink2)}
+.stepper button:hover{background:var(--panel2);color:var(--ink)}
+.stepper b{min-width:42px;text-align:center;font-size:12px}
+.empty{border:1px dashed var(--line2);border-radius:12px;padding:26px;text-align:center;color:var(--mute)}
+/* TIMER */
+.clock{font-family:var(--disp);font-size:96px;line-height:1;font-weight:700;text-align:center;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:10px 0}
+.clock.live{color:var(--gold)}
+.clock.done{color:var(--green)}
+.tally{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bigbtn{cursor:pointer;border-radius:16px;padding:26px 10px;font-family:var(--disp);font-size:26px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.bigbtn.make{background:rgba(52,211,153,.12);border-color:var(--green);color:var(--green)}
+.bigbtn.miss{background:rgba(248,113,113,.10);border-color:var(--red);color:var(--red)}
+.bigbtn.plus{background:var(--goldDim);border-color:var(--gold);color:var(--gold2);grid-column:1/-1}
+.bigbtn:active{transform:scale(.98)}
+.score{display:flex;justify-content:center;gap:28px;margin:6px 0 16px}
+.score div{text-align:center}.score b{display:block;font-family:var(--disp);font-size:34px}.score small{color:var(--mute);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
+/* TABLES */
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:left;font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:#1B1C25;overflow:hidden;min-width:60px}
+.bar i{display:block;height:100%;border-radius:4px}
+/* SKILLS */
+.sk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.sk:last-child{border-bottom:none}
+.sk .lvl{display:flex;gap:3px;cursor:pointer}
+.sk .lvl i{width:18px;height:8px;border-radius:3px;background:#1E1F29;border:1px solid var(--line2)}
+.sk .lvl i.f{background:var(--c);border-color:var(--c)}
+.sk .lab{font-size:11px;color:var(--mute);width:84px;text-align:right}
+/* CHART */
+.chart{position:relative}
+.chart svg{display:block;width:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#1A1A24;border:1px solid var(--line2);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .1s;z-index:5;transform:translate(-50%,-110%)}
+.tip b{color:var(--ink)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:8px}
+/* RUN MODE */
+.run{border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:22px;background:linear-gradient(160deg,rgba(245,197,66,.07),rgba(160,123,255,.07))}
+.run .now{font-family:var(--disp);font-size:30px;text-transform:uppercase;margin:4px 0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#1B1A26;border:1px solid var(--pur);padding:10px 16px;border-radius:12px;opacity:0;transition:.25s;z-index:99;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{color:var(--mute);font-size:11px;margin-top:40px;text-align:center}
+.note{border-left:3px solid var(--pur);background:var(--purDim);padding:10px 14px;border-radius:0 10px 10px 0;color:var(--ink2);font-size:13px}
+.sess{display:grid;grid-template-columns:70px 1fr auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.sess:hover{background:rgba(255,255,255,.02)}
+.sess .d{font-family:var(--disp);text-align:center;border:1px solid var(--line2);border-radius:10px;padding:6px 0}
+.sess .d b{display:block;font-size:22px;line-height:1}.sess .d small{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.minibars{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:6px;gap:2px}
+.minibars i{display:block;height:100%}
+.spots circle{cursor:pointer}
+@media (max-width:1100px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12,.dgrid{grid-template-columns:minmax(0,1fr)}}
+.topbar,.scrim{display:none}
+@media (max-width:760px){
+ .app{display:block}
+ /* top bar with menu button */
+ .topbar{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;top:0;z-index:40;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:rgba(9,10,13,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+ .menubtn{all:unset;cursor:pointer;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line2);background:var(--panel)}
+ .menubtn:active{background:var(--panel2)}
+ .menubtn svg{width:24px;height:24px;color:var(--gold)}
+ .tbtitle{flex:1;min-width:0}
+ .tbtitle b{display:block;font-family:var(--disp);text-transform:uppercase;letter-spacing:.06em;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tbtitle small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden}
+ /* slide-out menu */
+ .nav{position:fixed;top:0;left:0;bottom:0;height:auto;width:min(86vw,320px);z-index:60;transform:translateX(-105%);transition:transform .22s ease;flex-direction:column;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(18px + env(safe-area-inset-bottom,0px));border-right:1px solid var(--line2);background:#0B0C10;box-shadow:20px 0 60px rgba(0,0,0,.6)}
+ .nav.open{transform:none}
+ .nav .brand,.nav .sep,.nav .next{display:flex}.nav .next{display:block;margin-top:14px}
+ .nav .sync{display:flex}
+ .nav button{padding:14px 14px;font-size:16px;min-height:52px}
+ .nav button svg{width:21px;height:21px}
+ .scrim{display:block;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .2s}
+ .scrim.on{opacity:1;pointer-events:auto}
+ body.locked{overflow:hidden}
+ main{padding:calc(76px + env(safe-area-inset-top,0px)) 14px 60px}
+ /* layout */
+ .g2,.g3,.g21,.g12,.dgrid{grid-template-columns:minmax(0,1fr)}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .grid{gap:12px}
+ .card{padding:14px}
+ .kpi{padding:12px 14px}.kpi b{font-size:24px}.kpi span{font-size:11.5px}
+ h1{font-size:26px}
+ .ph{margin-bottom:14px}
+ .ph>.row{width:100%}
+ .hero{padding:18px 16px;border-radius:16px}
+ .hero .big{font-size:32px;margin:4px 0 10px}
+ .hero:after{display:none}
+ .hero .row .btn{flex:1 1 auto;justify-content:center}
+ .btn{padding:10px 14px;min-height:42px}
+ .btn.sm{min-height:34px}
+ input[type=text],input[type=number],input[type=date],input[type=time],input[type=search],select,textarea{font-size:16px;padding:10px 12px}
+ .clock{font-size:64px}
+ .bigbtn{padding:22px 8px;font-size:22px}
+ .item{grid-template-columns:minmax(0,1fr);padding:12px}.item .ctl{flex-direction:row;align-items:center;justify-content:space-between}
+ .item .flds{grid-template-columns:minmax(0,1fr)}
+ .item .time{display:flex;gap:8px;align-items:baseline}
+ .tl{height:30px}.tl div{font-size:0;padding:0}
+ #p-timed .g12>.card:first-child{order:2}
+ #p-timed .g12>.card:first-child>div:last-child{max-height:320px!important}
+ .lib{grid-template-columns:minmax(0,1fr)}
+ .dcard{min-height:0}
+ .hm{display:none}
+ .sess{grid-template-columns:56px minmax(0,1fr) auto}
+ /* full-screen sheets on phone */
+ .modal{padding:0;align-items:stretch}
+ .mbox{border-radius:0;min-height:100%;padding:calc(56px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px));border:0}
+ .mbox .x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:3;width:44px;height:44px;justify-content:center;font-size:16px}
+ .mbox h1{font-size:24px!important}
+ .run{padding:14px;border-radius:14px}
+ .run .now{font-size:22px}
+ .score{gap:18px}.score b{font-size:28px}
+ .tscroll{overflow-x:auto}
+}
+@media print{
+ body{background:#fff;color:#000}
+ .nav,.noprint,.toast,footer{display:none!important}
+ .app{display:block}main{padding:0}
+ .page{display:none!important}.page.print{display:block!important}
+ .card,.item{background:#fff;border-color:#ccc;color:#000;box-shadow:none}
+ input,textarea{border:none;background:transparent;color:#000}
+ .item .time{color:#000}
+}
+
+.sync{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--ink2);padding:0 8px 14px;margin-top:-8px}
+.ask{position:fixed;inset:0;z-index:80;background:rgba(3,3,6,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.ask.on{display:flex}
+.askbox{width:min(420px,100%);background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:20px 22px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.btn.dangerfill{background:var(--red);border-color:var(--red);color:#1a0808}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><button class="menubtn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="tbtitle"><b id="tbTitle">Overview</b><small id="tbSync"><i class="dot" style="background:#7D7A8C"></i><span id="tbNext">Isabella 1-to-1</span></small></div></header>
+<div class="scrim" id="scrim"></div>
+<div class="app">
+<nav class="nav" id="nav">
+  <div class="brand">
+    <div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.2 5.2c3.6 3.2 3.6 10.4 0 13.6M18.8 5.2c-3.6 3.2-3.6 10.4 0 13.6"/></svg></div>
+    <div><b id="brandName">Isabella</b><small>1-to-1 Training</small></div>
+  </div>
+  <div class="sync" id="syncPill"><i class="dot" style="background:#7D7A8C"></i>Saved on this device</div>
+  <button data-p="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</button>
+  <button data-p="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg>Session planner</button>
+  <button data-p="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Session log</button>
+  <button data-p="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>Drill library</button>
+  <button data-p="timed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Timed drills</button>
+  <button data-p="shooting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>Shooting accuracy</button>
+  <button data-p="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Skills tracker</button>
+  <div class="sep"></div>
+  <button data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Player &amp; data</button>
+  <div class="next" id="navNext"></div>
+</nav>
+<main>
+  <section class="page on" id="p-home"></section>
+  <section class="page" id="p-plan"></section>
+  <section class="page" id="p-sessions"></section>
+  <section class="page" id="p-library"></section>
+  <section class="page" id="p-timed"></section>
+  <section class="page" id="p-shooting"></section>
+  <section class="page" id="p-skills"></section>
+  <section class="page" id="p-settings"></section>
+  <footer>Isabella 1-to-1 Training · saved in this browser (IndexedDB) · back up from Player &amp; data · Build 01 Oct 2026 09:49</footer>
+</main>
+</div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>'use strict';
+/* ================= CORE ================= */
+const BLOCKS={
+ SH:{n:'Shooting',full:'Shooting & finishing',hex:'#FF9A3C'},
+ DR:{n:'Dribbling',full:'Dribbling & ball handling',hex:'#A07BFF'},
+ PA:{n:'Passing',full:'Passing & catching',hex:'#38BDF8'},
+ DE:{n:'Defence',full:'Defence',hex:'#F87171'},
+ RB:{n:'Rebounding',full:'Rebounding',hex:'#34D399'},
+ FW:{n:'Footwork',full:'Footwork & movement',hex:'#FACC15'}
+};
+const BK=Object.keys(BLOCKS);
+const SOURCES={
+ usab:['USA Basketball Youth Development Guidebook','https://cdn1.sportngin.com/attachments/document/0095/3630/200.30_16.3.24_USA_BASKETBALL_YOUTH_DEVELOPMENT_GUIDEBOOK.pdf'],
+ bb:['Breakthrough Basketball','https://www.breakthroughbasketball.com/fundamentals/shooting-drills'],
+ psb:['Pro Skills Basketball - 1-hand form shooting','https://proskillsbasketball.com/how-to-1-hand-form-shoot/'],
+ cc:["Coach's Clipboard - footwork",'https://www.coachesclipboard.net/FootworkDrill.html'],
+ th:['Teach Hoops - youth rebounding','https://teachhoops.com/3-youth-basketball-rebounding-drills/'],
+ dp:["David's combine drill",'']
+};
+const LEVELS=['Foundation','Developing','Advanced'];
+const DRILLS=[];
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function X(b,n,lv,min,eq,aim,set,steps,cues,prog,reg,o){DRILLS.push(Object.assign({id:slug(n),b,n,lv,min,eq,aim,set,steps,cues,prog,reg},o||{}));}
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD=s=>{const d=pd(s);return DOW[d.getDay()]+' '+d.getDate()+' '+MON[d.getMonth()]};
+const fmtDY=s=>{const d=pd(s);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()};
+const pct=(m,a)=>a?Math.round(m/a*100):null;
+const addMin=(hhmm,m)=>{let [h,mi]=hhmm.split(':').map(Number);let t=h*60+mi+m;return pad(Math.floor(t/60)%24)+':'+pad(t%60)};
+const minsBetween=(a,b)=>{const f=s=>{const[h,m]=s.split(':').map(Number);return h*60+m};return f(b)-f(a)};
+
+/* ---------- STATE & STORAGE ---------- */
+const SKILLS={
+ SH:['One-hand form','Guide hand (no push)','Balance & set-up','Follow-through','Free throw routine','Catch & shoot footwork','Pull-up off the dribble','Right-hand layup','Left-hand layup','Reverse layup','Power layup (2 feet)','Bank shot'],
+ DR:['Right-hand control','Left-hand control','Eyes up','Crossover','Between the legs','Behind the back','Speed dribble','Change of pace / hesitation','Out dribble (push out)','Retreat dribble','Spin move'],
+ PA:['Chest pass','Bounce pass','Overhead pass','One-hand push pass','Ready hands & catching','Pass fake','Outlet pass','Passing on the move'],
+ DE:['Stance','Slides (no crossing)','Closeout','Swing / drop step','Stay in front','Contest without fouling','Active hands'],
+ RB:['Catch high & chin it','Box out','Pursuit / predict the miss','Pivot & outlet','Putback','Offensive rebounding'],
+ FW:['Jump stop','Stride stop (1-2)','Front pivot','Reverse pivot','Triple threat','Jab step','Soft landings','Agility & coordination']
+};
+const SKLV=['Not started','Introduced','Practising','Consistent','Game-ready'];
+const SEEDSK={'SH|One-hand form':2,'SH|Balance & set-up':2,'SH|Follow-through':2,'SH|Guide hand (no push)':1,'SH|Catch & shoot footwork':2,'SH|Pull-up off the dribble':2,'SH|Right-hand layup':2,'SH|Left-hand layup':2,'SH|Reverse layup':2,'DR|Out dribble (push out)':2,'DR|Retreat dribble':2,'DR|Right-hand control':2,'FW|Triple threat':1};
+const WORKED=['Shooting form','Shooting off the catch','Shooting off the dribble','Stationary shooting','Out dribbles','Retreat dribbles','Attacking the rim','Right-hand layups','Left-hand layups','Reverse layups'];
+function defState(){return{v:1,
+ player:{name:'Isabella',age:8,team:'Bedford Thunder · U12 Girls',focus:'Shooting form',goals:'Groove a repeatable one-hand shooting form, then carry it into catch-and-shoot and off-the-dribble shots without losing it.',days:[1,4],start:'06:30',end:'07:30',worked:WORKED.slice()},
+ sessions:[],shots:[],timed:[],drillNotes:{},favs:{},custom:[],skills:Object.assign({},SEEDSK),cur:null,created:today()}}
+let S=defState();
+const DB={db:null,
+ open(){return new Promise(res=>{try{const r=indexedDB.open('IsabellaOneToOne',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{this.db=r.result;res(true)};r.onerror=()=>res(false)}catch(e){res(false)}})},
+ get(k){return new Promise(res=>{if(!this.db){try{res(JSON.parse(localStorage.getItem('iso_'+k)))}catch(e){res(null)}return}const t=this.db.transaction('kv').objectStore('kv').get(k);t.onsuccess=()=>res(t.result);t.onerror=()=>res(null)})},
+ set(k,v){return new Promise(res=>{if(!this.db){try{localStorage.setItem('iso_'+k,JSON.stringify(v));res(true)}catch(e){res(false)}return}const t=this.db.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>res(false)})}
+};
+let saveT=null;
+function save(){clearTimeout(saveT);saveT=setTimeout(async()=>{saveT=null;const ok=await DB.set('state',JSON.parse(JSON.stringify(S)));if(typeof cloudQueue==='function'&&CLOUD.db){cloudQueue()}else if(!ok)toast('Could not save - browser storage blocked');if(typeof afterSave==='function')afterSave()},400)}
+async function load(){await DB.open();const d=await DB.get('state');if(d&&d.v){S=Object.assign(defState(),d);S.player=Object.assign(defState().player,d.player||{})}}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- DRILL HELPERS ---------- */
+const allDrills=()=>DRILLS.concat(S.custom||[]);
+const drill=id=>allDrills().find(d=>d.id===id);
+const lvDots=l=>'<span class="lv" title="'+LEVELS[l-1]+'">'+[1,2,3].map(i=>'<i class="'+(i<=l?'f':'')+'"></i>').join('')+'</span>';
+const bchip=b=>'<span class="bchip" style="color:'+BLOCKS[b].hex+';border-color:'+BLOCKS[b].hex+'55;background:'+BLOCKS[b].hex+'14">'+BLOCKS[b].n+'</span>';
+function shotType(d){const n=d.n;
+ if(/Free Throw/i.test(n))return'Free throw';
+ if(/Right-Hand Layup/i.test(n))return'Layup (R)';
+ if(/Left-Hand Layup/i.test(n))return'Layup (L)';
+ if(/Reverse/i.test(n))return'Reverse layup';
+ if(/Layup|Mikan|Attack|Euro/i.test(n))return'Layups (mixed)';
+ if(/Bank|Block Shots/i.test(n))return'Bank shot';
+ if(/Pull-Up|Dribble|Hesitation/i.test(n))return'Off the dribble';
+ if(/Catch|Self-Pass|Dip/i.test(n))return'Catch & shoot';
+ if(/Form|Flick|BEEF|Guide|Wall|Arc/i.test(n))return'Form shooting';
+ return'Stationary';}
+const SHOTTYPES=['Form shooting','Stationary','Catch & shoot','Off the dribble','Free throw','Layup (R)','Layup (L)','Reverse layup','Layups (mixed)','Bank shot','Other'];
+
+/* ---------- COURT DIAGRAMS ---------- */
+// Half court, baseline at the TOP. 500 x 470, FIBA proportions (33.3px per metre)
+const SPOT={rim:[250,62],front:[250,112],lclose:[205,92],rclose:[295,92],lbc:[185,52],rbc:[315,52],lb:[168,120],rb:[332,120],mid:[250,140],
+ le:[172,203],re:[328,203],ft:[250,203],lw:[62,205],rw:[438,205],lc:[45,40],rc:[455,40],lslot:[165,290],rslot:[335,290],top:[250,318],
+ half:[250,452],lbl:[168,14],rbl:[332,14]};
+const SPOTNAME={lbc:'Left baseline (close)',lclose:'Left 45 (close)',front:'In front (close)',rclose:'Right 45 (close)',rbc:'Right baseline (close)',
+ lb:'Left block',rb:'Right block',le:'Left elbow',ft:'Free throw line',re:'Right elbow',lw:'Left wing',rw:'Right wing',top:'Top of the key'};
+const SHOTSPOTS=['lbc','lclose','front','rclose','rbc','lb','rb','le','ft','re','lw','rw','top'];
+function courtBase(){const L='#343747';return `
+<rect x="0" y="0" width="500" height="470" fill="#0B0C10"/>
+<rect x="168" y="10" width="164" height="193" fill="rgba(160,123,255,.07)" stroke="${L}" stroke-width="2"/>
+<path d="M10 10H490V462H10Z" fill="none" stroke="${L}" stroke-width="2"/>
+<path d="M30 10V58A225 225 0 0 0 470 58V10" fill="none" stroke="${L}" stroke-width="2"/>
+<circle cx="250" cy="203" r="60" fill="none" stroke="${L}" stroke-width="2"/>
+<path d="M210 62A40 40 0 0 0 290 62" fill="none" stroke="${L}" stroke-width="2"/>
+<circle cx="250" cy="462" r="60" fill="none" stroke="${L}" stroke-width="2"/>
+<line x1="220" y1="50" x2="280" y2="50" stroke="#8A8FA6" stroke-width="3"/>
+<circle cx="250" cy="62" r="9" fill="none" stroke="#FF9A3C" stroke-width="2.5"/>`}
+const P=s=>{if(SPOT[s])return SPOT[s];const a=s.split(',').map(Number);return a.length===2?a:[250,250]};
+function arrowHead(x1,y1,x2,y2,col){const a=Math.atan2(y2-y1,x2-x1),l=11,w=6;const p1=[x2-l*Math.cos(a)+w*Math.sin(a),y2-l*Math.sin(a)-w*Math.cos(a)],p2=[x2-l*Math.cos(a)-w*Math.sin(a),y2-l*Math.sin(a)+w*Math.cos(a)];return `<polygon points="${x2},${y2} ${p1} ${p2}" fill="${col}"/>`}
+function shorten(a,b,s0,s1){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1;return[[a[0]+dx/L*s0,a[1]+dy/L*s0],[b[0]-dx/L*s1,b[1]-dy/L*s1]]}
+function court(spec,opt={}){
+ let body='';const toks=(spec||'').split('|').filter(Boolean);const marks=[];
+ toks.forEach(t=>{const [k,arg]=t.split('@');if(!arg)return;
+  if(k==='p'||k==='c'||k==='k'){marks.push([k,P(arg)]);return}
+  if(k==='shot'){const a=P(arg),r=SPOT.rim;const mx=(a[0]+r[0])/2,my=Math.min(a[1],r[1])-40;const [s,e]=[a,[r[0],r[1]+10]];
+   body+=`<path d="M${s[0]} ${s[1]-14}Q${mx} ${my} ${e[0]} ${e[1]}" fill="none" stroke="#34D399" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;return}
+  const [fa,fb]=arg.split('>');const [a,b]=shorten(P(fa),P(fb),16,16);
+  if(k==='cut'){body+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#F3F1EA" stroke-width="2.5"/>`+arrowHead(a[0],a[1],b[0],b[1],'#F3F1EA')}
+  if(k==='pass'){body+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#F5C542" stroke-width="2.5" stroke-dasharray="9 7"/>`+arrowHead(a[0],a[1],b[0],b[1],'#F5C542')}
+  if(k==='drib'){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),n=Math.max(2,Math.floor((L-14)/12)),ux=dx/L,uy=dy/L;let d=`M${a[0]} ${a[1]}`;
+   for(let i=1;i<=n;i++){const t=i*(L-14)/n,o=(i%2?1:-1)*6;d+=`L${a[0]+ux*t-uy*o} ${a[1]+uy*t+ux*o}`}
+   const ex=a[0]+ux*(L-14),ey=a[1]+uy*(L-14);d+=`L${ex} ${ey}L${b[0]} ${b[1]}`;
+   body+=`<path d="${d}" fill="none" stroke="#C4ADFF" stroke-width="2.2" stroke-linejoin="round"/>`+arrowHead(ex,ey,b[0],b[1],'#C4ADFF')}
+ });
+ marks.forEach(([k,[x,y]])=>{
+  if(k==='k')body+=`<polygon points="${x},${y-10} ${x-9},${y+7} ${x+9},${y+7}" fill="#FF9A3C" stroke="#0B0C10" stroke-width="2"/>`;
+  if(k==='p')body+=`<circle cx="${x}" cy="${y}" r="14" fill="#A07BFF" stroke="#0B0C10" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#0E0A1C" font-family="Segoe UI,sans-serif">I</text>`;
+  if(k==='c')body+=`<circle cx="${x}" cy="${y}" r="14" fill="#F5C542" stroke="#0B0C10" stroke-width="3"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="#16130A" font-family="Segoe UI,sans-serif">C</text>`;
+ });
+ return `<svg class="court" viewBox="0 0 500 470" role="img" aria-label="${esc(opt.label||'Court diagram')}">${courtBase()}${body}${opt.extra||''}</svg>`}
+const courtKey=`<div class="legend"><span><i class="dot" style="background:#A07BFF"></i> Isabella</span><span><i class="dot" style="background:#F5C542"></i> Coach</span><span><i class="dot" style="background:#FF9A3C"></i> Cone</span><span>━ Cut / run</span><span style="color:#C4ADFF">〰 Dribble</span><span style="color:#F5C542">┅ Pass</span><span style="color:#34D399">⋯ Shot</span></div>`;
+
+/* ---------- CHARTS ---------- */
+// Single-series line chart with crosshair tooltip. pts:[{x:label,y:number,t:tooltip}]
+function lineChart(el,pts,opt={}){
+ const W=640,H=opt.h||220,m={l:36,r:12,t:12,b:26};const col=opt.color||'#A07BFF';const yMax=opt.yMax!=null?opt.yMax:Math.max(1,...pts.map(p=>p.y))*1.15;const yMin=opt.yMin||0;
+ if(!pts.length){el.innerHTML='<div class="empty">'+(opt.empty||'No data yet')+'</div>';return}
+ const iw=W-m.l-m.r,ih=H-m.t-m.b;const X=i=>m.l+(pts.length===1?iw/2:i*iw/(pts.length-1)),Y=v=>m.t+ih-(v-yMin)/(yMax-yMin)*ih;
+ let g='';let ticks=opt.ticks;if(!ticks){if(yMax===100)ticks=[0,25,50,75,100];else{const raw=yMax/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(k=>k*mag).find(k=>k>=raw);ticks=[];for(let v=0;v<=yMax;v+=st)ticks.push(+v.toFixed(2))}}
+ ticks.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#23252F" stroke-width="1"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#7D7A8C">${v}${opt.unit||''}</text>`});
+ const step=Math.ceil(pts.length/7);pts.forEach((p,i)=>{if(i%step===0||i===pts.length-1)g+=`<text x="${X(i)}" y="${H-6}" text-anchor="middle" font-size="11" fill="#7D7A8C">${esc(p.x)}</text>`});
+ const d=pts.map((p,i)=>(i?'L':'M')+X(i)+' '+Y(p.y)).join('');
+ const area=d+`L${X(pts.length-1)} ${Y(yMin)}L${X(0)} ${Y(yMin)}Z`;
+ const gid='g'+uid();
+ g+=`<defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#${gid})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ pts.forEach((p,i)=>{g+=`<circle cx="${X(i)}" cy="${Y(p.y)}" r="4" fill="${col}" stroke="#111218" stroke-width="2"/>`});
+ if(opt.target!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(opt.target)}" y2="${Y(opt.target)}" stroke="#F5C542" stroke-dasharray="4 5" stroke-width="1.2"/><text x="${W-m.r}" y="${Y(opt.target)-5}" text-anchor="end" font-size="11" fill="#F5C542">target ${opt.target}${opt.unit||''}</text>`;
+ g+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${m.t+ih}" stroke="#7D7A8C" stroke-width="1" opacity="0"/><rect x="${m.l}" y="${m.t}" width="${iw}" height="${ih}" fill="transparent" class="hit"/>`;
+ el.innerHTML=`<div class="chart"><svg viewBox="0 0 ${W} ${H}">${g}</svg><div class="tip"></div></div>`;
+ const svg=$('svg',el),tip=$('.tip',el),xh=$('.xh',el);
+ const move=e=>{const r=svg.getBoundingClientRect();const sx=(e.clientX-r.left)/r.width*W;let bi=0,bd=1e9;pts.forEach((p,i)=>{const dd=Math.abs(X(i)-sx);if(dd<bd){bd=dd;bi=i}});
+  xh.setAttribute('x1',X(bi));xh.setAttribute('x2',X(bi));xh.setAttribute('opacity',.6);tip.style.opacity=1;tip.style.left=(X(bi)/W*r.width)+'px';tip.style.top=(Y(pts[bi].y)/H*r.height)+'px';tip.innerHTML=pts[bi].t||('<b>'+pts[bi].y+'</b> · '+esc(pts[bi].x))};
+ svg.addEventListener('mousemove',move);svg.addEventListener('mouseleave',()=>{tip.style.opacity=0;xh.setAttribute('opacity',0)});
+}
+// Sequential purple for accuracy (light -> strong)
+function seq(p){if(p==null)return'#1E1F29';const s=['#3B2F63','#5A45A0','#7A5CD6','#A07BFF','#C9B3FF'];return s[Math.min(4,Math.floor(p/20.0001))]}
+
+/* ---------- AUDIO ---------- */
+let AC=null;function beep(f=880,d=.12,v=.2){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.connect(g);g.connect(AC.destination);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
+/* ---------- SESSION DATES ---------- */
+function upcoming(n=8){const out=[];const p=S.player;const d=new Date();d.setHours(0,0,0,0);const now=new Date();
+ for(let i=0;i<60&&out.length<n;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(p.days.includes(x.getDay())){const [eh,em]=p.end.split(':').map(Number);const end=new Date(x);end.setHours(eh,em);if(end>now)out.push(iso(x))}}return out}
+function nextInfo(){const u=upcoming(1)[0];if(!u)return null;const [h,m]=S.player.start.split(':').map(Number);const st=pd(u);st.setHours(h,m);const now=new Date();const diff=st-now;
+ let rel;if(diff<=0)rel='On now';else{const hrs=Math.floor(diff/36e5),mins=Math.floor(diff%36e5/6e4);rel=hrs>=24?Math.floor(hrs/24)+'d '+(hrs%24)+'h':hrs+'h '+mins+'m'}
+ return{date:u,rel,label:fmtD(u)+' · '+S.player.start+'-'+S.player.end}}
+
+// ===== SHOOTING & FINISHING =====
+X('SH','One-Hand Form Shooting',1,8,'Ball, hoop','Grooves a straight, repeatable shooting line with the shooting hand only.',
+ 'Stand 1 m in front of the rim, feet shoulder-width, shooting foot slightly forward. Guide hand behind the back.',
+ ['Ball sits on the finger pads, wrist cocked back so wrinkles show on the back of the wrist.','Elbow under the ball, ball above the eye - "L" shape.','Extend up and through, snap the wrist, hold the follow-through until the ball lands.','Make 10, take one small step back, repeat. Maximum three steps back.'],
+ ['"Reach into the cookie jar" on the follow-through','Elbow in, not chicken-winged','Hold the pose until the net moves','Soft knees - the legs start the shot'],
+ 'Add the guide hand only when 8 of 10 swish from the current spot.','Move right under the rim, shoot at the front of the rim only.',
+ {w:1,t:{k:'makes',s:60,l:'Form makes in 60 s'},d:'p@front|shot@front',src:'psb'});
+X('SH','Lying-Down Form Flicks',1,4,'Ball, floor space','Isolates the wrist snap and backspin without worrying about the rim.',
+ 'Isabella lies on her back, ball in the shooting hand above her face.',
+ ['Elbow points at the ceiling, ball balanced on the finger pads.','Flick the ball straight up about 1 m with a wrist snap.','It should come back down into the same hand with backspin.','Sets of 20.'],
+ ['Straight up and straight down','Watch the seams spin backwards','Fingers point to the ceiling after release'],
+ 'Use a line-ball and make the line spin perfectly straight.','Sit up against a wall instead of lying down.',{t:{k:'count',s:30,l:'Clean flicks in 30 s'}});
+X('SH','Wall Target Form',1,5,'Ball, wall, tape','Checks shooting line and arc away from the hoop.',
+ 'Put a tape "X" on the wall about 2.5 m high. Stand 1.5 m away.',
+ ['One-hand form shot at the X.','Ball should come straight back to her if the line is true.','Count how many hit the X in 20 shots.'],
+ ['Line: nose, elbow, ball, target','High arc - "shoot over the fence"','Freeze the follow-through'],
+ 'Add the guide hand, then add a dip-and-rise catch.','Put the X lower and move closer.',{t:{k:'outof',n:20,l:'Hits on the X out of 20'}});
+X('SH','Guide-Hand Add-On',1,6,'Ball, hoop','Adds the guide hand without it pushing the ball sideways.',
+ 'Same spot as form shooting, 1-1.5 m out.',
+ ['Guide hand on the side of the ball, thumb pointing up/back.','Shoot - guide hand stays still and comes off the ball "like it\'s hot".','After release the guide-hand thumb should point to the ceiling, not forward.','10 makes, step back.'],
+ ['"Guide hand is the passenger, not the driver"','Thumbs don\'t cross','Same shooting line as one-hand'],
+ 'Guide hand touches the side only with two fingers first.','Go back to one-hand form for 5 shots, then retry.',{d:'p@front|shot@front'});
+X('SH','BEEF Checkpoints',1,5,'Ball, hoop','Gives her four words to self-check every shot.',
+ 'Close range, any spot. Coach calls one letter per set.',
+ ['B - Balance: feet set, knees bent.','E - Eyes: target the front of the rim early.','E - Elbow: under the ball.','F - Follow-through: gooseneck, hold it.','Five shots per letter - she tells you which letter she nailed.'],
+ ['She self-grades each shot 1-3','Coach only praises the letter being worked on'],
+ 'She calls the letter for you to watch.','Just two letters: Elbow and Follow-through.',{w:1,src:'bb'});
+X('SH','Close-Range Arc (5 Spots)',1,8,'Ball, hoop, 5 spots/cones','Consistent form at every angle close to the rim.',
+ 'Five cones in a semi-circle 1.5 m from the rim: baseline, 45, front, 45, baseline.',
+ ['Two makes at each cone before moving.','Feet turn to face the rim at every spot - "toes to target".','Go round and back.'],
+ ['Turn the feet, not just the shoulders','Same routine every shot','Bank from the 45s is fine'],
+ 'Make 3 in a row at each spot.','Only 3 cones (left 45, front, right 45).',{w:1,t:{k:'makes',s:60,l:'Makes in 60 s round the 5 spots'},d:'k@lclose|k@rclose|k@front|k@lbc|k@rbc|p@front|shot@front'});
+X('SH','Stationary Spot Shooting',1,10,'Ball, hoop, cones','Builds accuracy from set spots and gives you clean data.',
+ 'Five cones at her comfortable range (block, elbow, front of the lane, elbow, block).',
+ ['10 shots from each spot, you rebound and pass back.','Log makes per spot in the Shooting tab.','Rest 20 s between spots.'],
+ ['Same stance and set-point every time','Eyes on target before the ball','Talk only between spots'],
+ 'Increase to 15 shots per spot, or move one step out when she makes 7/10.','5 shots per spot, closer range.',{w:1,t:{k:'outof',n:10,l:'Makes out of 10 per spot'},d:'k@lb|k@rb|k@le|k@re|k@ft|p@le|shot@le'});
+X('SH','Catch & Shoot: Hop Step',2,8,'Ball, hoop, coach passer','Catch already in the shot - both feet land together, ready to go.',
+ 'Isabella at the elbow, coach under the rim passing.',
+ ['Show two hands as a target, "shot pocket" at the waist.','Small hop into the catch, both feet land at the same time, toes to rim.','Rise straight into the shot - no extra dip.','Swap elbows every 5.'],
+ ['"Ready hands" - catch it in the pocket','Land balanced, shoot straight up','Hands and feet together'],
+ 'Coach throws slightly off-target so she has to adjust feet.','Catch standing still first, then add the hop.',{w:1,t:{k:'makes',s:60,l:'Catch & shoot makes in 60 s'},d:'c@rim|p@le|pass@rim>le|shot@le'});
+X('SH','Catch & Shoot: 1-2 Step',2,8,'Ball, hoop, coach passer','Inside-foot-first footwork so she is square on the catch.',
+ 'Wing/elbow area, coach passing from the lane.',
+ ['Step into the pass with the inside foot (foot nearest the basket) first.','Then the outside foot - "1-2" - and shoot.','Alternate sides so she learns both inside feet.'],
+ ['Inside foot first','Chest to the rim on the second step','Don\'t fade away'],
+ 'Start from the corner and step in to the wing.','Walk it without a ball, then with a still catch.',{w:1,d:'c@mid|p@lw|pass@mid>lw|shot@lw'});
+X('SH','Self-Pass Spin-Outs',2,8,'Ball, hoop','Solo catch-and-shoot rhythm when you are rebounding elsewhere.',
+ 'Isabella faces the hoop at a spot, ball in hands.',
+ ['Toss the ball out 1 m in front with backspin so it bounces back up.','Step to it, catch in the shot pocket with a hop or 1-2.','Shoot. 3 spots x 5 shots.'],
+ ['Backspin toss so it sits up','Catch low, shoot high','Feet first, then ball'],
+ 'Toss to one side so she has to turn and square.','Just toss and catch with a jump stop - no shot.',{t:{k:'makes',s:60,l:'Self-pass makes in 60 s'}});
+X('SH','One-Dribble Pull-Up',2,8,'Ball, hoop, cone','Shooting off the dribble with a hard last bounce and a stop.',
+ 'Start at the top of the key, cone at the elbow.',
+ ['One strong dribble to the cone.','Hard last dribble - the ball comes up into the shot pocket.','Jump stop (or 1-2), rise and shoot.','Both directions: right hand going right, left hand going left.'],
+ ['"Pound it, pick it up, pop it"','Stop your momentum before you rise','Shoulders square at the top'],
+ 'Add a shot fake before the dribble.','Walk it - dribble, stop, hold, then shoot.',{w:1,t:{k:'makes',s:60,l:'Pull-up makes in 60 s'},d:'p@top|k@le|drib@top>le|shot@le'});
+X('SH','Hesitation Pull-Up',3,8,'Ball, hoop, cone','Change of speed then shot - pull-up with a game move.',
+ 'Wing, cone at the elbow.',
+ ['Speed dribble two bounces.','Hesitate - head and shoulders rise, dribble stays.','Burst one more dribble and pull up at the cone.'],
+ ['Sell the hesitation with the eyes','Low last dribble','Same shot at the end'],
+ 'Coach stands as a defender with a pad.','Hesitate only, no shot, get the rhythm.',{w:1,d:'p@lw|k@le|drib@lw>le|shot@le'});
+X('SH','Free Throw Routine',1,6,'Ball, hoop','Builds a personal pre-shot routine that never changes.',
+ 'Free throw line - at her age use a spot a step inside if she needs to heave from the line.',
+ ['Shooting foot lined up with the middle of the rim (nail/centre dot).','Pick the routine: e.g. 3 dribbles, spin, breath.','Shoot 10, same routine every time.','Log makes out of 10.'],
+ ['Routine first, then shoot','Breathe out before the shot','Hold the follow-through'],
+ 'Two in a row to "win" each set of 10.','Move closer until the shot has no heave.',{t:{k:'outof',n:10,l:'Free throws out of 10'},d:'p@ft|shot@ft'});
+X('SH','Swish Only',2,6,'Ball, hoop','Rewards true arc and centre-of-rim accuracy.',
+ 'Any close or mid spot.',
+ ['Swish = 2 points, make off rim = 1, miss = 0.','Race to 15 points.','Record how many shots it took.'],
+ ['Aim over the front of the rim','High arc wins','Same release every time'],
+ 'Only swishes count.','Makes count for 2, swish 3.',{t:{k:'time',l:'Seconds to 15 points'}});
+X('SH','Beat the Coach',2,8,'Ball, hoop','Competitive shooting that punishes careless misses.',
+ 'Choose a spot. She plays against "Coach".',
+ ['Make = 1 point Isabella.','Miss = 2 points Coach.','First to 7. Change spot each game.'],
+ ['Treat every shot like it counts','Don\'t rush after a miss','Reset the routine'],
+ 'Miss = 3 points to Coach.','Make = 2 points to Isabella.',{});
+X('SH','Star Shooting Minute',2,6,'Ball, hoop, 5 cones','Shooting under time pressure while moving between spots.',
+ '5 cones in a star at her range. You rebound.',
+ ['On "go", shoot from cone 1, sprint to cone 2 for the pass.','Keep going round for 60 s.','Count makes and attempts.'],
+ ['Feet set before the shot, even when rushing','Sprint the gaps, not the shot','Call for the ball'],
+ '90 s, or add one dribble into every shot.','45 s, only 3 cones.',{t:{k:'makes',s:60,l:'Star makes in 60 s'},d:'k@lb|k@le|k@ft|k@re|k@rb|p@lb|cut@lb>le'});
+X('SH','Two In A Row',2,5,'Ball, hoop','Pressure shooting - consistency under a finishing condition.',
+ 'Free throw or elbow.',
+ ['She can only leave the spot after two makes in a row.','Count total attempts.','Try to beat it next session.'],
+ ['Same routine on both','Don\'t change anything after a miss'],
+ 'Three in a row.','Close spot, two in a row.',{t:{k:'time',l:'Seconds to make 2 in a row'}});
+X('SH','Right-Hand Layup Steps',1,8,'Ball, hoop, tape/cone','Right-side layup footwork: right-left, jump off the left foot.',
+ 'Right side of the basket, 45 degrees, one step away.',
+ ['One-step: stand on the right foot, step left and jump, shoot with right hand.','Two-step: "right-left-up".','Add one dribble, then two dribbles from further out.','Aim for the top corner of the box.'],
+ ['Right hand, right knee up','High off the glass - top corner of the square','Jump up, not forward'],
+ 'Add a coach pad bump on take-off.','Do it without the ball first, saying "right-left-up".',{w:1,t:{k:'makes',s:60,l:'Right layups in 60 s'},d:'p@rw|drib@rw>rb|shot@rb'});
+X('SH','Left-Hand Layup Steps',1,8,'Ball, hoop, tape/cone','Left-side layup footwork: left-right, jump off the right foot.',
+ 'Left side of the basket, 45 degrees.',
+ ['One-step, then two-step: "left-right-up".','Finish with the LEFT hand, left knee up.','Add one and two dribbles with the left hand.'],
+ ['Left hand, left knee','Top corner of the square','Keep eyes on the target'],
+ 'Left-hand dribble all the way from half court.','Walk-through without a ball.',{w:1,t:{k:'makes',s:60,l:'Left layups in 60 s'},d:'p@lw|drib@lw>lb|shot@lb'});
+X('SH','Minute Layups',2,3,'Ball, hoop, timer','Finishing speed and conditioning - same as the combine drill.',
+ 'Start on the right block.',
+ ['On "go", right-hand layup, rebound, left-hand layup, rebound...','Keep alternating for 60 s.','Count makes.'],
+ ['Rebound before it bounces','Correct hand every side','Stay close - use the glass'],
+ 'Must use the correct foot on every take-off or it doesn\'t count.','30 s, one side only.',{w:1,t:{k:'makes',s:60,l:'Minute layups - makes'},src:'dp'});
+X('SH','Mikan Drill',1,5,'Ball, hoop','Touch around the rim with both hands and quick feet.',
+ 'Under the rim, ball in hands.',
+ ['Right-hand layup from the right block (jump off left foot).','Catch it out of the net before it hits the floor.','Step across, left-hand layup from the left block.','Keep going.'],
+ ['Ball never drops below the shoulders','Soft touch off the glass','Quick feet, not a big run-up'],
+ 'Reverse Mikan - finish on the far side under the rim.','Let it bounce once, then catch.',{w:1,t:{k:'makes',s:30,l:'Mikan makes in 30 s'},d:'p@rclose|shot@rclose'});
+X('SH','Reverse Layups',2,8,'Ball, hoop','Finishing on the far side of the rim using it as protection.',
+ 'Start on the right baseline.',
+ ['Dribble along the baseline under the rim.','Jump off the left foot (right-side approach) after passing under the rim.','Finish with the right hand on the far side, spin the ball on the glass.','Mirror from the left.'],
+ ['Use the rim to shield the ball','Look up at the square on the far side','Soft spin off the glass'],
+ 'Coach pad under the rim.','Start already under the rim, one step and finish.',{w:1,d:'p@rbc|drib@rbc>lclose|shot@lclose'});
+X('SH','Power Layup (Two-Foot Finish)',2,6,'Ball, hoop','Strong two-foot finish through contact.',
+ 'Wing or block, one dribble away.',
+ ['One dribble into a two-foot jump stop.','Ball chinned high, shoulders square to the baseline.','Explode up off two feet, finish off the glass.'],
+ ['Chin it, then go','Up, not out','Two feet = balance'],
+ 'Coach bumps with a pad on the way up.','Start from the jump stop, no dribble.',{d:'p@rw|drib@rw>rb|shot@rb'});
+X('SH','Attack the Rim: Wing Drives',2,8,'Ball, hoop, cone','Explosive first step and finishing from the wing.',
+ 'Wing, cone at the edge of the lane.',
+ ['Triple threat, jab, then drive past the cone.','Two dribbles max to the rim.','Finish with the correct hand.','Both wings.'],
+ ['First step long and low','Protect the ball with the off arm','Eyes on the square'],
+ 'Coach defends with a pad, starting behind her (chase).','Walk the first step, then add speed.',{w:1,d:'p@lw|k@lslot|drib@lw>lb|shot@lb'});
+X('SH','Euro-Step Intro',3,8,'Ball, hoop, 2 cones','A change-of-direction layup finish around a defender.',
+ 'Two cones in a line to the rim to mark the steps.',
+ ['Dribble at the first cone.','Pick up, big step one way (first step), then across the body the other way (second step).','Finish the layup off the second step.'],
+ ['Ball goes with the foot','Long first step, strong second step','Stay on balance'],
+ 'Coach stands in place of cone 1 with a pad.','Walk-through without dribbling.',{d:'p@top|k@ft|drib@top>ft|cut@ft>lclose|shot@lclose'});
+X('SH','Shot Fake & One Dribble',2,8,'Ball, hoop','Sells the fake then attacks with one dribble into a shot or layup.',
+ 'Elbow or wing.',
+ ['Catch in triple threat.','Shot fake: ball to the forehead, legs stay bent.','One dribble past the imaginary defender, pull-up or layup.'],
+ ['Fake with the eyes too','Stay low on the fake - don\'t stand up','Big first dribble'],
+ 'Coach reacts to the fake - she reads it.','Fake and hold, no dribble.',{d:'p@le|drib@le>lb|shot@lb'});
+X('SH','Block Shots (Out of 10)',1,6,'Ball, hoop','Bank-shot accuracy from the block - combine test.',
+ 'Low block, alternate sides.',
+ ['Five shots from each block, using the glass.','Log out of 10.'],
+ ['Aim for the top corner of the square','Square the shoulders','Soft touch'],
+ 'Add a drop-step before each shot.','Step closer to the rim.',{t:{k:'outof',n:10,l:'Block shots out of 10'},d:'p@lb|shot@lb',src:'dp'});
+X('SH','Elbow Shots (Out of 10)',2,6,'Ball, hoop','Mid-range accuracy - combine test.',
+ 'Both elbows.',
+ ['Five shots from each elbow.','Log out of 10.'],
+ ['Toes to the rim','Same routine','Hold follow-through'],
+ 'Off the catch with a hop.','Take a step in from the elbow.',{t:{k:'outof',n:10,l:'Elbow shots out of 10'},d:'p@le|shot@le',src:'dp'});
+X('SH','Bank Shot Box',1,6,'Ball, hoop','Learning where to hit the square from the 45s.',
+ 'Spots at 45 degrees, 1.5-2.5 m out.',
+ ['Aim for the top near corner of the square.','Five shots each side, step back after 3 makes.'],
+ ['Top corner of the box','Arc still matters on the glass'],
+ 'Off one dribble.','Closer.',{d:'p@rclose|shot@rclose'});
+X('SH','Green Light (Tired Shooting)',3,6,'Ball, hoop','Keeping the form when tired - David\'s own drill.',
+ 'Mid-range spot.',
+ ['Run a short shuttle or burst.','Straight into mid-range shots.','Measured as a percentage.'],
+ ['Form doesn\'t get tired','Breathe, set the feet, shoot'],
+ 'Longer shuttle between shots.','Walk between shots.',{src:'dp'});
+X('SH','Ladder Shooting',2,6,'Ball, hoop, 4 markers','Stretches range only when form holds.',
+ 'Four markers in a straight line out from the rim, 0.5 m apart.',
+ ['Make = move back one marker. Miss = move forward one.','See how long it takes to make it back from the last marker.'],
+ ['Don\'t change form to get distance','Legs give the distance'],
+ 'Two makes to move back.','Only three markers.',{t:{k:'time',l:'Seconds to finish the ladder'}});
+X('SH','Around the World',2,8,'Ball, hoop, 7 spots','A classic game covering every angle.',
+ 'Seven spots in an arc at her range.',
+ ['Make it to move on to the next spot.','Miss - choose to stay, or "chance it" with a second shot (miss that and go back to the start).','Race the clock or play vs coach.'],
+ ['Pick the right shot for the spot','Glass from the 45s'],
+ 'Out and back.','Only 5 spots, close.',{t:{k:'time',l:'Seconds round the world'},d:'k@lbc|k@lclose|k@lb|k@front|k@rb|k@rclose|k@rbc|p@lbc'});
+X('SH','Dip & Rise Catch Series',2,6,'Ball, hoop, coach passer','One smooth motion from the catch into the shot.',
+ 'Catch position in front of the rim.',
+ ['Catch at the chest.','Small dip to the shot pocket.','Rise straight up in one movement - no pause at the top.'],
+ ['One motion, not two','Dip stays in front, not to the side'],
+ 'Add the hop.','Stationary catch, count "catch-dip-shoot".',{w:1});
+
+// ===== DRIBBLING / BALL HANDLING =====
+X('DR','Ball-Handling Warm-Up Series',1,5,'Ball','Finger-pad control and hand speed before dribbling.',
+ 'Standing, feet shoulder-width.',
+ ['Finger taps (ball tipped hand to hand overhead, chest, waist) - 20 each.','Wraps: around the head, waist, knees - 5 each way.','Figure 8 through the legs - 5 each way.','Drop and catch: ball between legs, hands swap front/back.'],
+ ['Finger pads, not palms','Eyes up once she has it','Quick hands, quiet ball'],
+ 'Time how many waist wraps in 30 s.','Half the reps, slow and controlled.',{t:{k:'count',s:30,l:'Waist wraps in 30 s'},src:'usab'});
+X('DR','Pound Dribbles (Low / Mid / High)',1,5,'Ball','Strong, controlled dribble with each hand.',
+ 'Stationary in a low stance.',
+ ['Pound hard at knee height - 20 right, 20 left.','Waist height, then ankle-height "rapid fire".','Eyes up - call out numbers you hold up.'],
+ ['Push the ball into the floor','Ball stays on the hip, not in front','Knees bent, back flat'],
+ 'Two balls at once.','Slower, count out loud.',{t:{k:'count',s:30,l:'Weak-hand pounds in 30 s'}});
+X('DR','Crossover Series',1,6,'Ball','Low, quick crossover from hand to hand.',
+ 'Stationary, low stance.',
+ ['Front crossover low and wide - 20 reps.','Add a step with the cross ("jab and cross").','Add a V-dribble in front with each hand before crossing.'],
+ ['Below the knees when it crosses','Catch it on the outside of the body','Shoulders stay low'],
+ 'Double cross, cross-between.','Wide stance, slower.',{t:{k:'count',s:30,l:'Crossovers in 30 s'}});
+X('DR','Between the Legs',2,6,'Ball','Ball protection move for changing hands.',
+ 'Staggered stance.',
+ ['Front foot forward, bounce the ball between the legs to the other hand.','Switch feet and go back.','Progress to walking forward one each step.'],
+ ['Bounce it at the middle point of the legs','Low and quick','Eyes up'],
+ 'Between-the-legs into crossover combo.','Stationary, one rep at a time.',{});
+X('DR','Behind the Back',3,6,'Ball','Change of hand when a defender is in front.',
+ 'Stationary then walking.',
+ ['Wrap the ball behind the hip and push it to the other side.','Walk and do one every three steps.'],
+ ['Push it forward to the other hand','Stay low'],
+ 'At jogging pace.','Wrap-and-catch without a bounce first.',{});
+X('DR','Out Dribble (Push Out)',2,8,'Ball, cones','Attacking dribble that pushes the ball out in front to create speed.',
+ 'Line of three cones, 3 m apart.',
+ ['Start in triple threat, first dribble pushed out in front (not under her).','Chase the ball - two long dribbles to each cone.','Attack past the cone then finish with a layup.'],
+ ['Push the ball out, then run to it','Long first dribble','Eyes up for the rim'],
+ 'Coach chases from behind - get to the rim first.','Walk it, push out 1 m.',{w:1,d:'p@top|k@ft|drib@top>ft|drib@ft>lclose|shot@lclose'});
+X('DR','Retreat Dribble',2,8,'Ball, cones','Backing away from pressure to create space, then attacking again.',
+ 'Cone at the elbow, coach pressure optional.',
+ ['Attack the cone with speed dribbles.','At the cone, two retreat dribbles backwards, body sideways, ball protected.','Then crossover and attack again.'],
+ ['Body between the defender and the ball','Short, quick steps backwards','Eyes up the whole time'],
+ 'Retreat into a crossover then pull-up shot.','Walk-speed retreat, no cross.',{w:1,d:'p@top|k@le|drib@top>le|drib@le>top'});
+X('DR','Speed Dribble Full Court',1,5,'Ball, full court','Dribbling fast in a straight line.',
+ 'Baseline.',
+ ['Push the ball out ahead, 3-4 dribbles per half.','Right hand down, left hand back.','Time each length.'],
+ ['Push it out in front','Run, don\'t jog','Ball on the side, not in the middle'],
+ 'Finish with a layup at each end.','Half court only.',{t:{k:'time',l:'Seconds baseline to baseline'}});
+X('DR','Zig-Zag Crossovers',1,8,'Ball, 6 cones','Change of direction with a crossover at each cone.',
+ 'Cones zig-zag down the court, 3 m apart.',
+ ['Dribble to each cone, plant, crossover to the other hand.','Sprint to the next cone.','Mirror back with between-legs or behind-back.'],
+ ['Plant the outside foot','Cross low and tight to the body','Explode away'],
+ 'Timed; add a move of the coach\'s choice at each cone.','Walk and cross.',{t:{k:'time',l:'Seconds through the zig-zag'},d:'k@lw|k@lslot|k@top|k@rslot|k@rw|p@lw|drib@lw>lslot|drib@lslot>top'});
+X('DR','Cone Slalom',1,6,'Ball, 6 cones in a line','Close control weaving in and out.',
+ 'Cones in a straight line 1.5 m apart.',
+ ['Weave through using the outside hand.','Back again with the other hand leading.'],
+ ['Switch hands as you change direction','Small, soft dribbles'],
+ 'Use only the weak hand.','Cones further apart.',{t:{k:'time',l:'Seconds through the slalom'}});
+X('DR','Red Light, Green Light',1,6,'Ball, space','Speed control and stopping under control.',
+ 'Coach calls lights; she dribbles across the court.',
+ ['Green = speed dribble.','Yellow = slow control dribble.','Red = jump stop, ball protected.'],
+ ['Stop on two feet, don\'t travel','Eyes up to hear/see the call'],
+ 'Coach uses hand signals only (eyes up).','Just green and red.',{src:'usab'});
+X('DR','Dribble Tag vs Coach',1,5,'Ball, half court','Protecting the ball and keeping the head up.',
+ 'Half court or the lane as the area.',
+ ['She dribbles; coach tries to tap the ball away.','Stay in bounds for 30 s.','Count how many 30 s rounds she survives.'],
+ ['Body between coach and the ball','Change hands away from pressure'],
+ 'Smaller area (the lane).','Coach only uses one hand.',{t:{k:'count',s:30,l:'Taps conceded in 30 s (lower is better)'}});
+X('DR','Finger Count (Eyes Up)',1,4,'Ball','Dribbling without looking at the ball.',
+ 'Stationary, coach 3 m in front.',
+ ['Coach holds up fingers; she shouts the number while dribbling.','Switch hands on every call.'],
+ ['Eyes up, feel the ball','Keep the dribble strong'],
+ 'Moving, coach walks backwards.','Slow dribble, count with one hand.',{});
+X('DR','Tennis Ball Toss',2,5,'Ball, tennis ball','Eyes-up coordination - dribble with one hand, catch with the other.',
+ 'Coach 2 m away with a tennis ball.',
+ ['She dribbles with the right; coach tosses the tennis ball, she catches with the left and tosses back.','Swap hands.'],
+ ['Don\'t stop the dribble','Soft catches'],
+ 'Two tennis balls.','Coach hands the tennis ball.',{});
+X('DR','Two-Ball Dribbling',3,6,'2 balls','Weak-hand strength and rhythm.',
+ 'Stationary.',
+ ['Both together (same time), then alternating.','High-low, then walking forward.'],
+ ['Weak hand leads the tempo','Push both hard'],
+ 'Walking crossovers with two balls.','Just together, 10 reps.',{});
+X('DR','Pull-Back Crossover',2,6,'Ball, cone','Retreat dribble into a crossover to beat pressure.',
+ 'Cone at the wing.',
+ ['Attack the cone.','Pull back (retreat) two dribbles.','Crossover and attack the other way.'],
+ ['Sell the pull-back','Cross low','Burst off the cross'],
+ 'Finish with a pull-up jumper.','No cross, just the pull-back.',{w:1,d:'p@top|k@lw|drib@top>lw|drib@lw>lslot'});
+X('DR','Spin Move Intro',3,6,'Ball, cone','Reverse spin to change direction around a defender.',
+ 'Cone at the elbow.',
+ ['Dribble at the cone, plant the lead foot.','Pull the ball tight and spin on the front foot.','Switch hands after the spin, attack the rim.'],
+ ['Plant, pull, spin','Ball tight to the hip','Eyes find the rim fast'],
+ 'At game speed with a layup.','Walk it without a ball.',{d:'p@top|k@le|drib@top>le|drib@le>lb|shot@lb'});
+X('DR','Hesitation (Change of Pace)',2,6,'Ball, cones','Freezing a defender with a slow-down then burst.',
+ 'Line of cones.',
+ ['Speed dribble to a cone, hesitate (chest up, ball stays low).','Explode past the cone.'],
+ ['Slow-fast','Head up on the hesitation'],
+ 'Hesitation into crossover.','Slow jog tempo.',{});
+X('DR','Weak-Hand Only Game',1,6,'Ball, half court','Makes the left hand a weapon.',
+ 'Any drill of the day, weak hand only.',
+ ['Weak-hand dribble through cones, weak-hand layup at the end.','Coach counts each time she switches to the strong hand (penalty).'],
+ ['Trust the weak hand','Strong push, fingertips'],
+ 'Timed laps with weak hand.','Stationary weak-hand pounds only.',{});
+X('DR','30-Second Crossover Challenge',1,2,'Ball, timer','Hand speed under the clock.',
+ 'Stationary, low stance.',
+ ['Crossovers for 30 s, count each crossover.','Beat your record.'],
+ ['Low and tight','Keep control - lost ball stops the count'],
+ '30 s between-the-legs.','20 s.',{t:{k:'count',s:30,l:'Crossovers in 30 s'}});
+X('DR','Chair / Cone Attack Series',2,8,'Ball, chair or cone','Attacking a stationary "defender" with a move and finish.',
+ 'Chair at the top of the key.',
+ ['Attack the chair, use a move (cross, between, behind, spin, hesitation).','Finish with a layup or pull-up.','Coach calls the move.'],
+ ['Move at the chair, not before','Go past shoulder to hip'],
+ 'Two chairs, two moves.','Walk speed.',{d:'p@half|k@top|drib@half>top|drib@top>rb|shot@rb'});
+X('DR','Figure-8 Dribble',1,4,'Ball','Low control around and through the legs.',
+ 'Wide stance.',
+ ['Dribble the ball in a figure 8 around and between the legs.','10 each direction.'],
+ ['Low dribbles','Hands switch fast'],
+ 'Timed count.','Figure-8 without dribble.',{t:{k:'count',s:30,l:'Figure-8 laps in 30 s'}});
+
+// ===== PASSING & CATCHING =====
+X('PA','Wall Chest Pass Target',1,5,'Ball, wall, tape','Accurate two-hand chest pass with thumbs-down finish.',
+ 'Tape square on the wall at chest height, 2-3 m away.',
+ ['Step into the pass, push from the chest.','Thumbs finish pointing down, palms out.','Catch the rebound with "ready hands".'],
+ ['Step and snap','Thumbs down','Hit the square'],
+ 'Step back after 10 hits.','Closer to the wall.',{t:{k:'count',s:30,l:'Chest passes on target in 30 s'},src:'usab'});
+X('PA','Bounce Pass Target',1,5,'Ball, wall or coach','Bounce pass that lands two-thirds of the way.',
+ 'Tape a spot on the floor 2/3 of the way to the coach.',
+ ['Step and push down through the spot.','Ball should arrive at the coach\'s waist.'],
+ ['Bounce 2/3 of the way','Arrives waist-high'],
+ 'One-hand bounce pass left and right.','Bigger target spot.',{});
+X('PA','Overhead Pass',1,4,'Ball, coach','Passing over a defender.',
+ 'Coach 4 m away.',
+ ['Ball above the forehead (not behind the head).','Step and snap the wrists.','Aim for the coach\'s chin.'],
+ ['Don\'t take it behind the head','Snap the wrists'],
+ 'Over a coach holding a pad up.','Closer.',{});
+X('PA','One-Hand Push Pass',2,5,'Ball, coach','Quick pass off the dribble or around a defender.',
+ 'Coach 3 m away, both sides.',
+ ['Step to the side with the pass.','Push from the hip with one hand, guide hand steadies.','Right and left hand.'],
+ ['Step around the defender','Snap the fingers'],
+ 'Off the dribble.','Two hands first.',{});
+X('PA','30-Second Wall Passes',1,2,'Ball, wall, timer','Hand speed and catching under pressure.',
+ '1.5 m from the wall.',
+ ['Rapid chest passes against the wall for 30 s.','Count clean catches.'],
+ ['Quick hands','Catch with fingertips'],
+ 'Alternate chest and bounce.','2 m away, slower.',{t:{k:'count',s:30,l:'Wall passes in 30 s'}});
+X('PA','Pass & Move (Give & Go)',2,8,'Ball, hoop, coach','Pass, cut, receive and finish.',
+ 'She starts on the wing, coach at the top.',
+ ['Pass to the coach.','Jab away, then cut hard to the rim.','Coach passes back, she finishes with a layup.'],
+ ['Pass, then MOVE','Hand up as the target on the cut','Finish with the correct hand'],
+ 'Coach pressures the catch.','Walk the cut.',{d:'p@lw|c@top|pass@lw>top|cut@lw>lb|pass@top>lb|shot@lb'});
+X('PA','Step-Through Pass',2,6,'Ball, coach defender','Pivoting and stepping around a defender to pass.',
+ 'Coach defends her, a target (wall or cone) behind.',
+ ['Pivot to create a passing angle.','Step through low past the defender\'s hip and bounce pass.'],
+ ['Low step','Protect the ball with the elbows','Pass away from the hands'],
+ 'Coach mirrors quicker.','Coach stands still.',{});
+X('PA','Pass Fake Then Pass',2,5,'Ball, coach','Moving the defender with a fake.',
+ 'Coach in front, target to either side.',
+ ['Fake one way (high), pass the other (low bounce).','Coach calls which fake.'],
+ ['Sell the fake with the eyes','Quick second pass'],
+ 'Coach reacts - she must read the hands.','Stationary target.',{});
+X('PA','Ready Hands Catching',1,4,'Ball, coach','Showing a target and catching cleanly.',
+ 'Coach 3 m away.',
+ ['Hands up, fingers spread, "W" shape.','Catch, pull it into the shot pocket, square up.'],
+ ['Show a target','Catch with the eyes','Meet the ball'],
+ 'Bad passes from coach (high, low, wide).','Soft underarm tosses.',{w:1});
+X('PA','Bad-Pass Catching',2,5,'Ball, coach','Catching off-target passes and staying in control.',
+ 'Coach throws high, low, wide.',
+ ['Move the feet to the ball.','Catch, land balanced, triple threat.'],
+ ['Move feet, not just hands','Two hands where possible'],
+ 'Faster passes.','Softer off-target tosses.',{});
+X('PA','Drive & Kick',3,8,'Ball, hoop, coach','Draw a defender then pass out.',
+ 'Coach on the wing, she at the top.',
+ ['Drive to the elbow.','Jump stop, pass out to the coach.','Relocate for the return pass and shoot.'],
+ ['Jump stop before the pass','Pass to the shooting pocket'],
+ 'Pass off the dribble without stopping.','Walk it.',{d:'p@top|c@lw|drib@top>re|pass@re>lw'});
+X('PA','Baseball Outlet Pass',2,5,'Ball, court','Long one-hand pass to start the fast break.',
+ 'Under the rim, coach at half court.',
+ ['Rebound, pivot to the outside.','Step and throw one-handed like a baseball.'],
+ ['Pivot first','Follow-through at the target'],
+ 'Full court length.','Two-hand overhead outlet.',{d:'p@rim|c@half|pass@rim>half'});
+X('PA','Pivot & Pass Series',1,6,'Ball, coach','Combines footwork and passing.',
+ 'Coach defends; she has the ball.',
+ ['Front pivot, reverse pivot to escape pressure.','Pass once an angle opens.'],
+ ['Pivot foot stays down','Chin the ball'],
+ 'Coach closer.','No defender.',{});
+X('PA','Two-Ball Partner Passing',3,5,'2 balls, coach','Fast hands and focus.',
+ 'Coach 3 m away, both have a ball.',
+ ['She chest passes as the coach bounce passes, then swap.','30 s rounds.'],
+ ['Eyes on the incoming ball','Quick release'],
+ 'Faster tempo.','One ball.',{t:{k:'count',s:30,l:'Clean catches in 30 s'}});
+X('PA','Target Zones',1,6,'Ball, tape, wall','Passing accuracy to numbered boxes.',
+ 'Four tape squares on the wall, numbered.',
+ ['Coach calls a number and pass type.','Point for every hit.'],
+ ['Eyes to the target first','Step to the target'],
+ 'Smaller squares.','Bigger squares, closer.',{t:{k:'outof',n:20,l:'Hits out of 20'}});
+X('PA','Passing on the Move',2,6,'Ball, coach, court','Passing while running with correct steps.',
+ 'Coach runs alongside.',
+ ['Pass and catch up the court without travelling.','Finish with a layup at the end.'],
+ ['Catch in the air, land 1-2','Pass ahead of the runner'],
+ 'Two lengths without a drop.','Walk.',{});
+X('PA','Tennis Ball Reactions',1,4,'Tennis balls, coach','Hand-eye speed for catching.',
+ 'Coach 2 m away.',
+ ['Coach drops or tosses a tennis ball; she catches it after one bounce.','Two balls - coach calls which.'],
+ ['Stay on the toes','Hands ready'],
+ 'Catch before any bounce.','Two bounces allowed.',{});
+
+// ===== DEFENCE =====
+X('DE','Stance Hold',1,3,'Timer','Builds a low, balanced defensive stance.',
+ 'Anywhere on court.',
+ ['Feet wider than shoulders, knees bent, back flat, hands up.','Hold for 20 s, rest 10 s. Three rounds.','Coach pokes gently to check balance.'],
+ ['Sit in the chair','Weight on the balls of the feet','Head over the waist'],
+ '30 s holds with foot "buzz".','10 s holds.',{t:{k:'count',s:30,l:'Seconds held in stance'},src:'usab'});
+X('DE','Zig-Zag Slides',1,6,'Cones','Defensive sliding and changing direction.',
+ 'Cones zig-zag down the court.',
+ ['Slide to each cone without crossing the feet.','Drop step (swing the hip) at each cone and slide the other way.'],
+ ['Push with the back foot','Don\'t click the heels','Stay low'],
+ 'Timed.','Shorter distance between cones.',{t:{k:'time',l:'Seconds for the zig-zag'},d:'k@lb|k@lslot|k@rslot|k@half|p@lb|cut@lb>lslot|cut@lslot>rslot'});
+X('DE','Lane Slides (30 s)',1,2,'Lane lines','Quick lateral feet - like the combine Lane Agility.',
+ 'Across the lane.',
+ ['Slide lane line to lane line, touch the line with the hand.','Count touches in 30 s.'],
+ ['Low and quick','No crossing feet'],
+ 'Touch with the outside hand only.','20 s.',{t:{k:'count',s:30,l:'Lane touches in 30 s'},d:'p@lb|cut@lb>rb',src:'dp'});
+X('DE','Closeouts',2,6,'Cones','Getting to a shooter under control.',
+ 'She starts under the rim; cone on the wing.',
+ ['Sprint two-thirds of the way.','Short, choppy steps, one hand high to contest.','Settle into stance.'],
+ ['Sprint - chop - hands high','Don\'t fly past'],
+ 'Coach catches and drives - she stays in front.','Walk the closeout.',{d:'p@rim|k@lw|cut@rim>lw'});
+X('DE','Mirror Drill',1,5,'Coach','Reacting and staying in front.',
+ 'Coach faces her in the lane.',
+ ['Coach slides left and right; she mirrors.','Coach makes quick changes.'],
+ ['Eyes on the chest','Quick feet'],
+ 'Coach dribbles a ball.','Slower changes.',{});
+X('DE','Swing Step (Drop Step)',2,5,'Cones','Changing direction when a dribbler changes direction.',
+ 'Line of cones.',
+ ['Slide, then swing the lead hip open and drop step back.','Slide the other way.'],
+ ['Swing the hip, not just the foot','Stay low through the turn'],
+ 'On the coach\'s call.','Walk it.',{});
+X('DE','Slide-Run-Slide',2,6,'Court','Recovering when beaten.',
+ 'Sideline to sideline.',
+ ['Slide 3 steps, turn and sprint 3 m, turn back into a slide.'],
+ ['Sprint to recover','Get back in stance'],
+ 'Coach calls the switch.','Shorter distances.',{});
+X('DE','Shot Contest (No Foul)',2,5,'Ball, coach','Contesting a shot without fouling.',
+ 'Coach shoots from mid-range.',
+ ['Close out, hand straight up (not swiping).','Box out after the shot.'],
+ ['Hand high, no swipe','Contest, then box'],
+ 'Coach shot-fakes too.','Stationary contest only.',{});
+X('DE','Deflection Drill',2,4,'Ball, coach','Quick hands without reaching or losing balance.',
+ 'Coach holds the ball out.',
+ ['Coach moves the ball; she tries to tap it with an upward swipe.','Stay in stance.'],
+ ['Swipe up, not down','Don\'t lean'],
+ 'Coach dribbles.','Slower moves.',{t:{k:'count',s:30,l:'Deflections in 30 s'}});
+X('DE','Stay in Front Corridor',2,8,'Ball, cones','On-ball defence in a narrow lane.',
+ 'Corridor the width of the lane, full court length.',
+ ['Coach dribbles up the corridor; she stays in front.','Swap roles.'],
+ ['Chest to the ball','Hands active'],
+ 'Wider corridor.','Coach walks.',{});
+X('DE','Box Run',2,4,'Lane lines','Sprint, slide, backpedal - the combine box run.',
+ 'Baseline to elbow.',
+ ['Sprint to elbow, slide to other elbow, backpedal to baseline, slide back.','Time it.'],
+ ['Change gears sharply','Low slides'],
+ 'Two laps.','Walk the pattern.',{t:{k:'time',l:'Seconds for the box'},d:'p@lbl|cut@lbl>le|cut@le>re|cut@re>rbl|cut@rbl>lbl',src:'dp'});
+X('DE','Hands Up!',1,3,'Coach','Active hands in stance.',
+ 'Coach calls "Up", "Down", "Swipe".',
+ ['She reacts with the hands while holding stance.'],
+ ['Hands like a mirror','Don\'t lose the stance'],
+ 'Add feet commands.','Slower commands.',{});
+X('DE','Reaction Point Drill',1,4,'Coach','Reading and reacting fast.',
+ 'Coach points left, right, forward, back.',
+ ['She moves two steps in that direction in stance.'],
+ ['First step fast','Stay low'],
+ 'Coach uses a ball as the signal.','Coach calls out loud too.',{});
+X('DE','Cone Touch Endurance',1,2,'2 cones, timer','Lateral endurance - combine cone touch.',
+ 'Cones 4 ft apart.',
+ ['Touch cone to cone for 30 s.','Count touches.'],
+ ['Low hands','Quick feet'],
+ '45 s.','20 s.',{t:{k:'count',s:30,l:'Cone touches in 30 s'},src:'dp'});
+X('DE','Retreat Step',2,4,'Court','Defending a dribbler going downhill.',
+ 'Coach walks at her.',
+ ['Retreat step (drop back, hips square).','Stay an arm\'s length away.'],
+ ['Push back with the front foot','Stay in front'],
+ 'Coach speeds up.','Slower.',{});
+X('DE','Chest-Up Contact',2,4,'Coach, pad','Absorbing contact while staying vertical.',
+ 'Coach with a pad.',
+ ['Coach bumps with a pad; she holds her stance and stays vertical.'],
+ ['Strong core','Chest up'],
+ 'Slightly harder bump.','Light touches.',{});
+X('DE','1v1 From Half Court',3,8,'Ball, coach','Full live defence against the coach.',
+ 'Half court.',
+ ['Coach attacks; she defends, then rebounds.','Swap roles.'],
+ ['Stay in front','Contest and box'],
+ 'Coach at full speed.','Coach walks.',{});
+
+// ===== REBOUNDING =====
+X('RB','Self-Toss & Chin It',1,4,'Ball, hoop','Securing a rebound high with two hands and keeping it.',
+ 'In front of the rim, 1 m out.',
+ ['Toss the ball gently off the backboard.','Jump and catch it at the highest point with two hands.','Land on two feet, wide base, and "chin" the ball - under the chin, elbows out.','Hold for 2 s, then go again. 10 reps.'],
+ ['Catch it high, not on the way down','Land wide like a star','Chin it - elbows out, fingers up'],
+ 'Catch it before she lands, then straight back up for a putback.','Let it bounce once, then scoop and chin it.',{src:'th'});
+X('RB','Backboard Tip Drill',2,4,'Ball, hoop','Timing, soft hands and jumping repeatedly.',
+ 'Side of the rim, arm\'s length from the backboard.',
+ ['Toss the ball high on the glass.','Tip it back onto the glass with one hand while in the air.','Keep it alive for as many tips as possible, then catch and finish.','Swap hands.'],
+ ['Fingertips, not the palm','Jump again as soon as you land','Stay under control - don\'t drift'],
+ 'Alternate hands every tip.','Catch with two hands and toss back up each time.',{t:{k:'count',s:30,l:'Tips in 30 s'}});
+X('RB','Box Out vs Coach',2,5,'Ball, hoop, coach','Finding, contacting and holding the opponent.',
+ 'She stands between the coach and the basket. Coach shoots or calls "shot".',
+ ['On the shot, find the coach with her eyes.','Reverse pivot backwards into the coach - bottom low, back into their legs.','Wide base, arms up and out like a "W".','Hold, then go and get the ball.'],
+ ['Find - Hit - Get','Sit low, like sitting on a chair','Arms up so she can grab the ball'],
+ 'Coach pushes to get round her (gently).','Coach stands still; she practises the pivot into contact.',{d:'p@le|c@ft|cut@le>ft',src:'th'});
+X('RB','Rebound & Outlet',2,6,'Ball, hoop, coach','Turning a rebound into the start of an attack.',
+ 'Coach on the wing near half court.',
+ ['Coach shoots (or she tosses off the glass).','Rebound, chin it.','Pivot to the outside (towards the sideline) - never to the middle.','Outlet pass to the coach and sprint up the floor.'],
+ ['Pivot to the sideline','Eyes up the floor first','Pass, then sprint'],
+ 'Coach moves; she has to find him before passing.','Stationary, no pivot, just the pass.',{d:'p@rim|c@lw|pass@rim>lw'});
+X('RB','Circle Box Out',2,4,'Ball, coach, centre circle','Holding a box out for 3-5 seconds.',
+ 'Ball on the floor in the centre circle, she stands on the circle facing the coach.',
+ ['On "go", she turns and boxes out the coach.','Coach tries to get round to touch the ball.','She wins if she holds for 5 s.'],
+ ['Move the feet with the coach','Wide base, bottom low','Don\'t hold with the hands'],
+ 'Hold for 8 s.','3 s holds, coach at half effort.',{});
+X('RB','Rebound & Putback',2,5,'Ball, hoop','Finishing a rebound straight back up without dribbling.',
+ 'Under the rim, coach shoots misses on purpose.',
+ ['Rebound, two-hand catch.','Chin it, land on two feet.','Power straight back up off two feet - no dribble.','Five in a row each side.'],
+ ['No dribble after the rebound','Two feet, two hands, up strong','Use the glass'],
+ 'Coach contacts with a pad as she goes up.','Coach hands her the ball under the rim.',{d:'p@rclose|shot@rclose'});
+X('RB','Superman Drill',3,4,'Ball, hoop','Explosive rebounding across the lane.',
+ 'She stands outside the lane on one side.',
+ ['Toss the ball high off the glass so it lands outside the other lane line.','Explode across and catch it before it bounces, landing outside the lane.','Repeat back the other way.'],
+ ['Explode sideways','Catch with two hands, land wide','Chin it on the landing'],
+ 'Count catches in 30 s.','She may let it bounce once.',{t:{k:'count',s:30,l:'Superman catches in 30 s'},d:'p@lb|cut@lb>rb'});
+X('RB','Predict the Miss',1,4,'Ball, hoop, coach','Reading where a missed shot will go.',
+ 'Coach shoots from different spots.',
+ ['As the ball leaves the coach\'s hand, she shouts "left", "right" or "long".','She chases to where she predicted.','Point for every correct call and catch.'],
+ ['Most misses go to the opposite side','Long shot = long rebound','Move at the shot, not at the rim'],
+ 'Coach shoots from further out.','Coach shoots from close.',{});
+X('RB','Offensive Rip & Swim',3,4,'Ball, hoop, coach','Getting past a box out for an offensive rebound.',
+ 'Coach boxes her out.',
+ ['On the shot, fake one way.','Swim the arm over the coach\'s shoulder (or rip under).','Step through to the ball.'],
+ ['Don\'t let them get their back on you','Low first step','Arm over, step through'],
+ 'Coach resists more.','Walk it through slowly.',{});
+X('RB','Crash From the Wing',2,4,'Ball, hoop, coach','Attacking the glass from outside.',
+ 'She starts on the wing, coach shoots.',
+ ['At the shot, crash towards the rim.','Rebound and finish or outlet.'],
+ ['Go at the shot','Hands up as you arrive','Opposite-side crash'],
+ 'Start from the corner.','Start from the block.',{});
+X('RB','Rebound & Pivot Away',1,4,'Ball, coach','Protecting a rebound from swiping hands.',
+ 'Coach stands next to her and swipes.',
+ ['Rebound and chin the ball.','Pivot away from the coach, ball protected.','Pass out to a target.'],
+ ['Elbows out, ball under the chin','Pivot foot stays down','Don\'t bring the ball low'],
+ 'Coach swipes quicker.','No swipe, just pivot.',{});
+X('RB','Two-Hand High Point',1,3,'Ball, coach','Catching the ball at the top of the jump.',
+ 'Coach tosses the ball high.',
+ ['She jumps and catches with two hands at the peak.','Lands wide and chins it.'],
+ ['Two hands','Catch at the top','Land wide'],
+ 'Higher and wider tosses.','Lower tosses, no jump needed.',{});
+// ===== FOOTWORK =====
+X('FW','Jump Stops',1,4,'Court, ball','A two-foot stop so either foot can become the pivot.',
+ 'Line on the court.',
+ ['Jog to the line and land on two feet at the same time.','Knees bent, chest up, balanced.','Add a ball: dribble, pick up, jump stop.','Coach calls "stop" at random.'],
+ ['Two feet land together','Soft, quiet landing','Chin the ball on the stop'],
+ 'From a sprint.','Walking pace.',{src:'bb'});
+X('FW','Stride Stop (1-2)',1,4,'Court, ball','A 1-2 stop that sets a pivot foot.',
+ 'Line on the court.',
+ ['Run and land on one foot, then the other.','The first foot to land is the pivot foot.','Hold the stop, pivot on the first foot.'],
+ ['First foot down is the pivot','Stop balanced, don\'t stumble','Low hips'],
+ 'At speed with a ball.','Walk-through.',{});
+X('FW','Front & Reverse Pivots',1,5,'Ball','Pivoting to create space and see the floor.',
+ 'Stationary in triple threat.',
+ ['Front pivot: step forward round the pivot foot.','Reverse pivot: step backward round the pivot foot.','Right foot, then left foot as pivot. 5 of each.'],
+ ['Pivot on the ball of the foot','Ball chinned and protected','Stay low while turning'],
+ 'Coach pressure while she pivots.','No ball.',{src:'cc'});
+X('FW','360 Pivot Circle',1,3,'Ball','Balance and control while pivoting.',
+ 'Stationary.',
+ ['Pivot all the way round (360) with one foot down.','Both directions, both pivot feet.'],
+ ['Stay low','Keep the ball protected'],
+ 'Faster, both directions.','Half turn.',{});
+X('FW','Triple Threat',1,4,'Ball, hoop','Ready to shoot, pass or drive on every catch.',
+ 'Wing or elbow.',
+ ['Catch and bring the ball to the shooting-side hip.','Knees bent, eyes on the rim.','Coach calls "shoot", "pass" or "drive" and she does it.'],
+ ['Ball on the hip','Eyes on the rim','Be a threat'],
+ 'Add a jab before the call.','Just hold the position.',{w:1});
+X('FW','Jab Step Series',2,5,'Ball, hoop','Using a jab to move a defender.',
+ 'Wing.',
+ ['Jab then shoot.','Jab then drive the same way.','Jab then cross-over step the other way.'],
+ ['Short, quick jab','Stay balanced - don\'t reach'],
+ 'Coach reacts to the jab.','Jab and hold.',{});
+X('FW','Rip Through & Go',2,5,'Ball, hoop','Sweeping the ball low across the body then attacking.',
+ 'Wing, triple threat.',
+ ['Rip the ball low across the knees.','Long first step past the imaginary defender.','Finish with a layup.'],
+ ['Sweep low','Long first step'],
+ 'Add a coach pad.','Rip only.',{});
+X('FW','Line Jumps',1,2,'Line on the floor','Quick feet and rhythm.',
+ 'Any court line.',
+ ['Two-foot jumps side to side for 20 s.','Forwards and backwards for 20 s.','One foot for 10 s each.'],
+ ['Quick and light','Stay on the toes'],
+ 'One foot only.','10 s.',{t:{k:'count',s:20,l:'Line jumps in 20 s'}});
+X('FW','Tape Ladder',1,5,'Tape or ladder','Coordination and agility.',
+ 'Ladder on the floor.',
+ ['In-in-out-out.','Lateral steps.','Hopscotch.'],
+ ['Quick feet','Arms help'],
+ 'Faster, add a ball.','Walk it.',{});
+X('FW','Lane Agility',2,3,'Lane, cones','Combine lane agility - turning on the spot.',
+ 'Lane.',
+ ['Short burst lane line to lane line.','Turn quickly on the spot at each line.'],
+ ['Plant and turn','Stay low'],
+ 'Beat the time.','Walk.',{t:{k:'time',l:'Seconds for lane agility'},src:'dp'});
+X('FW','Athletic ABCs',1,6,'Court','Agility, balance and coordination - the basics at her age.',
+ 'Across the court.',
+ ['Skipping, carioca, hops, bounds, backwards running.','Two lengths of each.'],
+ ['Have fun','Light on the feet','Arms help'],
+ 'Add a ball.','Shorter distance.',{src:'usab'});
+X('FW','One-Leg Balance Catch',1,3,'Ball, coach','Balance and body control.',
+ 'Standing on one leg.',
+ ['Coach passes; she catches and passes back while balanced.','10 each leg.'],
+ ['Stable hip','Soft knee'],
+ 'Passes off to the side.','Two feet.',{});
+X('FW','Hop-Step Layup Take-Off',2,5,'Ball, hoop','Two-foot finishing footwork.',
+ 'Wing.',
+ ['Dribble, hop into a two-foot take-off.','Finish off the glass.'],
+ ['Up, not out','Balanced'],
+ 'At speed.','Walk.',{});
+X('FW','Catch & Pivot (Inside Foot)',2,5,'Ball, coach','Choosing the right pivot foot to square up.',
+ 'Wing, coach passes from the top.',
+ ['Catch and pivot on the inside foot (nearest the basket).','Square up to the rim in triple threat.','Add a shot.'],
+ ['Inside foot','Square up'],
+ 'Straight into a shot.','No ball.',{w:1});
+X('FW','Stop on a Dime',1,4,'Court','Stopping on the whistle.',
+ 'Court.',
+ ['Sprint; on the whistle, jump stop.','Hold balance 2 s.'],
+ ['Balanced stop','Knees bent'],
+ 'With the ball.','Jog.',{});
+X('FW','Drop Step (Post)',2,5,'Ball, hoop','Post move footwork.',
+ 'Low block, back to the basket.',
+ ['Catch, feel the defender, drop step to the baseline.','Power layup.'],
+ ['Seal','Power up'],
+ 'Coach defends.','Walk.',{d:'p@lb|shot@lb'});
+X('FW','Soft Landings (Frog Jumps)',1,3,'Court','Safe landing mechanics.',
+ 'Court.',
+ ['Frog jumps, stick the landing, hold 2 s.'],
+ ['Knees over toes','Quiet landing'],
+ 'Single-leg.','Smaller jumps.',{});
+
+// ===== EXPANSION PACK (Oct 2026) =====
+// --- Shooting & finishing ---
+X('SH','Chair Form Shooting',1,5,'Ball, hoop, chair','Takes the legs out so she feels the arm path and wrist on their own.',
+ 'Chair 1 m in front of the rim, Isabella sitting on the front edge.',
+ ['Sit tall, feet flat, ball at the set point above the eye.','Shoot one-handed - only the arm, wrist and fingers move.','Hold the follow-through until the ball lands.','10 shots, then stand up and shoot 10 from the same spot.'],
+ ['Elbow under the ball','Snap and hold','Feel the ball roll off the index and middle fingers'],
+ 'Move the chair back half a step.','Shoot at the backboard square instead of the rim.',{d:'p@front|shot@front'});
+X('SH','Eyes-Closed Release',2,4,'Ball, hoop','Builds feel - she learns what a good release feels like, not just how it looks.',
+ 'Close range, any spot she makes easily.',
+ ['Set feet, look at the rim, then close her eyes.','Shoot with eyes closed, hold the follow-through.','Before opening her eyes she guesses: make, short, long, left or right.','Coach tells her if the guess was right.'],
+ ['Same routine every time','Trust the follow-through','Guessing right is the win, not the make'],
+ 'Two steps further out.','Eyes open on the set-up, close only on the release.',{});
+X('SH','Rim-Line Swish Lines',1,6,'Ball, hoop, tape','Straight shooting line from the floor to the rim.',
+ 'Tape a straight line on the floor from the rim out to the free throw line.',
+ ['She stands with her shooting foot on the tape.','Shoots - the ball must travel straight up the line.','Make 5 at three distances along the tape.'],
+ ['Toes, knee, elbow and wrist all on the line','No side spin','Finish pointing at the rim'],
+ 'Off a one-step catch onto the line.','Closest spot only.',{d:'p@mid|shot@mid'});
+X('SH','Make-Miss Reset Game',2,6,'Ball, hoop','Teaches her to reset after a miss instead of rushing the next shot.',
+ 'Elbow or block.',
+ ['After every miss she does a reset: two dribbles, deep breath, routine.','After every make she can shoot straight away.','Count makes out of 20.'],
+ ['Misses happen - the reset matters','Same routine after a miss','Slow is smooth'],
+ 'Add a coach "boo" from behind on a miss (fun pressure).','Out of 10.',{t:{k:'outof',n:20,l:'Makes out of 20 (reset after misses)'}});
+X('SH','Pass, Catch & Shoot 3 Spots',2,8,'Ball, hoop, coach passer','Catch-and-shoot rhythm moving between spots.',
+ 'Spots: left elbow, free throw line, right elbow. Coach under the rim.',
+ ['Shoot from the left elbow off a pass.','Sprint to the next spot with hands ready.','Five rounds of all three.'],
+ ['Show the target hands before the pass','Feet set as the ball arrives','Same shot at every spot'],
+ 'Add a hop into every catch.','Walk between spots.',{t:{k:'makes',s:60,l:'3-spot makes in 60 s'},d:'c@rim|p@le|k@ft|k@re|pass@rim>le|cut@le>ft|cut@ft>re'});
+X('SH','Pull-Up Off the Crossover',3,8,'Ball, hoop, cone','Shooting off a change of direction.',
+ 'Cone at the top of the key, shooting spot at the elbow.',
+ ['Dribble at the cone.','Crossover at the cone, then one hard dribble.','Pull up at the elbow.'],
+ ['Cross low','Last dribble hard','Square before rising'],
+ 'Coach steps in as the "defender" after the cross.','Walk-speed crossover.',{d:'p@top|k@ft|drib@top>ft|drib@ft>re|shot@re'});
+X('SH','Layup Lines Both Sides',1,6,'Ball, hoop','High-rep layups with the correct feet on both sides.',
+ 'Start at the right wing, then the left.',
+ ['Dribble in from the wing, finish the layup.','Rebound, dribble out to the other wing.','Come in and finish with the other hand.','Count makes.'],
+ ['Right-left-up, left-right-up','High off the glass','Correct hand every time'],
+ 'Only the weak-hand side counts.','One-step layups from close.',{t:{k:'makes',s:60,l:'Layups in 60 s (alternate sides)'},d:'p@rw|drib@rw>rb|shot@rb'});
+X('SH','Inside-Hand Layups',2,8,'Ball, hoop','Finishing with the inside hand to avoid a shot blocker.',
+ 'Wing approaches.',
+ ['From the right side, take off as normal but finish with the left (inside) hand.','Ball goes up the middle of the rim area.','Mirror on the left side.'],
+ ['Keep the ball away from the defender','Soft touch','Use the front of the rim'],
+ 'Coach holds a pad on the outside.','Stand close and just practise the inside-hand finish.',{});
+X('SH','Floater Intro',3,8,'Ball, hoop','A one-hand soft high shot for when a big defender is at the rim.',
+ 'Lane, about 2 m from the rim.',
+ ['Dribble into the lane.','Jump off one or two feet and push the ball high.','Release earlier than a layup, soft wrist.'],
+ ['High arc over the hand','Release early','Soft fingertips'],
+ 'Coach holds a pad high.','Stand still and float it.',{});
+X('SH','Free Throw Ladder',2,6,'Ball, hoop','Pressure free throws that build up.',
+ 'Free throw line.',
+ ['Make 1 in a row, then 2 in a row, then 3, then 4.','A miss restarts the current step.','Count total shots.'],
+ ['Routine first','Breathe out','Hold the follow-through'],
+ 'Climb to 5.','Stop at 3.',{t:{k:'time',l:'Seconds to finish the ladder'}});
+X('SH','Shooting Golf',2,8,'Ball, hoop, 9 cones','A fun 9-hole game: fewest shots wins.',
+ 'Nine cones around the key - holes 1 to 9.',
+ ['At each cone count how many shots it takes to make one.','Add up her score for the "round".','Try to beat her best round.'],
+ ['Treat every shot like it counts','Pick the right shot for the spot'],
+ 'Make 2 at each hole.','Holes closer to the rim.',{});
+// --- Dribbling ---
+X('DR','Stationary Combo Ladder',2,6,'Ball','Links moves together without losing control.',
+ 'Stationary, low stance.',
+ ['Cross, then between, then behind - one rep.','10 reps without losing the ball.','Then reverse the order.'],
+ ['Stay low the whole time','Eyes up','Smooth, not rushed'],
+ 'Add a hesitation in the middle.','Two moves only.',{t:{k:'count',s:30,l:'Combos in 30 s'}});
+X('DR','Freeze Dribble',1,4,'Ball, coach','Control and reaction - stop and hold the ball still on a call.',
+ 'Open space.',
+ ['She dribbles around.','On "freeze" she stops with the ball protected in a jump stop.','On "go" she starts again with the other hand.'],
+ ['Jump stop','Chin the ball','Change hands on go'],
+ 'Freeze in a dribble - keep the ball alive.','Walk.',{});
+X('DR','Cone Pick-Ups',1,5,'Ball, cones or tennis balls','Dribbling low while bending down - control and balance.',
+ 'Six cones scattered on the court.',
+ ['She dribbles to each cone and picks it up with her free hand.','Brings it back to a base.','Keep the dribble going the whole time.'],
+ ['Low dribble when bending','Eyes up between cones','Use both hands'],
+ 'Weak hand only.','Three cones.',{t:{k:'time',l:'Seconds to collect 6 cones'}});
+X('DR','Sideline Weave',1,5,'Ball, court','Changing hands across the court.',
+ 'Sideline to sideline.',
+ ['Dribble diagonally, cross to the other hand at each line on the floor.','Down and back.'],
+ ['Cross on the line','Push the ball ahead'],
+ 'Between the legs on each line.','Walk.',{});
+X('DR','Two-Ball Pound & Cross',3,6,'2 balls','Hand strength and control on both sides.',
+ 'Stationary.',
+ ['Pound both balls for 10.','Then cross both at the same time (one in front, one behind).','Alternate.'],
+ ['Push hard','Weak hand sets the rhythm'],
+ 'Walk forward.','Pound only.',{});
+X('DR','Dribble Knockout (vs Coach)',2,5,'2 balls, lane','Protecting the ball while attacking someone else\'s.',
+ 'Both dribble inside the lane.',
+ ['Each tries to knock the other\'s ball out while keeping their own.','First to 3 knock-outs wins.'],
+ ['Body between ball and coach','Eyes up','Change hands'],
+ 'Smaller area.','Coach dribbles weak hand only.',{});
+X('DR','Hesitation Crossover',2,6,'Ball, cone','Freeze the defender then change direction.',
+ 'Cone at the top of the key.',
+ ['Speed dribble, hesitate at the cone.','Then crossover and burst past.','Finish at the rim.'],
+ ['Hesitate with the chest up','Cross low and tight','Explode'],
+ 'Add a coach defender.','Slow tempo.',{d:'p@half|k@top|drib@half>top|drib@top>lb|shot@lb'});
+X('DR','In-and-Out Dribble',2,6,'Ball, cone','A fake crossover - the ball goes in and comes back out.',
+ 'Cone at the elbow.',
+ ['Dribble at the cone with the right hand.','Push the ball in as if crossing, then roll the hand back out.','Attack past the cone the same side.'],
+ ['Sell it with the shoulders','Hand on top then outside','Go the same way fast'],
+ 'Coach reacts - read the step.','Stationary reps first.',{});
+X('DR','Full-Court Change of Pace',2,5,'Ball, court','Fast-slow-fast to beat defenders.',
+ 'Baseline.',
+ ['Sprint dribble to the free throw line.','Slow to a walk-dribble to half court.','Burst to the other end and finish.'],
+ ['Change speed sharply','Eyes up'],
+ 'Coach calls the speed changes.','Half court only.',{});
+X('DR','Pressure Bag Dribble',2,5,'Ball, coach, pad','Dribbling through light contact.',
+ 'Coach with a pad alongside her.',
+ ['She dribbles up the lane while coach bumps lightly with the pad.','Keep the dribble low and protected.'],
+ ['Off arm up to protect','Low dribble','Keep going forward'],
+ 'Weak hand.','Coach just walks beside.',{});
+// --- Passing ---
+X('PA','Wall Pass Circuit',1,5,'Ball, wall','Chest, bounce and overhead in one quick circuit.',
+ '2 m from the wall.',
+ ['10 chest, 10 bounce, 10 overhead.','Catch each one cleanly before the next.'],
+ ['Step to the target','Thumbs down finish','Catch with ready hands'],
+ 'One-hand passes.','Five of each.',{t:{k:'count',s:30,l:'Clean wall passes in 30 s'}});
+X('PA','Pass Through the Hoop',1,5,'Ball, hula hoop, coach','Accuracy through a target.',
+ 'Coach holds a hoop up between them.',
+ ['She passes through the hoop to the coach.','Coach moves the hoop higher, lower or to the side.'],
+ ['Eyes on the target','Step and snap'],
+ 'Smaller hoop / further away.','Bigger target, closer.',{t:{k:'outof',n:10,l:'Passes through the hoop out of 10'}});
+X('PA','Jump Stop, Pivot & Pass',1,5,'Ball, coach','Footwork into a pass - no travelling.',
+ 'She dribbles towards a cone.',
+ ['Dribble, jump stop at the cone.','Pivot to face the coach.','Pass and receive back.'],
+ ['Two-foot stop','Pivot foot stays down','Step into the pass'],
+ 'Coach pressures the pivot.','Walk up to the cone.',{});
+X('PA','Wrap-Around Pass',3,5,'Ball, coach','Passing around a defender low.',
+ 'Coach stands as a defender.',
+ ['Step low around the coach\'s leg.','One-hand bounce pass to a target.'],
+ ['Low step','Pass away from the defender'],
+ 'Coach mirrors.','Coach still.',{});
+X('PA','Skip Pass to the Corner',2,5,'Ball, coach','Long, flat pass across the floor.',
+ 'She is on one wing, coach in the opposite corner.',
+ ['Overhead skip pass across to the coach.','Pass should arrive at the coach\'s chest, not loop.'],
+ ['Use the legs','Flat, not lobbed'],
+ 'Faster release.','Halfway distance.',{d:'p@lw|c@rc|pass@lw>rc'});
+X('PA','Pocket Pass',3,5,'Ball, coach','Short bounce pass to a cutter.',
+ 'Coach cuts across the lane.',
+ ['She dribbles towards the coach.','Bounce pass into the coach\'s "pocket" as he cuts.'],
+ ['Pass to where they will be','Soft bounce'],
+ 'Coach cuts faster.','Coach stands still.',{});
+X('PA','Lead Pass to a Cutter',2,6,'Ball, coach, hoop','Passing ahead so the cutter catches in stride.',
+ 'Coach cuts from the wing to the rim.',
+ ['She passes ahead of the coach\'s run.','Coach finishes the layup (or she does when swapped).'],
+ ['Lead the runner','Target hand'],
+ 'Coach cuts faster.','Coach walks.',{d:'p@top|c@rw|cut@rw>rb|pass@top>rb'});
+X('PA','Catch on the Move Layups',2,6,'Ball, coach, hoop','Catching while running then finishing legally.',
+ 'Coach at the elbow.',
+ ['She runs to the rim, coach passes.','Catch in stride, 1-2 steps, layup.'],
+ ['Catch with two hands','Steps after the catch','Correct hand finish'],
+ 'Pass from further out.','Walk.',{d:'c@le|p@rw|cut@rw>rb|pass@le>rb|shot@rb'});
+X('PA','Rapid Fire Partner Passes',1,3,'Ball, coach','Quick hands and fast catches.',
+ 'Coach 2 m away.',
+ ['Fast chest passes for 30 s.','Count clean catches.'],
+ ['Hands ready','Short, sharp passes'],
+ 'Bounce passes.','3 m away.',{t:{k:'count',s:30,l:'Partner passes in 30 s'}});
+X('PA','Pass Accuracy Ladder',2,6,'Ball, wall, tape','Pass accuracy from further away.',
+ 'Wall target, step back after every 3 hits.',
+ ['Three hits on the target, step back.','Miss twice and step forward.'],
+ ['Eyes first','Step to the target'],
+ 'Smaller target.','Bigger target.',{t:{k:'time',l:'Seconds to finish the ladder'}});
+// --- Defence ---
+X('DE','Shadow Slides',1,4,'Coach','Reacting to direction with clean slides.',
+ 'Coach faces her across the lane.',
+ ['Coach points or moves; she slides to mirror.','30 s rounds.'],
+ ['Push off the back foot','Low hips'],
+ 'Coach dribbles.','Slower changes.',{});
+X('DE','Sprint, Stop & Stance',1,4,'Court','Getting into stance quickly from running.',
+ 'Baseline.',
+ ['Sprint; on the whistle, stop in a perfect stance.','Hold 3 s.'],
+ ['Stop balanced','Hands up','Low'],
+ 'Add a slide after the stop.','Jog.',{});
+X('DE','Ball-Pressure Hands',2,4,'Ball, coach','Hands that trace the ball without fouling.',
+ 'Coach holds the ball and moves it around.',
+ ['She mirrors the ball with her hands, staying in stance.','Swipe up only if the ball comes low.'],
+ ['Trace the ball','No reaching','Feet stay active'],
+ 'Coach adds pivots.','Slower ball movement.',{});
+X('DE','Contain the Drive',2,6,'Ball, coach, cones','Staying in front on a straight-line drive.',
+ 'Coach starts at the top with the ball, cones mark a lane.',
+ ['Coach drives at half speed; she retreat-slides staying chest to ball.','Stop the coach before the cone.'],
+ ['Head in front of the ball','Retreat step','Don\'t reach'],
+ 'Coach at three-quarter speed.','Walk.',{});
+X('DE','Recovery Run & Contest',2,5,'Ball, coach','Chasing from behind and contesting without fouling.',
+ 'Coach has a head start dribbling to the rim.',
+ ['She sprints to catch up.','Contest the layup from the side, hand straight up.'],
+ ['Sprint','Hand up, not across','No body contact'],
+ 'Shorter head start.','Bigger head start.',{});
+X('DE','Defensive Slide Ladder',1,4,'Tape ladder','Quick lateral feet.',
+ 'Ladder laid sideways.',
+ ['Slide through each box with two feet in, two out.','Left and right.'],
+ ['Low','Quick'],
+ 'Faster.','Walk.',{});
+X('DE','Charge Line Stance',2,3,'Lane','Holding a strong position in front of a driver.',
+ 'Outside the restricted area.',
+ ['She sets feet, chest up, arms in.','Coach jogs into her gently - she stays strong and still.'],
+ ['Feet set early','Chest up','Arms in'],
+ 'Slightly firmer contact.','No contact - just hold the stance.',{});
+X('DE','Closeout & Box',2,5,'Ball, coach','Closeout, contest, then box out.',
+ 'Coach on the wing with the ball.',
+ ['Closeout with choppy steps, hand up.','On the shot, find the coach and box out.','Go get the rebound.'],
+ ['Chop, contest, find, hit, get'],
+ 'Coach drives on some reps.','No shot.',{d:'p@rim|c@lw|cut@rim>lw'});
+X('DE','Lane Line Touches',1,2,'Lane','Lateral conditioning.',
+ 'Lane lines.',
+ ['Slide across the lane, touch each line.','Count touches in 30 s.'],
+ ['Low hands','No crossing'],
+ '45 s.','20 s.',{t:{k:'count',s:30,l:'Line touches in 30 s'}});
+X('DE','Steal the Bacon',1,6,'Ball, court','A fun reaction game with defence and attack.',
+ 'Ball in the middle, she and coach on opposite sides.',
+ ['On the call, both go for the ball.','Whoever gets it attacks; the other defends.'],
+ ['React fast','Get in stance quickly'],
+ 'Coach starts closer.','She starts closer.',{});
+// --- Rebounding ---
+X('RB','Rebound Pick-Up Race',1,4,'2 balls, hoop','Quick hands and grabbing the ball strong.',
+ 'Two balls on the floor near the rim.',
+ ['Pick up a ball, finish a layup, get the next ball.','Keep going for 30 s.'],
+ ['Two hands on the ball','Strong finish'],
+ 'Three balls.','One ball.',{t:{k:'makes',s:30,l:'Rebound race makes in 30 s'}});
+X('RB','Toss, Turn & Catch',1,4,'Ball, wall or backboard','Reacting to an unpredictable bounce.',
+ 'Facing away from the wall.',
+ ['Coach throws the ball off the wall.','She turns on the call and catches.'],
+ ['Quick turn','Catch high'],
+ 'Turn later.','Turn earlier.',{});
+X('RB','Weak-Side Crash',2,4,'Ball, coach','Going to the weak side where most misses land.',
+ 'She starts on the opposite block from the shot.',
+ ['Coach shoots from one side.','She crashes the weak side to rebound.'],
+ ['Misses go long and opposite','Hands up'],
+ 'From the corner.','From the block.',{});
+X('RB','Rebound & Outlet Race',2,5,'Ball, hoop, coach','Speed from rebound to pass.',
+ 'Coach on the wing with a stopwatch.',
+ ['Coach shoots; she rebounds, pivots and outlets.','Time the gap from catch to pass.'],
+ ['Pivot to the outside','Pass fast'],
+ 'Longer outlet.','No timing.',{t:{k:'time',l:'Seconds rebound to outlet'}});
+X('RB','Jump Rope Taps',1,3,'Skipping rope','Quick, springy jumping for rebounding.',
+ 'Open space.',
+ ['Skip for 30 s.','Count skips.'],
+ ['Light on the toes','Small jumps'],
+ 'One foot.','20 s.',{t:{k:'count',s:30,l:'Skips in 30 s'}});
+X('RB','Two-Hand Rip',1,3,'Ball, coach','Securing the ball through a light tug.',
+ 'Coach holds one side of the ball.',
+ ['She grabs and rips the ball away with two hands.','Chin it.'],
+ ['Strong grip','Rip and chin'],
+ 'Coach pulls harder.','Coach lets go easily.',{});
+X('RB','Box-Out Hold & Go',2,4,'Ball, coach','Holding a box out then going for the ball.',
+ 'Coach behind her, ball tossed off the glass.',
+ ['Hold the box out for 2 s.','Then go get the ball.'],
+ ['Wide base','Then pursue'],
+ 'Coach pushes.','No push.',{});
+X('RB','Putback Ladder',2,4,'Ball, hoop','Finishing rebounds repeatedly.',
+ 'Under the rim.',
+ ['Toss off the glass, catch, putback.','Make 3, then 5, then 7 in a row.'],
+ ['Two hands','Up strong'],
+ 'Pad contact.','3 in a row only.',{});
+// --- Footwork ---
+X('FW','Quick Feet Box',1,3,'4 cones','Fast feet in all directions.',
+ 'Four cones in a small square.',
+ ['Tap each cone in order as fast as possible.','Then reverse.'],
+ ['Light feet','Low centre'],
+ 'Coach calls random cones.','Walk it.',{t:{k:'time',l:'Seconds round the box'}});
+X('FW','Cone Reaction Sprints',1,4,'Cones, coach','Reaction and acceleration.',
+ 'Coloured cones around her.',
+ ['Coach calls a colour, she sprints to it and back.'],
+ ['Push off fast','Stop under control'],
+ 'Two colours in a row.','Walk.',{});
+X('FW','Lateral Hops',1,3,'Line','Balance and landing control.',
+ 'Line on the floor.',
+ ['Single-leg hop over the line and stick the landing.','Five each leg.'],
+ ['Soft knee','Hold 2 s'],
+ 'Faster hops.','Two feet.',{});
+X('FW','Pivot Away From Pressure',2,4,'Ball, coach','Protecting the ball with the pivot.',
+ 'Coach pressures.',
+ ['She holds the ball, pivots away from the coach\'s hands.','Keeps the same pivot foot.'],
+ ['Chin the ball','Pivot foot stays'],
+ 'Coach closer.','Coach slow.',{});
+X('FW','Jump Stop Into Shot',2,5,'Ball, hoop','Stopping balanced then shooting.',
+ 'Dribble into the elbow.',
+ ['Dribble, two-foot jump stop.','Rise and shoot.'],
+ ['Stop balanced','Then shoot'],
+ 'From further out.','Walk.',{d:'p@top|drib@top>le|shot@le'});
+X('FW','Reverse Pivot Seal',2,4,'Ball, coach','Using a reverse pivot to seal for a pass.',
+ 'Low block.',
+ ['Coach stands behind; she reverse pivots to seal and shows a target hand.'],
+ ['Low','Wide','Target hand'],
+ 'Add a catch.','No coach.',{});
+X('FW','Skipping Patterns',1,4,'Court','Coordination and rhythm.',
+ 'Baseline to half court.',
+ ['High skips, low skips, side skips.'],
+ ['Light','Arms swing'],
+ 'Faster.','Walk.',{src:'usab'});
+X('FW','Mirror Footwork',1,4,'Coach','Copying footwork moves.',
+ 'Coach faces her.',
+ ['Coach does a footwork move; she copies it.','Jab, pivot, slide, hop.'],
+ ['Watch closely','Stay balanced'],
+ 'Faster.','Slower.',{});
+
+/* ================= NAV ================= */
+let PAGE='home';
+function go(p){PAGE=p;menu(false);const nb=$$('.nav button').find(b=>b.dataset.p===p);if(nb&&$('#tbTitle'))$('#tbTitle').textContent=nb.textContent.trim();$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));(R[p]||(()=>{}))();window.scrollTo(0,0);try{localStorage.setItem('iso_page',p)}catch(e){}}
+function menu(open){const n=$('#nav');if(!n)return;n.classList.toggle('open',open);$('#scrim').classList.toggle('on',open);document.body.classList.toggle('locked',open);$('#menuBtn').setAttribute('aria-expanded',open)}
+function navNext(){const n=nextInfo();if($('#tbNext'))$('#tbNext').textContent=n?'Next: '+fmtD(n.date)+' '+S.player.start+' · '+n.rel:S.player.name+' 1-to-1';$('#brandName').textContent=S.player.name;$('#navNext').innerHTML=n?`<small>Next session</small><b>${n.rel}</b><span>${n.label}</span>`:'<small>No session days set</small>'}
+const R={};
+const doneSessions=()=>S.sessions.filter(s=>s.status==='done').sort((a,b)=>a.date<b.date?1:-1);
+function sessMins(s){const m={};BK.forEach(b=>m[b]=0);(s.items||[]).forEach(it=>{const d=it.did&&drill(it.did);if(d)m[d.b]+=+it.mins||0});return m}
+function miniBars(s){const m=sessMins(s),t=Object.values(m).reduce((a,b)=>a+b,0)||1;return '<div class="minibars">'+BK.filter(b=>m[b]).map(b=>`<i style="width:${m[b]/t*100}%;background:${BLOCKS[b].hex}" title="${BLOCKS[b].n} ${m[b]} min"></i>`).join('')+'</div>'}
+function skillPct(b){const L=SKILLS[b];return Math.round(L.reduce((a,s)=>a+(S.skills[b+'|'+s]||0),0)/(L.length*4)*100)}
+function pbs(){const out={};S.timed.forEach(t=>{const k=t.key;const v=t.kind==='time'?t.time:(t.kind==='count'?t.count:t.makes);if(v==null)return;const better=t.kind==='time'||/lower/i.test(t.label||'')?(a,b)=>a<b:(a,b)=>a>b;if(!out[k]||better(v,out[k].v))out[k]={v,t}});return out}
+function fmtTimed(t){if(t.kind==='time')return t.time.toFixed(1)+' s';if(t.kind==='count')return t.count+'';return t.makes+'/'+t.att+(t.att?' ('+pct(t.makes,t.att)+'%)':'')}
+
+/* ================= OVERVIEW ================= */
+R.home=function(){
+ const p=S.player,n=nextInfo(),done=doneSessions();
+ const since=new Date();since.setDate(since.getDate()-30);const s30=iso(since);
+ const sh30=S.shots.filter(s=>s.date>=s30),m30=sh30.reduce((a,s)=>a+s.m,0),a30=sh30.reduce((a,s)=>a+s.a,0);
+ const allA=S.shots.reduce((a,s)=>a+s.a,0);
+ const pb=pbs();
+ const nextPlan=n&&S.sessions.find(s=>s.date===n.date&&s.status!=='done');
+ $('#p-home').innerHTML=`
+ <div class="hero">
+  <div class="eyebrow">${esc(p.team)} · 1-to-1 programme</div>
+  <div class="big">${esc(p.name)} <span class="o">1-to-1</span></div>
+  <div class="row" style="margin-bottom:16px">
+   <span class="pill gold">Focus: <b>${esc(p.focus)}</b></span>
+   <span class="pill pur">${p.days.map(d=>DOW[d]).join(' & ')} · ${p.start}-${p.end}</span>
+   <span class="pill">Age <b>${esc(p.age)}</b></span>
+   <span class="pill green">Up-and-coming star ★</span>
+  </div>
+  <div class="row"><button class="btn pri" onclick="planNext()">${nextPlan?'Open next session plan':'Plan the next session'}</button><button class="btn" onclick="go('timed')">Start a timed drill</button><button class="btn" onclick="go('shooting')">Log shots</button><button class="btn ghost" onclick="go('library')">Browse ${allDrills().length} drills</button></div>
+ </div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Next session</small><b style="color:var(--gold)">${n?n.rel:'—'}</b><span>${n?n.label:'Set days in Player & data'}</span></div>
+  <div class="card kpi"><small>Sessions completed</small><b>${done.length}</b><span>${S.sessions.filter(s=>s.status!=='done').length} planned ahead</span></div>
+  <div class="card kpi"><small>Shooting · last 30 days</small><b>${a30?pct(m30,a30)+'%':'—'}</b><span>${m30}/${a30} makes · ${allA} shots logged all-time</span></div>
+  <div class="card kpi"><small>Timed-drill records</small><b>${Object.keys(pb).length}</b><span>${S.timed.length} timed attempts logged</span></div>
+ </div>
+ <div class="grid g21" style="margin-bottom:16px">
+  <div class="card glow"><div class="ch"><h2>Shooting accuracy trend</h2><span class="muted small">% made per training day</span></div><div id="homeTrend"></div></div>
+  <div class="card"><div class="ch"><h2>Six building blocks</h2><button class="btn sm ghost" onclick="go('skills')">Tracker →</button></div>
+   ${BK.map(b=>{const v=skillPct(b);return `<div style="margin:10px 0"><div class="row small" style="justify-content:space-between"><span><i class="dot" style="background:${BLOCKS[b].hex}"></i> ${BLOCKS[b].full}</span><b>${v}%</b></div><div class="bar" style="margin-top:5px"><i style="width:${v}%;background:${BLOCKS[b].hex}"></i></div></div>`}).join('')}
+   <div class="muted small" style="margin-top:8px">Skill mastery, from the Skills tracker (0% not started → 100% game-ready on every skill).</div></div>
+ </div>
+ <div class="grid g3">
+  <div class="card"><div class="ch"><h2>Recent sessions</h2><button class="btn sm ghost" onclick="go('sessions')">All →</button></div>
+   ${done.slice(0,5).map(s=>`<div class="sess" onclick="openSession('${s.id}')"><div class="d"><b>${pd(s.date).getDate()}</b><small>${MON[pd(s.date).getMonth()]}</small></div><div><b>${esc(s.focus||'Session')}</b><div class="muted small">${(s.items||[]).length} drills${s.effort?' · effort '+'★'.repeat(s.effort):''}</div>${miniBars(s)}</div><span class="muted">›</span></div>`).join('')||'<div class="empty">No completed sessions yet.<br>Plan one, run it, then mark it complete.</div>'}
+  </div>
+  <div class="card"><div class="ch"><h2>Personal bests</h2><button class="btn sm ghost" onclick="go('timed')">Timed →</button></div>
+   ${Object.values(pb).slice(0,7).map(({t})=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(t.label)}</span><span class="sp"></span><b style="color:var(--gold)">${fmtTimed(t)}</b></div>`).join('')||'<div class="empty">Records appear here as soon as you save a timed drill.</div>'}
+  </div>
+  <div class="card"><div class="ch"><h2>Already worked on</h2><button class="btn sm ghost" onclick="go('settings')">Edit</button></div>
+   <div class="chips">${p.worked.map(w=>`<span class="pill green">✓ ${esc(w)}</span>`).join('')}</div>
+   <h3 style="margin-top:16px">Goal</h3><div class="ink2">${esc(p.goals)}</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="ch"><h2>Coaching an 8-year-old - worth keeping in view</h2></div>
+  <div class="grid g3 small ink2">
+   <div class="note"><b style="color:var(--ink)">Right-sized kit.</b> Mini-basketball uses a size 5 ball and a lower rim (2.60 m). If you can drop the ring or use a size 5, her form will hold up much better than heaving a bigger ball at 3.05 m.</div>
+   <div class="note"><b style="color:var(--ink)">Form before range.</b> Keep shooting inside the distance where her form doesn't break. Step back only after 7-8 out of 10 from a spot.</div>
+   <div class="note"><b style="color:var(--ink)">Load & fun.</b> USA Basketball's guidance for this age is short, game-like sessions, lots of variety, and at least one rest day a week. With her training every day, keep an eye on sore knees/heels and energy.</div>
+  </div></div>`;
+ const days={};S.shots.forEach(s=>{days[s.date]=days[s.date]||{m:0,a:0};days[s.date].m+=s.m;days[s.date].a+=s.a});
+ const pts=Object.keys(days).sort().slice(-14).map(d=>({x:pd(d).getDate()+' '+MON[pd(d).getMonth()],y:pct(days[d].m,days[d].a),t:`<b>${pct(days[d].m,days[d].a)}%</b> · ${days[d].m}/${days[d].a} · ${fmtD(d)}`}));
+ lineChart($('#homeTrend'),pts,{yMax:100,unit:'%',empty:'Log some shots and her accuracy trend appears here.'});
+};
+function planNext(){const n=nextInfo();let s=n&&S.sessions.find(x=>x.date===n.date&&x.status!=='done');if(!s){s=newSession(n?n.date:today())}S.cur=s.id;save();go('plan')}
+function newSession(date){const s={id:uid(),date,focus:S.player.focus,goal:'',items:[],status:'planned',went:'',work:'',homework:'',effort:0,created:today()};S.sessions.push(s);return s}
+function openSession(id){S.cur=id;save();go('plan')}
+
+/* ================= PLANNER ================= */
+const TEMPLATES={
+ 'Shooting form focus':[['Athletic ABCs',6],['Ball-Handling Warm-Up Series',5],['Lying-Down Form Flicks',3],['One-Hand Form Shooting',10,'Make 10 from each step'],['Guide-Hand Add-On',6],['BEEF Checkpoints',5],['Stationary Spot Shooting',10,'7/10 per spot'],['Minute Layups',3,'Beat PB'],['Free Throw Routine',6,'6/10'],['Swish Only',6]],
+ 'All-round (six blocks)':[['Athletic ABCs',5],['Pound Dribbles (Low / Mid / High)',5],['One-Hand Form Shooting',8],['Zig-Zag Crossovers',6],['Wall Chest Pass Target',4],['Catch & Shoot: Hop Step',8],['Zig-Zag Slides',5],['Box Out vs Coach',5],['Minute Layups',3],['Mikan Drill',4],['Beat the Coach',7]],
+ 'Finishing & attacking':[['Jump Stops',4],['Ball-Handling Warm-Up Series',5],['One-Hand Form Shooting',8],['Right-Hand Layup Steps',7],['Left-Hand Layup Steps',7],['Reverse Layups',7],['Out Dribble (Push Out)',7],['Attack the Rim: Wing Drives',8],['Minute Layups',3],['Free Throw Routine',4]],
+ 'Shooting on the move':[['Line Jumps',2],['Ball-Handling Warm-Up Series',5],['One-Hand Form Shooting',8],['Dip & Rise Catch Series',6],['Catch & Shoot: Hop Step',8],['Catch & Shoot: 1-2 Step',7],['One-Dribble Pull-Up',8],['Retreat Dribble',6],['Star Shooting Minute',6],['Two In A Row',4]]
+};
+function curSession(){let s=S.sessions.find(x=>x.id===S.cur);return s}
+R.plan=function(){
+ let s=curSession();
+ if(!s){const up=upcoming(6);$('#p-plan').innerHTML=`<div class="ph"><div><div class="eyebrow">Session planner</div><h1>Plan a <span class="o">session</span></h1><p class="sub">Pick a session date to start a plan. Your Monday and Thursday 06:30 slots are listed first.</p></div></div>
+  <div class="card"><h2>Upcoming sessions</h2><div class="row">${up.map(d=>{const ex=S.sessions.find(x=>x.date===d&&x.status!=='done');return `<button class="btn ${ex?'pur':''}" onclick="pickDate('${d}')">${fmtD(d)}${ex?' · planned':''}</button>`}).join('')}</div>
+  <div class="row" style="margin-top:14px"><label class="f"><span>Or another date</span><input type="date" id="otherDate" value="${today()}"></label><button class="btn" style="align-self:flex-end" onclick="pickDate($('#otherDate').value)">Start plan</button></div></div>`;return}
+ const total=s.items.reduce((a,i)=>a+(+i.mins||0),0),avail=minsBetween(S.player.start,S.player.end);
+ let t=S.player.start;
+ const rows=s.items.map((it,i)=>{const d=it.did&&drill(it.did);const c=d?BLOCKS[d.b].hex:'#7D7A8C';const st=t;t=addMin(t,+it.mins||0);
+  return `<div class="item" style="--c:${c}">
+   <div class="time">${st}<small>${it.mins} min</small></div>
+   <div><div class="row" style="gap:8px">${d?bchip(d.b):'<span class="bchip" style="color:#B9B6C6;border-color:#2E3140">Note</span>'}<span class="nm" ${d?`onclick="showDrill('${d.id}')"`:''}>${esc(d?d.n:it.name)}</span>${d&&d.t?'<span class="tag t">⏱ timed</span>':''}${s.status==='done'?`<span class="sp"></span><span class="chips">${[1,2,3].map(r=>`<button class="chip ${it.rating>=r?'on':''}" onclick="rate(${i},${r})" title="How did it go?">★</button>`).join('')}</span>`:''}</div>
+    <div class="flds"><input type="text" placeholder="Target (e.g. 7/10 per spot)" value="${esc(it.target||'')}" oninput="itSet(${i},'target',this.value)"><input type="text" placeholder="Notes / what to watch" value="${esc(it.notes||'')}" oninput="itSet(${i},'notes',this.value)"></div></div>
+   <div class="ctl noprint"><div class="stepper"><button onclick="itMin(${i},-1)">−</button><b>${it.mins}m</b><button onclick="itMin(${i},1)">+</button></div><div class="row" style="gap:4px"><button class="btn sm icon" onclick="itMove(${i},-1)" title="Up">↑</button><button class="btn sm icon" onclick="itMove(${i},1)" title="Down">↓</button><button class="btn sm icon danger" onclick="itDel(${i})" title="Remove">✕</button></div></div>
+  </div>`}).join('');
+ const segs=s.items.map(it=>{const d=it.did&&drill(it.did);return `<div style="flex:${it.mins};background:${d?BLOCKS[d.b].hex:'#3a3b48'}" title="${esc(d?d.n:it.name)} · ${it.mins} min">${it.mins>=4?esc((d?d.n:it.name).split(/[:(]/)[0]):''}</div>`}).join('')+(total<avail?`<div class="rest" style="flex:${avail-total}">${avail-total} min free</div>`:'');
+ const mins=sessMins(s);
+ $('#p-plan').innerHTML=`
+ <div class="ph"><div><div class="eyebrow">Session planner ${s.status==='done'?'· completed':'· planned'}</div><h1>${fmtD(s.date)} <span class="o">${S.player.start}</span></h1></div>
+  <div class="row noprint"><button class="btn" onclick="S.cur=null;save();R.plan()">← All dates</button>${window.claude?'':'<button class="btn" onclick="printPlan()">Print</button>'}${s.status!=='done'?`<button class="btn pur" onclick="runSession()" ${s.items.length?'':'disabled'}>▶ Run session</button><button class="btn pri" onclick="completeSession()">Mark complete</button>`:`<button class="btn" onclick="reopen()">Reopen</button>`}</div></div>
+ <div class="grid g21">
+  <div>
+   <div class="card" style="margin-bottom:14px">
+    <div class="grid g2"><label class="f"><span>Session focus</span><input type="text" value="${esc(s.focus)}" oninput="sSet('focus',this.value)"></label><label class="f"><span>Goal for today</span><input type="text" placeholder="e.g. 20 swishes from the 3 close spots" value="${esc(s.goal)}" oninput="sSet('goal',this.value)"></label></div>
+    <div style="margin-top:14px"><div class="row small" style="justify-content:space-between;margin-bottom:6px"><b>${total} of ${avail} min planned</b><span class="${total>avail?'':'muted'}" style="${total>avail?'color:var(--red)':''}">${total>avail?(total-avail)+' min over':total===avail?'Full hour ✓':''}</span></div><div class="tl">${segs||'<div class="rest" style="flex:1">Empty - add drills below</div>'}</div><div class="tlscale"><span>${S.player.start}</span><span>${addMin(S.player.start,avail/2)}</span><span>${S.player.end}</span></div></div>
+   </div>
+   <div class="row noprint"><button class="btn pri" onclick="pickDrill()">+ Add drill from library</button><button class="btn" onclick="addNote()">+ Add break / note</button><span class="sp"></span><select id="tpl" onchange="applyTpl(this.value)"><option value="">Load a template…</option>${Object.keys(TEMPLATES).map(k=>`<option>${k}</option>`).join('')}</select></div>
+   <div class="items">${rows||'<div class="empty">No drills yet. Add from the library, or load a template to start from.</div>'}</div>
+  </div>
+  <div>
+   <div class="card" style="margin-bottom:14px"><h2>Time by building block</h2>${BK.map(b=>`<div class="row small" style="margin:7px 0"><span style="width:92px"><i class="dot" style="background:${BLOCKS[b].hex}"></i> ${BLOCKS[b].n}</span><div class="bar sp"><i style="width:${total?mins[b]/Math.max(total,1)*100:0}%;background:${BLOCKS[b].hex}"></i></div><b style="width:42px;text-align:right">${mins[b]}m</b></div>`).join('')}</div>
+   <div class="card"><h2>Session review</h2>
+    <label class="f"><span>What went well</span><textarea oninput="sSet('went',this.value)">${esc(s.went)}</textarea></label>
+    <label class="f" style="margin-top:10px"><span>Work-ons for next time</span><textarea oninput="sSet('work',this.value)">${esc(s.work)}</textarea></label>
+    <label class="f" style="margin-top:10px"><span>Homework for Isabella</span><textarea placeholder="e.g. 50 lying-down form flicks a day" oninput="sSet('homework',this.value)">${esc(s.homework)}</textarea></label>
+    <div class="row" style="margin-top:10px"><span class="small muted">Effort / focus</span>${[1,2,3,4,5].map(r=>`<button class="chip ${s.effort>=r?'on':''}" onclick="sSet('effort',${r});R.plan()">★</button>`).join('')}</div>
+    <div class="row noprint" style="margin-top:14px"><button class="btn sm" onclick="dupSession()">Duplicate to next slot</button><span class="sp"></span><button class="btn sm danger" onclick="delSession()">Delete</button></div>
+   </div>
+  </div>
+ </div>`;
+};
+function pickDate(d){if(!d)return;let s=S.sessions.find(x=>x.date===d&&x.status!=='done')||newSession(d);S.cur=s.id;save();R.plan()}
+function sSet(k,v){const s=curSession();s[k]=v;save()}
+function itSet(i,k,v){curSession().items[i][k]=v;save()}
+function itMin(i,d){const it=curSession().items[i];it.mins=Math.max(1,(+it.mins||0)+d);save();R.plan()}
+function itMove(i,d){const a=curSession().items;const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();R.plan()}
+function itDel(i){curSession().items.splice(i,1);save();R.plan()}
+function rate(i,r){const it=curSession().items[i];it.rating=it.rating===r?0:r;save();R.plan()}
+async function addNote(){const r=await askForm('Add a break or note',[{id:'n',label:'What is it?',value:'Water break'},{id:'m',label:'Minutes',type:'number',value:2}]);if(!r||!r.n)return;curSession().items.push({name:r.n,mins:Math.max(1,+r.m||2),target:'',notes:''});save();R.plan()}
+function addToPlan(id,mins){let s=curSession();if(!s||s.status==='done'){const n=nextInfo();s=S.sessions.find(x=>n&&x.date===n.date&&x.status!=='done')||newSession(n?n.date:today());S.cur=s.id}const d=drill(id);s.items.push({did:id,mins:mins||d.min,target:'',notes:''});save();toast('Added to '+fmtD(s.date)+' plan');closeModal();if(PAGE==='plan')R.plan()}
+async function applyTpl(k){if(!k)return;const s=curSession();if(s.items.length&&!await ask('Replace the current drills with the "'+k+'" template?')){$('#tpl').value='';return}
+ s.items=TEMPLATES[k].map(([n,m,t])=>{const d=allDrills().find(x=>x.n===n);return d?{did:d.id,mins:m,target:t||'',notes:''}:{name:n,mins:m,target:t||'',notes:''}});if(k.startsWith('Shooting form'))s.focus='Shooting form';save();R.plan()}
+function completeSession(){const s=curSession();s.status='done';s.items.forEach(i=>i.done=true);save();toast('Session marked complete - add ratings and notes');R.plan()}
+function reopen(){curSession().status='planned';save();R.plan()}
+async function delSession(){if(!await ask('Delete this session plan?'))return;S.sessions=S.sessions.filter(x=>x.id!==S.cur);S.cur=null;save();R.plan()}
+function dupSession(){const s=curSession();const u=upcoming(10).find(d=>d>s.date&&!S.sessions.some(x=>x.date===d&&x.status!=='done'));const n=newSession(u||today());n.focus=s.focus;n.goal=s.goal;n.items=s.items.map(i=>({did:i.did,name:i.name,mins:i.mins,target:i.target,notes:''}));S.cur=n.id;save();toast('Copied to '+fmtD(n.date));R.plan()}
+function printPlan(){const p=$('#p-plan');p.classList.add('print');window.print();setTimeout(()=>p.classList.remove('print'),500)}
+function pickDrill(){
+ openModal(`<h2>Add a drill</h2><div class="row" style="margin-bottom:12px"><input type="search" id="pkq" placeholder="Search drills…" style="flex:1" oninput="pickList()"><select id="pkb" onchange="pickList()"><option value="">All blocks</option>${BK.map(b=>`<option value="${b}">${BLOCKS[b].n}</option>`).join('')}</select></div><div id="pkl" style="max-height:60vh;overflow:auto"></div>`);pickList();setTimeout(()=>$('#pkq').focus(),50)}
+function pickList(){const q=($('#pkq').value||'').toLowerCase(),b=$('#pkb').value;
+ $('#pkl').innerHTML=allDrills().filter(d=>(!b||d.b===b)&&(!q||(d.n+' '+d.aim).toLowerCase().includes(q))).map(d=>`<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)">${bchip(d.b)}<div class="sp"><b>${esc(d.n)}</b><div class="muted small">${esc(d.aim)}</div></div><span class="muted small">${d.min}m</span><button class="btn sm pri" onclick="addToPlan('${d.id}')">Add</button></div>`).join('')||'<div class="empty">No drills match.</div>'}
+
+/* ---------- RUN MODE ---------- */
+let RUN=null;
+function runSession(){const s=curSession();RUN={i:0,left:(+s.items[0].mins||1)*60,on:false,t:null,m:0,a:0};drawRun()}
+function drawRun(){const s=curSession();const it=s.items[RUN.i];const d=it.did&&drill(it.did);const nx=s.items[RUN.i+1];const nd=nx&&(nx.did?drill(nx.did).n:nx.name);
+ const isShoot=d&&d.b==='SH';
+ openModal(`<div class="run">
+  <div class="row"><span class="eyebrow">Drill ${RUN.i+1} of ${s.items.length}</span><span class="sp"></span>${d?bchip(d.b):''}</div>
+  <div class="now">${esc(d?d.n:it.name)}</div>${it.target?`<div class="pill gold">Target: <b>${esc(it.target)}</b></div>`:''}
+  <div class="clock ${RUN.on?'live':''} ${RUN.left<=0?'done':''}" id="runClock">${Math.floor(Math.max(0,RUN.left)/60)}:${pad(Math.max(0,RUN.left)%60)}</div>
+  <div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn" onclick="runStep(-1)" ${RUN.i?'':'disabled'}>← Prev</button><button class="btn pri" onclick="runToggle()">${RUN.on?'Pause':'Start'}</button><button class="btn" onclick="RUN.left=(+it.mins||1)*60;drawRun()">Reset</button><button class="btn" onclick="runStep(1)">${nx?'Next →':'Finish'}</button></div>
+  ${isShoot?`<div class="score"><div><b style="color:var(--green)">${RUN.m}</b><small>Makes</small></div><div><b>${RUN.a}</b><small>Attempts</small></div><div><b style="color:var(--gold)">${RUN.a?pct(RUN.m,RUN.a)+'%':'—'}</b><small>Accuracy</small></div></div>
+   <div class="tally" style="margin-bottom:14px"><button class="bigbtn make" onclick="RUN.m++;RUN.a++;drawRun()">Make</button><button class="bigbtn miss" onclick="RUN.a++;drawRun()">Miss</button></div>
+   <div class="muted small" style="text-align:center;margin-bottom:10px">Shots here are saved to Shooting accuracy as “${shotType(d)}” when you move on.</div>`:''}
+  ${d?`<div class="grid g2"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Coaching cues</h4><ul class="ink2">${d.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Steps</h4><ol class="ink2 small">${d.steps.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></div>`:''}
+  <label class="f"><span>Notes on this drill</span><input type="text" value="${esc(it.notes||'')}" oninput="itSet(${RUN.i},'notes',this.value)"></label>
+  ${nd?`<div class="muted small" style="margin-top:12px">Up next: <b class="ink2">${esc(nd)}</b> · ${nx.mins} min</div>`:''}
+ </div>`,()=>{runFlush();clearInterval(RUN.t);RUN=null;R.plan()})}
+function runToggle(){RUN.on=!RUN.on;if(RUN.on)keepAwake();clearInterval(RUN.t);if(RUN.on){RUN.t=setInterval(()=>{RUN.left--;const c=$('#runClock');if(c)c.textContent=Math.floor(Math.max(0,RUN.left)/60)+':'+pad(Math.max(0,RUN.left)%60);if(RUN.left===0){beep(660,.4);setTimeout(()=>beep(990,.5),450);clearInterval(RUN.t);RUN.on=false;drawRun()}},1000)}drawRun()}
+function runFlush(){if(!RUN||!RUN.a)return;const s=curSession();const it=s.items[RUN.i];const d=it.did&&drill(it.did);S.shots.push({id:uid(),date:s.date,type:shotType(d),spot:'',m:RUN.m,a:RUN.a,src:'run',sid:s.id,drill:d.n});RUN.m=0;RUN.a=0;save()}
+async function runStep(dir){runFlush();clearInterval(RUN.t);RUN.on=false;const s=curSession();const j=RUN.i+dir;if(j>=s.items.length){closeModal();if(await ask('Session finished - mark it complete?','Mark complete',false))completeSession();return}RUN.i=Math.max(0,j);RUN.left=(+s.items[RUN.i].mins||1)*60;drawRun()}
+
+/* ---------- MODAL ---------- */
+let modalClose=null;
+function openModal(html,onClose){$('#mbox').innerHTML='<button class="btn sm icon x" onclick="closeModal()">✕</button>'+html;$('#modal').classList.add('on');modalClose=onClose||null}
+function closeModal(){$('#modal').classList.remove('on');const f=modalClose;modalClose=null;if(f)f()}
+
+/* ================= SESSION LOG ================= */
+R.sessions=function(){
+ const up=S.sessions.filter(s=>s.status!=='done').sort((a,b)=>a.date<b.date?-1:1),done=doneSessions();
+ const row=s=>`<div class="sess" onclick="openSession('${s.id}')"><div class="d"><b>${pd(s.date).getDate()}</b><small>${MON[pd(s.date).getMonth()]}</small></div><div><b>${esc(s.focus||'Session')}</b> <span class="muted small">· ${DOW[pd(s.date).getDay()]} · ${(s.items||[]).length} drills · ${(s.items||[]).reduce((a,i)=>a+(+i.mins||0),0)} min</span>${s.effort?` <span style="color:var(--gold)">${'★'.repeat(s.effort)}</span>`:''}
+   ${s.went?`<div class="small ink2">✓ ${esc(s.went.slice(0,140))}</div>`:''}${s.work?`<div class="small muted">→ ${esc(s.work.slice(0,140))}</div>`:''}${miniBars(s)}</div><span class="muted">›</span></div>`;
+ const allNotes=Object.entries(S.drillNotes).filter(([k,v])=>v&&drill(k));
+ $('#p-sessions').innerHTML=`<div class="ph"><div><div class="eyebrow">Session log</div><h1>Every <span class="o">session</span></h1><p class="sub">Planned sessions, completed ones with your review notes, and all your drill notes in one place.</p></div><button class="btn pri" onclick="planNext()">+ Plan next session</button></div>
+ <div class="grid g21"><div>
+  <div class="card" style="margin-bottom:14px"><h2>Planned</h2>${up.map(row).join('')||'<div class="empty">Nothing planned yet.</div>'}</div>
+  <div class="card"><h2>Completed · ${done.length}</h2>${done.map(row).join('')||'<div class="empty">Completed sessions will appear here with your notes.</div>'}</div></div>
+  <div class="card"><h2>My drill notes</h2>${allNotes.map(([k,v])=>{const d=drill(k);return `<div style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="showDrill('${k}')"><div class="row">${bchip(d.b)}<b>${esc(d.n)}</b></div><div class="small ink2" style="margin-top:4px;white-space:pre-wrap">${esc(v)}</div></div>`}).join('')||'<div class="empty">Notes you add to any drill in the library collect here.</div>'}</div>
+ </div>`;
+};
+
+/* ================= LIBRARY ================= */
+const LF={b:'',q:'',lv:0,flag:''};
+R.library=function(){
+ const all=allDrills();const cnt=b=>all.filter(d=>d.b===b).length;
+ $('#p-library').innerHTML=`<div class="ph"><div><div class="eyebrow">Drill library · ${all.length} drills</div><h1>The <span class="o">drill</span> library</h1><p class="sub">Every drill has an aim, set-up, steps, coaching cues, how to make it harder or easier, and a court diagram where it helps. Chosen for an 8-year-old: short, repeatable, game-like and scoreable.</p></div><button class="btn pri" onclick="drillForm()">+ Add my own drill</button></div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="row"><input type="search" id="lq" placeholder="Search by name, aim or cue…" value="${esc(LF.q)}" style="flex:1;min-width:200px" oninput="LF.q=this.value;libGrid()">
+  <select onchange="LF.lv=+this.value;libGrid()"><option value="0">Any level</option>${LEVELS.map((l,i)=>`<option value="${i+1}" ${LF.lv===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="chips" style="margin-top:12px"><button class="chip ${!LF.b?'on':''}" onclick="LF.b='';R.library()">All <span class="n">${all.length}</span></button>${BK.map(b=>`<button class="chip ${LF.b===b?'on':''}" onclick="LF.b='${b}';R.library()"><i class="dot" style="background:${BLOCKS[b].hex}"></i>${BLOCKS[b].n} <span class="n">${cnt(b)}</span></button>`).join('')}</div>
+  <div class="chips" style="margin-top:8px">${[['','Everything'],['w','✓ Already worked on'],['t','⏱ Timed / scored'],['f','★ Favourites'],['m','My drills'],['n','Has my notes']].map(([k,l])=>`<button class="chip ${LF.flag===k?'on':''}" onclick="LF.flag='${k}';R.library()">${l}</button>`).join('')}</div>
+ </div>
+ <div class="lib" id="libGrid"></div>`;
+ libGrid();
+};
+function libGrid(){const q=LF.q.toLowerCase();
+ const L=allDrills().filter(d=>(!LF.b||d.b===LF.b)&&(!LF.lv||d.lv===LF.lv)&&(!q||[d.n,d.aim,d.set,...(d.cues||[]),...(d.steps||[])].join(' ').toLowerCase().includes(q))
+  &&(!LF.flag||(LF.flag==='w'&&d.w)||(LF.flag==='t'&&d.t)||(LF.flag==='f'&&S.favs[d.id])||(LF.flag==='m'&&d.mine)||(LF.flag==='n'&&S.drillNotes[d.id])));
+ $('#libGrid').innerHTML=L.map(d=>`<div class="dcard" style="--c:${BLOCKS[d.b].hex}" onclick="showDrill('${d.id}')">${S.favs[d.id]?'<span class="fav">★</span>':''}
+  <div class="row" style="gap:6px">${bchip(d.b)}${lvDots(d.lv)}</div><h3>${esc(d.n)}</h3><p>${esc(d.aim)}</p>
+  <div class="meta"><span>${d.min} min</span><span>·</span><span>${esc(d.eq)}</span>${d.w?'<span class="tag w">✓ worked on</span>':''}${d.t?'<span class="tag t">⏱ '+(d.t.k==='outof'?'scored':'timed')+'</span>':''}${d.mine?'<span class="tag m">mine</span>':''}${S.drillNotes[d.id]?'<span class="tag">✎ note</span>':''}</div></div>`).join('')||'<div class="empty" style="grid-column:1/-1">No drills match those filters.</div>'}
+function showDrill(id){const d=drill(id);if(!d)return;const src=d.src&&SOURCES[d.src];
+ openModal(`<div class="row" style="gap:8px;margin-bottom:6px">${bchip(d.b)}<span class="tag">${LEVELS[d.lv-1]}</span><span class="tag">${d.min} min</span>${d.w?'<span class="tag w">✓ worked on</span>':''}${d.mine?'<span class="tag m">my drill</span>':''}</div>
+ <h1 style="font-size:28px;margin:0 0 4px">${esc(d.n)}</h1><p class="ink2" style="margin:0 0 16px;font-size:15px">${esc(d.aim)}</p>
+ <div class="dgrid"><div>
+  <h4>Set-up</h4><div class="ink2">${esc(d.set)} <span class="muted">· Kit: ${esc(d.eq)}</span></div>
+  <h4>Steps</h4><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <h4>Coaching cues</h4><ul>${d.cues.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <div class="grid g2"><div><h4>Make it harder</h4><div class="ink2 small">${esc(d.prog)}</div></div><div><h4>Make it easier</h4><div class="ink2 small">${esc(d.reg)}</div></div></div>
+  ${d.t?`<h4>Timed / scored version</h4><div class="pill gold">⏱ ${esc(d.t.l)}</div>`:''}
+  ${src?`<h4>Source</h4><div class="small">${src[1]?`<a href="${src[1]}" target="_blank" rel="noopener">${esc(src[0])}</a>`:esc(src[0])}</div>`:''}
+ </div><div>
+  ${d.d?court(d.d,{label:d.n})+courtKey:`<div class="empty" style="margin-bottom:10px">No diagram needed - this one is done on the spot.</div>`}
+  <h4>My notes on this drill</h4><textarea id="dnote" placeholder="What works for Isabella, tweaks, cues she responds to…" oninput="S.drillNotes['${d.id}']=this.value;save()">${esc(S.drillNotes[d.id]||'')}</textarea>
+  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="addToPlan('${d.id}')">+ Add to next plan</button>${d.t?`<button class="btn" onclick="closeModal();startTimed('${d.id}')">⏱ Run timed</button>`:''}<button class="btn" onclick="S.favs['${d.id}']=!S.favs['${d.id}'];save();showDrill('${d.id}');if(PAGE==='library')libGrid()">${S.favs[d.id]?'★ Favourited':'☆ Favourite'}</button>${d.mine?`<button class="btn" onclick="drillForm('${d.id}')">Edit</button><button class="btn danger" onclick="delDrill('${d.id}')">Delete</button>`:''}</div>
+ </div></div>`)}
+function drillForm(id){const d=id?drill(id):{b:'SH',n:'',lv:1,min:6,eq:'Ball, hoop',aim:'',set:'',steps:[],cues:[],prog:'',reg:'',t:null};
+ openModal(`<h2>${id?'Edit':'Add'} my drill</h2><div class="grid g2">
+ <label class="f"><span>Name</span><input type="text" id="fn" value="${esc(d.n)}"></label>
+ <div class="grid g3"><label class="f"><span>Block</span><select id="fb">${BK.map(b=>`<option value="${b}" ${d.b===b?'selected':''}>${BLOCKS[b].n}</option>`).join('')}</select></label><label class="f"><span>Level</span><select id="flv">${LEVELS.map((l,i)=>`<option value="${i+1}" ${d.lv===i+1?'selected':''}>${l}</option>`).join('')}</select></label><label class="f"><span>Minutes</span><input type="number" id="fm" min="1" value="${d.min}"></label></div>
+ <label class="f"><span>Aim</span><input type="text" id="fa" value="${esc(d.aim)}"></label><label class="f"><span>Equipment</span><input type="text" id="fe" value="${esc(d.eq)}"></label>
+ <label class="f"><span>Set-up</span><textarea id="fs">${esc(d.set)}</textarea></label><label class="f"><span>Steps (one per line)</span><textarea id="fst">${esc(d.steps.join('\n'))}</textarea></label>
+ <label class="f"><span>Coaching cues (one per line)</span><textarea id="fc">${esc(d.cues.join('\n'))}</textarea></label>
+ <div class="grid g2"><label class="f"><span>Make it harder</span><textarea id="fp">${esc(d.prog)}</textarea></label><label class="f"><span>Make it easier</span><textarea id="fr">${esc(d.reg)}</textarea></label></div>
+ <label class="f"><span>Timed / scored?</span><select id="ftk"><option value="">No</option>${[['makes','Makes in a time limit'],['count','Reps in a time limit'],['outof','Makes out of N shots'],['time','Time to complete']].map(([k,l])=>`<option value="${k}" ${d.t&&d.t.k===k?'selected':''}>${l}</option>`).join('')}</select></label>
+ <div class="grid g2"><label class="f"><span>Seconds / shots (N)</span><input type="number" id="ftn" value="${d.t?(d.t.s||d.t.n||''):''}"></label><label class="f"><span>Result label</span><input type="text" id="ftl" value="${esc(d.t?d.t.l:'')}" placeholder="e.g. Makes in 60 s"></label></div>
+ </div><div class="row" style="margin-top:14px"><span class="sp"></span><button class="btn pri" onclick="saveDrill('${id||''}')">Save drill</button></div>`)}
+function saveDrill(id){const v=s=>$(s).value.trim();const n=v('#fn');if(!n){toast('Give the drill a name');return}
+ const tk=v('#ftk'),tn=+v('#ftn')||0;const t=tk?{k:tk,l:v('#ftl')||n,...(tk==='outof'?{n:tn||10}:tk==='time'?{}:{s:tn||60})}:null;
+ const o={id:id||('my-'+slug(n)+'-'+uid().slice(0,4)),mine:1,b:v('#fb'),n,lv:+v('#flv'),min:+v('#fm')||5,eq:v('#fe'),aim:v('#fa'),set:v('#fs'),steps:v('#fst').split('\n').filter(Boolean),cues:v('#fc').split('\n').filter(Boolean),prog:v('#fp'),reg:v('#fr'),t};
+ const i=S.custom.findIndex(x=>x.id===id);if(i>=0)S.custom[i]=o;else S.custom.push(o);save();toast('Drill saved to the library');showDrill(o.id);if(PAGE==='library')R.library()}
+async function delDrill(id){if(!await ask('Delete this drill from the library?'))return;S.custom=S.custom.filter(x=>x.id!==id);save();closeModal();R.library()}
+
+/* ================= TIMED DRILLS ================= */
+let TM={key:null,kind:'makes',secs:60,n:10,label:'',did:null,left:0,el:0,on:false,m:0,a:0,c:0,t:null,pre:0,done:false};
+const timedList=()=>allDrills().filter(d=>d.t);
+function startTimed(id){go('timed');selTimed(id)}
+function selTimed(id){const d=drill(id);clearInterval(TM.t);TM=Object.assign(TM,{key:id,did:id,kind:d.t.k,secs:d.t.s||60,n:d.t.n||10,label:d.t.l,left:d.t.s||60,el:0,on:false,m:0,a:0,c:0,done:false,pre:0});R.timed()}
+async function customTimed(){const r=await askForm('New timed challenge',[{id:'l',label:'Name',value:'',ph:'e.g. Right block makes in 45 s'},{id:'k',label:'Type',type:'select',value:'makes',options:[['makes','Makes in a time limit'],['count','Reps in a time limit'],['outof','Makes out of N shots'],['time','Stopwatch - time to complete']]},{id:'n',label:'Seconds (or shots for "out of N")',type:'number',value:60}]);if(!r||!r.l)return;const k=r.k,n=+r.n||60,l=r.l;
+ clearInterval(TM.t);TM=Object.assign(TM,{key:'c-'+slug(l),did:null,kind:k,secs:n,n:n,label:l,left:n,el:0,on:false,m:0,a:0,c:0,done:false});R.timed()}
+function tmClock(){if(TM.pre>0)return String(Math.ceil(TM.pre/10));if(TM.kind==='time')return TM.el.toFixed(1);if(TM.kind==='outof')return TM.a+'/'+TM.n;const s=Math.max(0,TM.left);return Math.floor(s/60)+':'+pad(Math.floor(s%60))}
+function tmStart(){if(TM.on){tmStop();return}if(TM.done)tmReset(true);AC=AC||null;beep(500,.08,.01);
+ if(TM.kind==='outof'){TM.on=true;keepAwake();R.timed();return}
+ TM.pre=30;TM.on=true;keepAwake();R.timed();beep(600);
+ TM.t=setInterval(()=>{if(TM.pre>0){TM.pre--;if(TM.pre>0&&TM.pre%10===0)beep(600);if(TM.pre===0)beep(1000,.25);drawClock();return}
+  if(TM.kind==='time'){TM.el+=.1}else{TM.left-=.1;if(TM.left<=5&&TM.left>4.9)beep(700);if(TM.left<=0){TM.left=0;tmStop(true);beep(440,.6);return}}drawClock()},100)}
+function tmStop(finished){clearInterval(TM.t);TM.on=false;if(finished||TM.kind==='time')TM.done=true;R.timed()}
+function tmReset(silent){clearInterval(TM.t);Object.assign(TM,{left:TM.secs,el:0,on:false,m:0,a:0,c:0,done:false,pre:0});if(!silent)R.timed()}
+function drawClock(){const c=$('#tmClock');if(c){c.textContent=tmClock();c.className='clock'+(TM.on?' live':'')+(TM.done?' done':'')}}
+function tmHit(make){if(TM.pre>0)return;if(!TM.on&&TM.kind!=='outof')return;if(TM.kind==='outof'&&!TM.on)TM.on=true;
+ if(TM.kind==='count'){TM.c++}else{TM.a++;if(make)TM.m++}
+ if(TM.kind==='outof'&&TM.a>=TM.n){TM.on=false;TM.done=true;beep(880,.3)}else beep(make?1200:300,.05,.08);R.timed()}
+function tmSave(){if(!TM.a&&!TM.c&&!TM.el){toast('Nothing to save yet');return}const d=TM.did&&drill(TM.did);const rec={id:uid(),date:today(),key:TM.key,label:TM.label,kind:TM.kind,secs:TM.kind==='outof'?null:TM.secs,makes:TM.m,att:TM.a,count:TM.c,time:TM.kind==='time'?+TM.el.toFixed(1):null,note:($('#tmNote')||{}).value||'',sid:S.cur};
+ const pb=pbs()[TM.key];S.timed.push(rec);
+ if(d&&d.b==='SH'&&TM.a&&($('#tmToShots')||{}).checked)S.shots.push({id:uid(),date:today(),type:shotType(d),spot:'',m:TM.m,a:TM.a,src:'timed',drill:d.n});
+ save();const v=TM.kind==='time'?rec.time:TM.kind==='count'?rec.count:rec.makes;const lower=TM.kind==='time'||/lower/i.test(TM.label);
+ toast(!pb?'Saved - first record set!':(lower?v<pb.v:v>pb.v)?'NEW PERSONAL BEST! 🏆':'Saved');tmReset()}
+R.timed=function(){
+ const L=timedList(),pb=pbs(),hist=S.timed.filter(t=>t.key===TM.key).sort((a,b)=>a.date<b.date?-1:1);
+ const d=TM.did&&drill(TM.did);const kindTxt={makes:'Makes in the time',count:'Reps in the time',outof:'Makes out of '+TM.n,time:'Stopwatch - fastest time'};
+ $('#p-timed').innerHTML=`<div class="ph"><div><div class="eyebrow">Timed drills</div><h1>Beat the <span class="o">clock</span></h1><p class="sub">Pick a challenge, hit start (3-2-1 beeps), and tap Make / Miss as she shoots. Save the result and her personal bests track themselves.</p></div></div>
+ <div class="grid g12">
+  <div class="card"><div class="ch"><h2>Challenges</h2><button class="btn sm" onclick="customTimed()">+ Custom</button></div>
+   <select style="width:100%;margin-bottom:10px" onchange="LFT=this.value;R.timed()"><option value="">All blocks</option>${BK.map(b=>`<option value="${b}" ${LFT===b?'selected':''}>${BLOCKS[b].n}</option>`).join('')}</select>
+   <div style="max-height:560px;overflow:auto">${L.filter(x=>!LFT||x.b===LFT).map(x=>`<div class="row" style="padding:8px 6px;border-radius:8px;cursor:pointer;${TM.key===x.id?'background:var(--purDim)':''}" onclick="selTimed('${x.id}')"><i class="dot" style="background:${BLOCKS[x.b].hex}"></i><div class="sp"><b class="small">${esc(x.t.l)}</b><div class="muted small">${esc(x.n)}</div></div>${pb[x.id]?`<span class="pill gold" title="Personal best">${fmtTimed(pb[x.id].t)}</span>`:''}</div>`).join('')}</div>
+  </div>
+  <div>
+   <div class="card glow" style="margin-bottom:14px">${!TM.key?'<div class="empty" style="padding:60px">Choose a challenge on the left to load the timer.</div>':`
+    <div class="row">${d?bchip(d.b):'<span class="tag m">custom</span>'}<b style="font-size:16px">${esc(TM.label)}</b><span class="sp"></span>${pb[TM.key]?`<span class="pill gold">PB <b>${fmtTimed(pb[TM.key].t)}</b></span>`:'<span class="pill">No record yet</span>'}</div>
+    <div class="muted small" style="margin-top:4px">${kindTxt[TM.kind]}${TM.kind!=='outof'&&TM.kind!=='time'?' · <input type="number" min="5" style="width:70px;padding:3px 6px" value="'+TM.secs+'" onchange="TM.secs=+this.value||60;tmReset()"> seconds':''}${TM.kind==='outof'?' · <input type="number" min="1" style="width:60px;padding:3px 6px" value="'+TM.n+'" onchange="TM.n=+this.value||10;tmReset()"> shots':''}</div>
+    <div class="clock ${TM.on?'live':''} ${TM.done?'done':''}" id="tmClock">${tmClock()}</div>
+    ${TM.kind!=='count'&&TM.kind!=='time'?`<div class="score"><div><b style="color:var(--green)">${TM.m}</b><small>Makes</small></div><div><b>${TM.a}</b><small>Attempts</small></div><div><b style="color:var(--gold)">${TM.a?pct(TM.m,TM.a)+'%':'—'}</b><small>Accuracy</small></div></div>`:''}
+    ${TM.kind==='count'?`<div class="score"><div><b style="color:var(--gold)">${TM.c}</b><small>Reps</small></div></div>`:''}
+    <div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn pri" style="padding:12px 28px;font-size:16px" onclick="tmStart()">${TM.on?(TM.kind==='time'?'■ Stop':'Pause'):TM.done?'Go again':'▶ Start'}</button><button class="btn" onclick="tmReset()">Reset</button></div>
+    ${TM.kind==='time'?'':TM.kind==='count'?`<div class="tally"><button class="bigbtn plus" onclick="tmHit(1)">+1 rep</button></div>`:`<div class="tally"><button class="bigbtn make" onclick="tmHit(1)">Make</button><button class="bigbtn miss" onclick="tmHit(0)">Miss</button></div>`}
+    ${(TM.done||(!TM.on&&(TM.a||TM.c||TM.el)))?`<div class="row" style="margin-top:14px"><input type="text" id="tmNote" placeholder="Note (optional)" style="flex:1">${d&&d.b==='SH'&&TM.a?'<label class="small ink2"><input type="checkbox" id="tmToShots" checked> add to shooting accuracy</label>':''}<button class="btn pri" onclick="tmSave()">Save result</button></div>`:''}`}
+   </div>
+   <div class="card"><div class="ch"><h2>History${TM.key?' · '+esc(TM.label):''}</h2></div><div id="tmHist"></div>
+    ${hist.length?`<div class="tscroll"><table style="margin-top:10px"><tr><th>Date</th><th class="num">Result</th><th class="hm">Note</th><th></th></tr>${hist.slice().reverse().slice(0,12).map(h=>`<tr><td>${fmtD(h.date)}</td><td class="num"><b>${fmtTimed(h)}</b></td><td class="small ink2 hm">${esc(h.note)}</td><td class="num"><button class="btn sm icon danger" onclick="delTimed('${h.id}')">✕</button></td></tr>`).join('')}</table></div>`:''}
+   </div>
+  </div></div>`;
+ if(TM.key){const val=h=>h.kind==='time'?h.time:h.kind==='count'?h.count:(h.kind==='outof'||h.kind==='makes')?h.makes:0;
+  lineChart($('#tmHist'),hist.map(h=>({x:pd(h.date).getDate()+' '+MON[pd(h.date).getMonth()],y:val(h),t:`<b>${fmtTimed(h)}</b> · ${fmtD(h.date)}`})),{ticks:null,color:'#F5C542',empty:'No attempts saved for this challenge yet.',unit:''})}
+};
+let LFT='';
+async function delTimed(id){if(!await ask('Delete this result?'))return;S.timed=S.timed.filter(t=>t.id!==id);save();R.timed()}
+
+/* ================= SHOOTING ACCURACY ================= */
+const SF={type:'Stationary',spot:'le',m:0,a:10,date:null,view:'',range:30};
+R.shooting=function(){
+ SF.date=SF.date||today();
+ const since=new Date();since.setDate(since.getDate()-SF.range);const from=SF.range?iso(since):'0000';
+ const F=S.shots.filter(s=>s.date>=from&&(!SF.view||s.type===SF.view));
+ const M=F.reduce((a,s)=>a+s.m,0),A=F.reduce((a,s)=>a+s.a,0);
+ const byType={};S.shots.filter(s=>s.date>=from).forEach(s=>{const t=byType[s.type]=byType[s.type]||{m:0,a:0};t.m+=s.m;t.a+=s.a});
+ const bySpot={};F.filter(s=>s.spot).forEach(s=>{const t=bySpot[s.spot]=bySpot[s.spot]||{m:0,a:0};t.m+=s.m;t.a+=s.a});
+ const best=Object.entries(bySpot).filter(([k,v])=>v.a>=5).sort((a,b)=>b[1].m/b[1].a-a[1].m/a[1].a);
+ const spotsSvg=SHOTSPOTS.map(k=>{const [x,y]=SPOT[k];const v=bySpot[k];const p=v?pct(v.m,v.a):null;
+  return `<g class="spots" onclick="SF.spot='${k}';R.shooting()"><circle cx="${x}" cy="${y}" r="${SF.spot===k?22:19}" fill="${seq(p)}" stroke="${SF.spot===k?'#F5C542':'#0B0C10'}" stroke-width="${SF.spot===k?3:2}"><title>${SPOTNAME[k]}${v?': '+v.m+'/'+v.a+' ('+p+'%)':''}</title></circle><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${p!=null&&p>=60?'#0E0A1C':'#F3F1EA'}" font-family="Segoe UI,sans-serif" pointer-events="none">${p!=null?p+'%':'·'}</text></g>`}).join('');
+ $('#p-shooting').innerHTML=`<div class="ph"><div><div class="eyebrow">Shooting accuracy</div><h1>Every <span class="o">shot</span> counts</h1><p class="sub">Log sets by shot type and court spot. Timed shooting drills and shots tapped in Run mode land here too.</p></div>
+  <div class="row"><select onchange="SF.range=+this.value;R.shooting()">${[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days'],[0,'All time']].map(([v,l])=>`<option value="${v}" ${SF.range===v?'selected':''}>${l}</option>`).join('')}</select><select onchange="SF.view=this.value;R.shooting()"><option value="">All shot types</option>${SHOTTYPES.map(t=>`<option ${SF.view===t?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Accuracy</small><b style="color:var(--gold)">${A?pct(M,A)+'%':'—'}</b><span>${SF.view||'All shot types'}</span></div>
+  <div class="card kpi"><small>Makes / attempts</small><b>${M}<span style="font-size:18px;color:var(--mute)">/${A}</span></b><span>${SF.range?'last '+SF.range+' days':'all time'}</span></div>
+  <div class="card kpi"><small>Best spot (5+ shots)</small><b style="font-size:20px;margin-top:10px">${best[0]?SPOTNAME[best[0][0]]:'—'}</b><span>${best[0]?pct(best[0][1].m,best[0][1].a)+'% · '+best[0][1].m+'/'+best[0][1].a:'Log shots with a spot'}</span></div>
+  <div class="card kpi"><small>Work-on spot</small><b style="font-size:20px;margin-top:10px">${best.length>1?SPOTNAME[best[best.length-1][0]]:'—'}</b><span>${best.length>1?pct(best[best.length-1][1].m,best[best.length-1][1].a)+'% · '+best[best.length-1][1].m+'/'+best[best.length-1][1].a:'Needs 2+ spots logged'}</span></div>
+ </div>
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card glow"><div class="ch"><h2>Log a set</h2><span class="muted small">Tap a spot on the court</span></div>
+   <div>
+    <svg class="court" style="max-width:560px;margin:0 auto 14px" viewBox="0 0 500 345" role="img" aria-label="Shot spots">${courtBase()}${spotsSvg}</svg>
+    <div class="grid g3" style="gap:10px;align-items:end">
+     <label class="f"><span>Date</span><input type="date" value="${SF.date}" onchange="SF.date=this.value"></label>
+     <label class="f"><span>Shot type</span><select onchange="SF.type=this.value">${SHOTTYPES.map(t=>`<option ${SF.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label class="f"><span>Spot</span><select onchange="SF.spot=this.value;R.shooting()"><option value="">No spot</option>${SHOTSPOTS.map(k=>`<option value="${k}" ${SF.spot===k?'selected':''}>${SPOTNAME[k]}</option>`).join('')}</select></label>
+     <label class="f"><span>Makes</span><div class="stepper"><button onclick="SF.m=Math.max(0,SF.m-1);R.shooting()">−</button><b>${SF.m}</b><button onclick="SF.m++;if(SF.m>SF.a)SF.a=SF.m;R.shooting()">+</button></div></label>
+     <label class="f"><span>Attempts</span><div class="stepper"><button onclick="SF.a=Math.max(SF.m,SF.a-1);R.shooting()">−</button><b>${SF.a}</b><button onclick="SF.a++;R.shooting()">+</button></div></label>
+     <div class="chips">${[5,10,20,25].map(n=>`<button class="chip" onclick="SF.a=${n};SF.m=Math.min(SF.m,${n});R.shooting()">${n} shots</button>`).join('')}</div>
+     <button class="btn pri" onclick="logShots()" ${SF.a?'':'disabled'}>Save ${SF.m}/${SF.a}${SF.a?' ('+pct(SF.m,SF.a)+'%)':''}</button>
+    </div></div>
+   <div class="legend"><span>Spot colour = accuracy:</span>${[['#3B2F63','0-20%'],['#5A45A0','20-40%'],['#7A5CD6','40-60%'],['#A07BFF','60-80%'],['#C9B3FF','80%+']].map(([c,l])=>`<span><i class="dot" style="background:${c}"></i> ${l}</span>`).join('')}</div>
+  </div>
+  <div class="card"><div class="ch"><h2>Accuracy over time</h2><span class="muted small">${SF.view||'all types'} · per day</span></div><div id="shTrend"></div>
+   <h2 style="margin-top:18px">By shot type</h2>
+   <table><tr><th>Type</th><th class="num">Made</th><th class="num">%</th><th style="width:40%"></th></tr>${SHOTTYPES.filter(t=>byType[t]).map(t=>{const v=byType[t],p=pct(v.m,v.a);return `<tr style="cursor:pointer" onclick="SF.view=SF.view==='${t}'?'':'${t}';R.shooting()"><td>${SF.view===t?'<b style="color:var(--gold)">'+t+'</b>':t}</td><td class="num">${v.m}/${v.a}</td><td class="num"><b>${p}%</b></td><td><div class="bar"><i style="width:${p}%;background:${seq(p)}"></i></div></td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No shots in this period.</td></tr>'}</table>
+  </div>
+ </div>
+ <div class="card"><div class="ch"><h2>Shot log</h2><span class="muted small">${F.length} sets</span></div>
+  <div class="tscroll"><table><tr><th>Date</th><th>Type</th><th class="hm">Spot</th><th class="hm">From</th><th class="num">Made</th><th class="num">%</th><th></th></tr>
+  ${F.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40).map(s=>`<tr><td>${fmtD(s.date)}</td><td>${esc(s.type)}</td><td class="ink2 hm">${s.spot?SPOTNAME[s.spot]:'—'}</td><td class="small muted hm">${s.src==='timed'?'⏱ '+esc(s.drill||''):s.src==='run'?'▶ '+esc(s.drill||''):'Logged'}</td><td class="num">${s.m}/${s.a}</td><td class="num"><b>${pct(s.m,s.a)}%</b></td><td class="num"><button class="btn sm icon danger" onclick="delShot('${s.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan="7" class="muted">Nothing logged yet.</td></tr>'}</table></div></div>`;
+ const days={};F.forEach(s=>{days[s.date]=days[s.date]||{m:0,a:0};days[s.date].m+=s.m;days[s.date].a+=s.a});
+ lineChart($('#shTrend'),Object.keys(days).sort().map(d=>({x:pd(d).getDate()+' '+MON[pd(d).getMonth()],y:pct(days[d].m,days[d].a),t:`<b>${pct(days[d].m,days[d].a)}%</b> · ${days[d].m}/${days[d].a} · ${fmtD(d)}`})),{yMax:100,unit:'%',empty:'Log a set to start the trend.'});
+};
+function logShots(){S.shots.push({id:uid(),date:SF.date,type:SF.type,spot:SF.spot,m:SF.m,a:SF.a,src:'log'});save();toast('Logged '+SF.m+'/'+SF.a+' · '+SF.type);SF.m=0;R.shooting()}
+async function delShot(id){if(!await ask('Delete this set?'))return;S.shots=S.shots.filter(s=>s.id!==id);save();R.shooting()}
+
+/* ================= SKILLS ================= */
+R.skills=function(){
+ $('#p-skills').innerHTML=`<div class="ph"><div><div class="eyebrow">Skills tracker</div><h1>Six <span class="o">building blocks</span></h1><p class="sub">Click the bars to set where Isabella is on each skill. Things you've already covered start at “Practising” - adjust to what you actually see.</p></div>
+  <div class="legend">${SKLV.map((l,i)=>`<span><b>${i}</b> ${l}</span>`).join('')}</div></div>
+ <div class="grid g3">${BK.map(b=>`<div class="card" style="--c:${BLOCKS[b].hex}"><div class="ch"><h2 style="color:${BLOCKS[b].hex}">${BLOCKS[b].full}</h2><b>${skillPct(b)}%</b></div>
+  ${SKILLS[b].map(s=>{const k=b+'|'+s,v=S.skills[k]||0;return `<div class="sk"><span class="sp">${esc(s)}</span><span class="lvl" title="Click a bar to set level">${[1,2,3,4].map(i=>`<i class="${i<=v?'f':''}" onclick="setSk('${k.replace(/'/g,"\\'")}',${i})"></i>`).join('')}</span><span class="lab">${SKLV[v]}</span></div>`}).join('')}
+  <button class="btn sm ghost" style="margin-top:10px" onclick="LF.b='${b}';LF.flag='';go('library')">See ${allDrills().filter(d=>d.b===b).length} ${BLOCKS[b].n.toLowerCase()} drills →</button></div>`).join('')}</div>`;
+};
+function setSk(k,i){S.skills[k]=(S.skills[k]===i?i-1:i);save();R.skills()}
+
+/* ================= SETTINGS ================= */
+R.settings=function(){const p=S.player;
+ $('#p-settings').innerHTML=`<div class="ph"><div><div class="eyebrow">Player &amp; data</div><h1>${esc(p.name)} <span class="o">profile</span></h1></div></div>
+ <div class="grid g2"><div class="card"><h2>Player</h2><div class="grid g2">
+  <label class="f"><span>Name</span><input type="text" value="${esc(p.name)}" oninput="S.player.name=this.value;save();navNext()"></label>
+  <label class="f"><span>Age</span><input type="number" value="${esc(p.age)}" oninput="S.player.age=this.value;save()"></label>
+  <label class="f"><span>Team</span><input type="text" value="${esc(p.team)}" oninput="S.player.team=this.value;save()"></label>
+  <label class="f"><span>Main focus</span><input type="text" value="${esc(p.focus)}" oninput="S.player.focus=this.value;save()"></label></div>
+  <label class="f" style="margin-top:12px"><span>Goal</span><textarea oninput="S.player.goals=this.value;save()">${esc(p.goals)}</textarea></label>
+  <label class="f" style="margin-top:12px"><span>Already worked on (one per line)</span><textarea style="min-height:150px" oninput="S.player.worked=this.value.split('\\n').map(s=>s.trim()).filter(Boolean);save()">${esc(p.worked.join('\n'))}</textarea></label>
+ </div>
+ <div><div class="card" style="margin-bottom:14px"><h2>Session slots</h2>
+  <div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${p.days.includes(d)?'on':''}" onclick="togDay(${d})">${DOW[d]}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><label class="f"><span>Start</span><input type="time" value="${p.start}" onchange="S.player.start=this.value;save();navNext()"></label><label class="f"><span>End</span><input type="time" value="${p.end}" onchange="S.player.end=this.value;save();navNext()"></label></div></div>
+ <div class="card"><h2>Backup &amp; restore</h2><p class="ink2 small">Everything lives in this browser on this PC. Download a backup now and then - and to move it to another device, restore the file there.</p>
+  <div class="row"><button class="btn pri" onclick="backup()">Download backup</button><label class="btn">Restore from file<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label><span class="sp"></span><button class="btn danger" onclick="wipe()">Reset everything</button></div>
+  <div class="muted small" style="margin-top:10px">${S.sessions.length} sessions · ${S.shots.length} shot sets · ${S.timed.length} timed results · ${S.custom.length} own drills · ${Object.values(S.drillNotes).filter(Boolean).length} drill notes</div></div></div></div>`};
+function togDay(d){const a=S.player.days;const i=a.indexOf(d);if(i>=0)a.splice(i,1);else a.push(d);a.sort();save();navNext();R.settings()}
+async function backup(){const txt=JSON.stringify(S,null,1),fn='Isabella 1-to-1 backup '+today()+'.json';
+ if(window.claude){let dl=null;try{dl=await claude.use('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data:txt});toast('Backup saved')}catch(e){if(e&&e.code!=='declined')toast('Could not save the backup here')}return}toast('Downloads are not available in this view');return}
+ const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Isabella 1-to-1 backup '+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.v)throw 0;if(!await ask('Replace everything here with this backup?'))return;S=Object.assign(defState(),d);save();toast('Backup restored');go('home');navNext()}catch(e){toast('That file is not a backup from this dashboard')}};r.readAsText(f)}
+async function wipe(){if(!await ask('Delete ALL sessions, shots, timed results and notes? Download a backup first if unsure.'))return;S=defState();save();go('home');navNext()}
+
+/* ================= INIT ================= */
+(async function(){
+ await load();
+ $$('.nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+ $('#menuBtn').onclick=()=>menu(!$('#nav').classList.contains('open'));$('#scrim').onclick=()=>menu(false);
+ $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#nav').classList.contains('open'))menu(false);else if($('#modal').classList.contains('on'))closeModal()});
+ navNext();setInterval(navNext,60000);
+ let p='home';try{p=localStorage.getItem('iso_page')||'home'}catch(e){}
+ go(R[p]?p:'home');
+ cloudInit();
+})();
+
+/* ================= IN-PAGE DIALOGS ================= */
+function askShell(inner){let el=$('#ask');if(!el){el=document.createElement('div');el.id='ask';el.className='ask';document.body.appendChild(el)}el.innerHTML='<div class="askbox">'+inner+'</div>';el.classList.add('on');return el}
+function ask(msg,ok='Delete',danger=true){return new Promise(res=>{const el=askShell(`<p style="margin:0 0 16px;font-size:15px">${esc(msg)}</p><div class="row" style="justify-content:flex-end"><button class="btn" id="askNo">Cancel</button><button class="btn ${danger?'dangerfill':'pri'}" id="askYes">${esc(ok)}</button></div>`);
+ const done=v=>{el.classList.remove('on');res(v)};$('#askNo').onclick=()=>done(false);$('#askYes').onclick=()=>done(true);setTimeout(()=>$('#askYes').focus(),30)})}
+function askForm(title,fields){return new Promise(res=>{const el=askShell(`<h2>${esc(title)}</h2><form id="askF" style="display:flex;flex-direction:column;gap:10px">${fields.map(f=>`<label class="f"><span>${esc(f.label)}</span>${f.type==='select'?`<select id="af_${f.id}">${f.options.map(([v,l])=>`<option value="${v}" ${v===f.value?'selected':''}>${esc(l)}</option>`).join('')}</select>`:`<input id="af_${f.id}" type="${f.type||'text'}" value="${esc(f.value)}" placeholder="${esc(f.ph||'')}">`}</label>`).join('')}
+ <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" class="btn" id="askNo">Cancel</button><button type="submit" class="btn pri">Save</button></div></form>`);
+ const done=v=>{el.classList.remove('on');res(v)};$('#askNo').onclick=()=>done(null);
+ $('#askF').onsubmit=e=>{e.preventDefault();const o={};fields.forEach(f=>o[f.id]=$('#af_'+f.id).value.trim());done(o)};setTimeout(()=>{const i=$('#askF input,#askF select');if(i)i.focus()},30)})}
+
+/* ================= SCREEN AWAKE ================= */
+let WL=null;async function keepAwake(){try{if(navigator.wakeLock&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&((typeof TM!=='undefined'&&TM.on)||(typeof RUN!=='undefined'&&RUN&&RUN.on)))keepAwake()});
+
+const stable=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
+/* ================= CLOUD SYNC (published version) ================= */
+// Four documents under iso/ so no single document grows past the store's size cap.
+const CLOUD={db:null,sent:{},status:'local',chain:Promise.resolve(),busy:0,unsub:[]};
+const PARTS={
+ profile:s=>({v:s.v,player:s.player,skills:s.skills,favs:s.favs,drillNotes:s.drillNotes,custom:s.custom,created:s.created}),
+ sessions:s=>({list:s.sessions}),shots:s=>({list:s.shots}),timed:s=>({list:s.timed})};
+function applyPart(k,d){if(!d)return;if(k==='profile'){S.player=Object.assign(defState().player,d.player||{});S.skills=d.skills||{};S.favs=d.favs||{};S.drillNotes=d.drillNotes||{};S.custom=d.custom||[];if(d.created)S.created=d.created}else S[k]=Array.isArray(d.list)?d.list.slice():[]}
+function setSync(st){CLOUD.status=st;const el=$('#syncPill');if(!el)return;const M={local:['#7D7A8C','Saved on this device'],connecting:['#FBBF24','Connecting…'],saving:['#FBBF24','Saving…'],synced:['#34D399','Synced across your devices'],error:['#F87171','Not synced - saved on this device'],offline:['#FBBF24','Offline - will sync when back online'],nosheet:['#7D7A8C','Saved on this phone - Sheet not connected']};const [c,t]=M[st]||M.local;const td=$('#tbSync .dot');if(td){td.style.background=c;td.title=t}el.innerHTML=`<i class="dot" style="background:${c}"></i>${t}`}
+function cloudQueue(){if(!CLOUD.db)return;CLOUD.busy++;setSync('saving');CLOUD.chain=CLOUD.chain.then(cloudPush).catch(()=>{}).then(()=>{CLOUD.busy--;if(!CLOUD.busy&&CLOUD.status!=='error')setSync('synced')})}
+async function cloudPush(){for(const k of Object.keys(PARTS)){const j=JSON.stringify(PARTS[k](S));if(j===CLOUD.sent[k])continue;
+  try{await CLOUD.db.doc('iso/'+k).set(JSON.parse(j));CLOUD.sent[k]=j}
+  catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,800+Math.random()*800));try{await CLOUD.db.doc('iso/'+k).set(JSON.parse(j));CLOUD.sent[k]=j;continue}catch(e2){}}
+   setSync('error');if(e&&e.code==='quota_exceeded')toast('Online storage is full - download a backup');throw e}}}
+function isBusy(){const a=document.activeElement;return $('#modal').classList.contains('on')||($('#ask')&&$('#ask').classList.contains('on'))||(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))||(typeof TM!=='undefined'&&TM.on)}
+let pendingRender=false;
+function rerender(){if(isBusy()){pendingRender=true;return}pendingRender=false;navNext();(R[PAGE]||(()=>{}))()}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pendingRender)rerender()},400));
+async function cloudInit(){
+ if(!window.claude||typeof claude.use!=='function')return;
+ setSync('connecting');let db=null;try{db=await claude.use('db')}catch(e){}
+ if(!db){setSync('local');return}
+ CLOUD.db=db;const keys=Object.keys(PARTS);
+ try{
+  const snaps=await Promise.all(keys.map(k=>db.doc('iso/'+k).get()));
+  if(snaps.some(s=>s.exists)){snaps.forEach((s,i)=>{if(s.exists){applyPart(keys[i],s.data());CLOUD.sent[keys[i]]=JSON.stringify(PARTS[keys[i]](S))}});DB.set('state',JSON.parse(JSON.stringify(S)));rerender()}
+  else{await cloudPush()}
+  keys.forEach(k=>{CLOUD.unsub.push(db.doc('iso/'+k).onSnapshot(s=>{
+    if(!s.exists||s.metadata.hasPendingWrites||CLOUD.busy||saveT)return;
+    if(stable(s.data())===stable(JSON.parse(CLOUD.sent[k]||'null')))return;
+    applyPart(k,s.data());CLOUD.sent[k]=JSON.stringify(PARTS[k](S));DB.set('state',JSON.parse(JSON.stringify(S)));rerender()},
+   e=>{if(e&&e.code==='revoked')setSync('local')}))});
+  setSync('synced');
+ }catch(e){setSync('error')}
+}
+
+/* ================= GOOGLE SHEET SYNC (installable app version) ================= */
+// The app saves to this phone first (IndexedDB), then sends changed parts to David's own
+// Google Apps Script web app, which stores them in his Google Sheet. Offline edits wait and
+// are sent when the signal returns. Newest edit of each part wins.
+const SH={url:'',key:'',meta:{},busy:false,t:null,installEvt:null,lastOk:0,lastErr:''};
+const shHash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h+':'+s.length};
+function shLoadCfg(){try{const o=JSON.parse(localStorage.getItem('iso_sheet')||'{}');SH.url=o.url||'';SH.key=o.key||'';SH.meta=o.meta||{};SH.lastOk=o.lastOk||0}catch(e){}}
+function shSaveCfg(){try{localStorage.setItem('iso_sheet',JSON.stringify({url:SH.url,key:SH.key,meta:SH.meta,lastOk:SH.lastOk}))}catch(e){}}
+function shMark(force){const now=Date.now();let ch=false;Object.keys(PARTS).forEach(k=>{const h=shHash(stable(PARTS[k](S)));const m=SH.meta[k]=SH.meta[k]||{};if(force||m.h!==h){m.h=h;m.u=now;m.dirty=true;ch=true}});if(ch)shSaveCfg();return ch}
+function afterSave(){if(shMark()){if(SH.url)shSchedule(1500);else setSync('nosheet')}}
+function shSchedule(ms){clearTimeout(SH.t);SH.t=setTimeout(shSync,ms)}
+async function shCall(body,url,key){const r=await fetch(url||SH.url,{method:'POST',body:JSON.stringify(Object.assign({key:key||SH.key},body)),redirect:'follow'});let j;try{j=await r.json()}catch(e){throw new Error('bad_reply')}if(!j.ok)throw new Error(j.error||'error');return j}
+function shPending(){return Object.values(SH.meta).some(m=>m.dirty)}
+async function shSync(){
+ if(!SH.url){setSync('nosheet');return}
+ if(SH.busy){shSchedule(2000);return}
+ if(!navigator.onLine){setSync('offline');return}
+ SH.busy=true;setSync('saving');
+ try{
+  const dirty=Object.keys(PARTS).filter(k=>SH.meta[k]&&SH.meta[k].dirty);const sentU={};
+  const body={action:dirty.length?'put':'get'};
+  if(dirty.length){body.parts={};dirty.forEach(k=>{sentU[k]=SH.meta[k].u;body.parts[k]={updated:SH.meta[k].u,data:PARTS[k](S)}})}
+  const j=await shCall(body);
+  dirty.forEach(k=>{if(SH.meta[k].u===sentU[k])SH.meta[k].dirty=false});
+  let changed=false;
+  Object.entries(j.parts||{}).forEach(([k,p])=>{if(!PARTS[k]||!p)return;const m=SH.meta[k]=SH.meta[k]||{};if(m.dirty)return;
+   if(!m.u||p.updated>m.u){applyPart(k,p.data);m.u=p.updated;m.h=shHash(stable(PARTS[k](S)));changed=true}});
+  SH.lastOk=Date.now();SH.lastErr='';shSaveCfg();
+  if(changed){DB.set('state',JSON.parse(JSON.stringify(S)));rerender()}
+  setSync(shPending()?'saving':'synced');
+ }catch(e){SH.lastErr=String(e&&e.message||e);setSync(navigator.onLine?'error':'offline')}
+ finally{SH.busy=false;if(shPending())shSchedule(SH.lastErr?20000:1500);if(PAGE==='settings'&&!isBusy())R.settings()}
+}
+const SHERR={bad_key:'The key does not match the one in your Google Sheet. Check the "Read me" tab.',not_set_up:'The Google script has not been set up yet - run "setup" in the script editor first.',bad_reply:'Google did not reply as expected - check the web app link and that access is set to "Anyone".'};
+async function shConnect(){const url=$('#shUrl').value.trim(),key=$('#shKey').value.trim();const msg=$('#shMsg');
+ if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){msg.textContent='Paste the web app link from Apps Script - it starts with https://script.google.com/';return}
+ if(!key){msg.textContent='Paste the key from the "Read me" tab of your Sheet.';return}
+ msg.textContent='Connecting…';
+ try{const j=await shCall({action:'get'},url,key);SH.url=url;SH.key=key;
+  const parts=j.parts||{};const has=Object.keys(parts).length>0;
+  if(has){SH.meta={};Object.keys(PARTS).forEach(k=>{SH.meta[k]={}});shSaveCfg();await shSync();toast('Connected - loaded your data from the Sheet')}
+  else{shMark(true);shSaveCfg();await shSync();toast('Connected - your data is now in the Sheet')}
+  R.settings();
+ }catch(e){msg.textContent='Could not connect: '+(SHERR[e.message]||e.message)}}
+async function shDisconnect(){if(!await ask('Stop syncing with the Google Sheet on this device? Your data stays here and in the Sheet.','Disconnect'))return;SH.url='';SH.key='';shSaveCfg();setSync('nosheet');R.settings()}
+function sheetCard(){const on=!!SH.url;const ago=SH.lastOk?Math.round((Date.now()-SH.lastOk)/60000):null;
+ return `<div class="card" style="margin-top:16px" id="sheetCard"><div class="ch"><h2>Google Sheet sync</h2>${on?'<span class="pill green">Connected</span>':'<span class="pill">Not connected</span>'}</div>
+ ${on?`<p class="ink2 small" style="margin-top:0">Everything you log is saved on this device first, then copied to your Google Sheet. Open the app on your PC or another phone and connect it with the same link and key to see the same data.</p>
+  <div class="muted small">Last synced: ${ago==null?'not yet':ago<1?'just now':ago+' min ago'}${shPending()?' · changes waiting to send':''}${SH.lastErr?' · <span style="color:var(--red)">'+esc(SHERR[SH.lastErr]||SH.lastErr)+'</span>':''}</div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="shSync()">Sync now</button><span class="sp"></span><button class="btn danger" onclick="shDisconnect()">Disconnect</button></div>`
+ :`<p class="ink2 small" style="margin-top:0">Connect your Google Sheet so your phone and PC share the same sessions, shots and results. You need the web app link and the key from the "Read me" tab of the Sheet.</p>
+  <label class="f"><span>Web app link</span><input type="text" id="shUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
+  <label class="f" style="margin-top:10px"><span>Key</span><input type="text" id="shKey" placeholder="e.g. 7f3c9a21" autocomplete="off"></label>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="shGo" onclick="shConnect()">Connect</button><span class="small muted" id="shMsg"></span></div>`}
+ </div>`}
+function installCard(){if(window.matchMedia('(display-mode: standalone)').matches)return '';
+ return `<div class="card" style="margin-top:16px"><div class="ch"><h2>Install on this phone</h2></div>${SH.installEvt?`<p class="ink2 small" style="margin-top:0">Adds Isabella 1-to-1 to your home screen as an app - opens full screen and works without signal.</p><button class="btn pri" onclick="doInstall()">Install app</button>`:`<p class="ink2 small" style="margin:0">In Chrome or Samsung Internet, open the browser menu and tap <b>Add to home screen</b> (or <b>Install app</b>).</p>`}</div>`}
+async function doInstall(){const e=SH.installEvt;if(!e)return;e.prompt();try{await e.userChoice}catch(x){}SH.installEvt=null;R.settings()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();SH.installEvt=e;if(PAGE==='settings')R.settings()});
+window.addEventListener('online',()=>shSync());
+window.addEventListener('offline',()=>{if(SH.url)setSync('offline')});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&SH.url)shSchedule(300)});
+setInterval(()=>{if(document.visibilityState==='visible'&&SH.url&&!isBusy())shSync()},60000);
+// Add the sync and install cards to Player & data, and a connect prompt on the Overview
+(function(){const rs=R.settings;R.settings=function(){rs();$('#p-settings').insertAdjacentHTML('beforeend',sheetCard()+installCard())};
+ const rh=R.home;R.home=function(){rh();if(!SH.url){const h=$('#p-home .hero');if(h)h.insertAdjacentHTML('afterend',`<div class="note" style="margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span style="flex:1;min-width:200px"><b style="color:var(--ink)">Not syncing yet.</b> Everything is saved on this device. Connect your Google Sheet so your phone and PC stay in step.</span><button class="btn sm pri" onclick="go('settings')">Connect</button></div>`)}}})();
+shLoadCfg();
+setTimeout(()=>{if(SH.url)shSync();else setSync('nosheet')},400);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+</body>
+</html>
