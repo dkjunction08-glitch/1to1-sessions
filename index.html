@@ -345,7 +345,7 @@ body.clubon footer{display:none}
   <section class="page" id="p-shooting"></section>
   <section class="page" id="p-skills"></section>
   <section class="page" id="p-settings"></section>
-  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 31 Dec 2026 14:28</footer>
+  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 31 Dec 2026 14:44</footer>
 </main>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -2503,7 +2503,7 @@ R.plan=function(){
     <div class="grid g2"><label class="f"><span>Session focus</span><input type="text" value="${esc(s.focus)}" oninput="sSet('focus',this.value)"></label><label class="f"><span>Goal for today</span><input type="text" placeholder="e.g. 20 swishes from the 3 close spots" value="${esc(s.goal)}" oninput="sSet('goal',this.value)"></label></div>
     <div style="margin-top:14px"><div class="row small" style="justify-content:space-between;margin-bottom:6px"><b>${total} of ${avail} min planned</b><span class="${total>avail?'':'muted'}" style="${total>avail?'color:var(--red)':''}">${total>avail?(total-avail)+' min over':total===avail?'Full hour ✓':''}</span></div><div class="tl">${segs||'<div class="rest" style="flex:1">Empty. Add drills below</div>'}</div><div class="tlscale"><span>${S.player.start}</span><span>${addMin(S.player.start,avail/2)}</span><span>${S.player.end}</span></div></div>
    </div>
-   <div class="row noprint"><button class="btn pri" onclick="pickDrill()">+ Add drill</button><button class="btn" onclick="addNote()">+ Add break / note</button><span class="sp"></span><select id="tpl" onchange="applyTpl(this.value)"><option value="">Load a template…</option>${Object.keys(TEMPLATES).map(k=>`<option>${k}</option>`).join('')}</select></div>
+   <div class="row noprint"><button class="btn pri" onclick="PK.src='ours';pickDrill()">+ Add our drill</button><button class="btn pri" onclick="PK.src='club';pickDrill()">+ Add club drill</button><button class="btn" onclick="addNote()">+ Add break / note</button><span class="sp"></span><select id="tpl" onchange="applyTpl(this.value)"><option value="">Load a template…</option>${Object.keys(TEMPLATES).map(k=>`<option>${k}</option>`).join('')}</select></div>
    <div class="items">${rows||'<div class="empty">No drills yet. Add from our drills or the club library, or load a template to start from.</div>'}</div>
   </div>
   <div>
@@ -2787,6 +2787,77 @@ function mountClubPlayer(host,id){if(!host)return;ensureClub().then(w=>{if(!host
   <div class="row" style="justify-content:center;margin:8px 0 12px"><button class="btn sm" onclick="RUN&&RUN.pl&&RUN.pl.go(RUN.pl.si-1)">← Step</button><button class="btn sm pri" id="rcPP" onclick="RUN&&RUN.pl&&RUN.pl.toggle()">Pause</button><button class="btn sm" onclick="RUN&&RUN.pl&&RUN.pl.go(RUN.pl.si+1)">Step →</button><button class="btn sm ghost" onclick="closeModal();openClub('${id}')">Full drill</button></div>
   <div class="grid g2"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Coaching points</h4><ul class="ink2">${(d.cp||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${d.score?`<h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Make it a game</h4><p class="ink2 small">${esc(d.score)}</p>`:''}</div><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Set up</h4><p class="ink2 small">${esc(d.setup||'')}</p>${d.easier?`<p class="small"><b>Easier:</b> <span class="ink2">${esc(d.easier)}</span></p>`:''}${d.harder?`<p class="small"><b>Harder:</b> <span class="ink2">${esc(d.harder)}</span></p>`:''}</div></div>`;
  try{if(RUN&&RUN.pl)RUN.pl.pause();const pl=new CLUB.api.KPlayer($('#rcCourt',host),cs,{onStep:si=>{const c=$('#rcCap',host);if(c)c.innerHTML=`<b>Step ${si+1} of ${cs.steps.length}</b> ${esc(cs.steps[si].c)}`},onState:p=>{const b=$('#rcPP',host);if(b)b.textContent=p?'Pause':'Play'}});if(RUN)RUN.pl=pl;pl.play()}catch(e){host.innerHTML='<div class="empty">The animation could not start on this device.</div>'}})}
+
+/* ---------- Timed drills: both players at once, one clock ---------- */
+const tmMulti=()=>TM.pid==='all'&&S.players.length>1;
+function tmP(){if(TM.pid==='all'&&S.players.length>1)return 'all';if(!TM.pid||!pById(TM.pid))TM.pid=curP()?curP().id:P0();return TM.pid}
+function tmMT(){TM.mt=TM.mt||{};S.players.forEach(p=>{TM.mt[p.id]=TM.mt[p.id]||{m:0,a:0,c:0,time:null}});return TM.mt}
+function tmReset(silent){clearInterval(TM.t);Object.assign(TM,{left:TM.secs,el:0,on:false,m:0,a:0,c:0,done:false,pre:0,mt:{}});if(!silent)R.timed()}
+function tmAllDone(){const mt=tmMT();return S.players.every(p=>TM.kind==='outof'?mt[p.id].a>=TM.n:TM.kind==='time'?mt[p.id].time!=null:false)}
+function tmHitP(pid,make){if(TM.pre>0)return;if(!TM.on&&TM.kind!=='outof')return;const T=tmMT()[pid];
+ if(TM.kind==='outof'){if(T.a>=TM.n)return;if(!TM.on)TM.on=true}
+ if(TM.kind==='time'){if(T.time!=null)return;T.time=+TM.el.toFixed(1);beep(880,.15);if(tmAllDone())tmStop(true);else R.timed();return}
+ if(TM.kind==='count')T.c++;else{T.a++;if(make)T.m++}
+ if(TM.kind==='outof'&&tmAllDone()){TM.on=false;TM.done=true;beep(880,.3)}else beep(make?1200:300,.05,.08);R.timed()}
+const tmHas=()=>{if(!tmMulti())return TM.a||TM.c||TM.el;return Object.values(tmMT()).some(T=>T.a||T.c||T.time!=null)};
+function tmSave(){const d=TM.did&&drill(TM.did);const note=($('#tmNote')||{}).value||'';const toShots=($('#tmToShots')||{}).checked;
+ const one=(pid,T)=>{const rec={id:uid(),pid,date:today(),key:TM.key,label:TM.label,kind:TM.kind,secs:TM.kind==='outof'?null:TM.secs,makes:T.m,att:T.a,count:T.c,time:TM.kind==='time'?(T.time!=null?T.time:null):null,note,sid:S.cur};
+  if(TM.kind==='time'&&rec.time==null)return null;if(TM.kind!=='time'&&!T.a&&!T.c)return null;
+  const pb=pbs(pid)[TM.key];S.timed.push(rec);
+  if(d&&d.b==='SH'&&T.a&&toShots)S.shots.push({id:uid(),pid,date:today(),type:shotType(d),spot:'',m:T.m,a:T.a,src:'timed',drill:d.n});
+  const v=TM.kind==='time'?rec.time:TM.kind==='count'?rec.count:rec.makes;const lower=TM.kind==='time'||/lower/i.test(TM.label);
+  return pName(pid)+(!pb?' first record':(lower?v<pb.v:v>pb.v)?' NEW PB 🏆':' saved')};
+ let msgs=[];
+ if(tmMulti()){Object.entries(tmMT()).forEach(([pid,T])=>{const m=one(pid,T);if(m)msgs.push(m)})}
+ else{const pid=tmP();const m=one(pid,{m:TM.m,a:TM.a,c:TM.c,time:TM.kind==='time'?+TM.el.toFixed(1):null});if(m)msgs.push(m)}
+ if(!msgs.length){toast('Nothing to save yet');return}
+ save();toast(msgs.join(' · '));tmReset()}
+function tmClock(){if(TM.pre>0)return String(Math.ceil(TM.pre/10));if(TM.kind==='time')return TM.el.toFixed(1);
+ if(TM.kind==='outof'){if(tmMulti()){const mt=tmMT();return S.players.map(p=>mt[p.id].a).join(' · ')+' / '+TM.n}return TM.a+'/'+TM.n}
+ const s=Math.max(0,TM.left);return Math.floor(s/60)+':'+pad(Math.floor(s%60))}
+R.timed=function(){
+ const pid=tmP();const multi=pid==='all';const L=timedList();const pbAll={};S.players.forEach(p=>pbAll[p.id]=pbs(p.id));
+ const pb=multi?{}:pbAll[pid];const hist=S.timed.filter(t=>t.key===TM.key&&(multi||(t.pid||P0())===pid)).sort((a,b)=>a.date<b.date?-1:1);
+ const d=TM.did&&drill(TM.did);const kindTxt={makes:'Makes in the time',count:'Reps in the time',outof:'Makes out of '+TM.n,time:'Stopwatch, fastest time'};
+ const mt=tmMT();
+ const tallies=!TM.key?'':!multi?
+  `${TM.kind!=='count'&&TM.kind!=='time'?`<div class="score"><div><b style="color:var(--green)">${TM.m}</b><small>Makes</small></div><div><b>${TM.a}</b><small>Attempts</small></div><div><b style="color:var(--gold)">${TM.a?pct(TM.m,TM.a)+'%':'—'}</b><small>Accuracy</small></div></div>`:''}
+   ${TM.kind==='count'?`<div class="score"><div><b style="color:var(--gold)">${TM.c}</b><small>Reps</small></div></div>`:''}`:'';
+ const buttons=!TM.key?'':!multi?
+  (TM.kind==='time'?'':TM.kind==='count'?`<div class="tally"><button class="bigbtn plus" onclick="tmHit(1)">+1 rep</button></div>`:`<div class="tally"><button class="bigbtn make" onclick="tmHit(1)">Make</button><button class="bigbtn miss" onclick="tmHit(0)">Miss</button></div>`)
+  :`<div class="ptally">${S.players.map(p=>{const T=mt[p.id];const b=pbAll[p.id][TM.key];
+    const head=TM.kind==='count'?`${T.c} reps`:TM.kind==='time'?(T.time!=null?T.time.toFixed(1)+' s':'running'):`${T.m}/${T.a}${T.a?' · '+pct(T.m,T.a)+'%':''}`;
+    const btns=TM.kind==='count'?`<div class="tally"><button class="bigbtn plus" onclick="tmHitP('${p.id}',1)">+1 rep</button></div>`
+     :TM.kind==='time'?`<div class="tally"><button class="bigbtn plus" onclick="tmHitP('${p.id}',1)" ${T.time!=null||!TM.on?'disabled':''}>${T.time!=null?'Finished':'Finish'}</button></div>`
+     :`<div class="tally"><button class="bigbtn make" onclick="tmHitP('${p.id}',1)" ${TM.kind==='outof'&&T.a>=TM.n?'disabled':''}>Make</button><button class="bigbtn miss" onclick="tmHitP('${p.id}',0)" ${TM.kind==='outof'&&T.a>=TM.n?'disabled':''}>Miss</button></div>`;
+    return `<div class="pt" style="--pc:${pCol(p.id)}"><div class="pt-h"><b>${esc(p.name)}</b><span>${head}</span></div>${btns}<div class="muted small" style="margin-top:6px">${b?'PB '+fmtTimed(b.t):'No record yet'}</div></div>`}).join('')}</div>`;
+ $('#p-timed').innerHTML=`<div class="ph"><div><div class="eyebrow">Timed drills</div><h1>Beat the <span class="o">clock</span></h1><p class="sub">Pick a challenge and who is going, hit start (3, 2, 1 beeps) and tap Make or Miss as they shoot. Choose Both to run one clock with a set of buttons for each player.</p></div></div>
+ <div class="grid g12">
+  <div class="card"><div class="ch"><h2>Challenges</h2><button class="btn sm" onclick="customTimed()">+ Custom</button></div>
+   <select style="width:100%;margin-bottom:10px" onchange="LFT=this.value;R.timed()"><option value="">All blocks</option>${BK.map(b=>`<option value="${b}" ${LFT===b?'selected':''}>${BLOCKS[b].n}</option>`).join('')}</select>
+   <div style="max-height:560px;overflow:auto">${L.filter(x=>!LFT||x.b===LFT).map(x=>`<div class="row" style="padding:8px 6px;border-radius:8px;cursor:pointer;${TM.key===x.id?'background:var(--purDim)':''}" onclick="selTimed('${x.id}')"><i class="dot" style="background:${BLOCKS[x.b].hex}"></i><div class="sp"><b class="small">${esc(x.t.l)}</b><div class="muted small">${esc(x.n)}</div></div>${multi?S.players.filter(p=>pbAll[p.id][x.id]).map(p=>`<span class="pill" style="color:${pCol(p.id)};border-color:${pCol(p.id)}66" title="${esc(p.name)}'s PB">${fmtTimed(pbAll[p.id][x.id].t)}</span>`).join(''):pb[x.id]?`<span class="pill gold" title="${esc(pName(pid))}'s personal best">${fmtTimed(pb[x.id].t)}</span>`:''}</div>`).join('')}</div>
+  </div>
+  <div>
+   <div class="card glow" style="margin-bottom:14px">
+    ${S.players.length>1?`<div class="row" style="margin-bottom:12px"><span class="small muted" style="text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Who is going?</span><div class="chips">${S.players.map(p=>`<button class="chip ${pid===p.id?'on':''}" onclick="setTmP('${p.id}')" ${TM.on?'disabled':''}>${pDot(p.id)}${esc(p.name)}</button>`).join('')}<button class="chip ${multi?'on':''}" onclick="setTmP('all')" ${TM.on?'disabled':''}><i class="dot" style="background:#F5C542"></i>Both at once</button></div></div>`:''}
+    ${!TM.key?'<div class="empty" style="padding:60px">Choose a challenge to load the timer.</div>':`
+    <div class="row">${d?bchip(d.b):'<span class="tag m">custom</span>'}<b style="font-size:16px">${esc(TM.label)}</b><span class="sp"></span>${multi?'<span class="pill gold">Both players</span>':pb[TM.key]?`<span class="pill gold">${esc(pName(pid))}'s PB <b>${fmtTimed(pb[TM.key].t)}</b></span>`:`<span class="pill">No record yet for ${esc(pName(pid))}</span>`}</div>
+    <div class="muted small" style="margin-top:4px">${kindTxt[TM.kind]}${TM.kind!=='outof'&&TM.kind!=='time'?' · <input type="number" min="5" style="width:70px;padding:3px 6px" value="'+TM.secs+'" onchange="TM.secs=+this.value||60;tmReset()"> seconds':''}${TM.kind==='outof'?' · <input type="number" min="1" style="width:60px;padding:3px 6px" value="'+TM.n+'" onchange="TM.n=+this.value||10;tmReset()"> shots each':''}${multi&&TM.kind==='time'?' · tap Finish for each player as they complete it':''}</div>
+    <div class="clock ${TM.on?'live':''} ${TM.done?'done':''}" id="tmClock" style="${multi&&TM.kind==='outof'?'font-size:64px':''}">${tmClock()}</div>
+    ${tallies}
+    <div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn pri" style="padding:12px 28px;font-size:16px" onclick="tmStart()">${TM.on?(TM.kind==='time'?'■ Stop':'Pause'):TM.done?'Go again':'▶ Start'}</button><button class="btn" onclick="tmReset()">Reset</button></div>
+    ${buttons}
+    ${(TM.done||(!TM.on&&tmHas()))?`<div class="row" style="margin-top:14px"><input type="text" id="tmNote" placeholder="Note (optional)" style="flex:1">${d&&d.b==='SH'&&TM.kind!=='count'&&TM.kind!=='time'?'<label class="small ink2"><input type="checkbox" id="tmToShots" checked> add to shooting accuracy</label>':''}<button class="btn pri" onclick="tmSave()">${multi?'Save for both':'Save for '+esc(pName(pid))}</button></div>`:''}`}
+   </div>
+   <div class="card"><div class="ch"><h2>History${TM.key?' · '+esc(TM.label):''}${multi?'':' · '+esc(pName(pid))}</h2></div><div id="tmHist"></div>
+    ${hist.length?`<div class="tscroll"><table style="margin-top:10px"><tr><th>Date</th>${multi?'<th>Player</th>':''}<th class="num">Result</th><th class="hm">Note</th><th></th></tr>${hist.slice().reverse().slice(0,16).map(h=>`<tr><td>${fmtD(h.date)}</td>${multi?`<td style="color:${pCol(h.pid||P0())}">${esc(pName(h.pid||P0()))}</td>`:''}<td class="num"><b>${fmtTimed(h)}</b></td><td class="small ink2 hm">${esc(h.note)}</td><td class="num"><button class="btn sm icon danger" onclick="delTimed('${h.id}')">✕</button></td></tr>`).join('')}</table></div>`:''}
+   </div>
+  </div></div>`;
+ if(TM.key){const val=h=>h.kind==='time'?h.time:h.kind==='count'?h.count:h.makes;const hp=multi?hist.filter(h=>(h.pid||P0())===P0()):hist;
+  lineChart($('#tmHist'),hp.map(h=>({x:pd(h.date).getDate()+' '+MON[pd(h.date).getMonth()],y:val(h),t:`<b>${fmtTimed(h)}</b> · ${fmtD(h.date)}`})),{ticks:null,color:pCol(multi?P0():pid),empty:'No attempts saved'+(multi?'':' for '+pName(pid))+' on this challenge yet.',unit:''})}
+};
+// stopwatch with both players: keep running until each has a finish time
+function tmStop(finished){if(tmMulti()&&TM.kind==='time'&&!finished&&TM.on){const mt=tmMT();S.players.forEach(p=>{if(mt[p.id].time==null)mt[p.id].time=+TM.el.toFixed(1)})}clearInterval(TM.t);TM.on=false;if(finished||TM.kind==='time')TM.done=true;R.timed()}
 
 /* ================= GOOGLE SHEET SYNC (installable app version) ================= */
 // The app saves to this phone first (IndexedDB), then sends changed parts to David's own
