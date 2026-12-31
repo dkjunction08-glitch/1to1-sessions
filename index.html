@@ -310,6 +310,7 @@ body.clubon footer{display:none}
  body.clubon main{padding-left:8px;padding-right:8px}
  .ptally{grid-template-columns:1fr 1fr;gap:8px}.pt .bigbtn{padding:16px 4px;font-size:16px}
 }
+.unusedchip{border-style:dashed}
 </style>
 </head>
 <body>
@@ -345,7 +346,7 @@ body.clubon footer{display:none}
   <section class="page" id="p-shooting"></section>
   <section class="page" id="p-skills"></section>
   <section class="page" id="p-settings"></section>
-  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 31 Dec 2026 14:44</footer>
+  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 31 Dec 2026 14:55</footer>
 </main>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -2538,7 +2539,7 @@ function pickList(){const q=(($('#pkq')||{}).value||'').toLowerCase();const box=
   box.innerHTML=allDrills().filter(d=>(!b||d.b===b)&&(!q||(d.n+' '+d.aim).toLowerCase().includes(q))).map(d=>`<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)">${bchip(d.b)}<div class="sp"><b>${esc(d.n)}</b><div class="muted small">${esc(d.aim)}</div></div><span class="muted small">${d.min}m</span><button class="btn sm pri" onclick="addToPlan('${d.id}')">Add</button></div>`).join('')||'<div class="empty">No drills match.</div>';return}
  if(!CLUB.win){box.innerHTML='<div class="empty">Loading the club library…</div>';ensureClub().then(w=>{if(w)pickList();else box.innerHTML='<div class="empty">The club library could not be loaded. Check that library.html is uploaded next to index.html.</div>'});return}
  const W=CLUB.api,s=curSession();const inPlan=new Set((s&&s.items||[]).filter(i=>i.bt).map(i=>i.bt));
- const L=W.KD.filter(d=>(!PK.sk||d.sk===PK.sk)&&(!PK.small||clubMinPl(d)<=3)&&(!q||(d.n+' '+d.aim+' '+(W.KSK[d.sk]||'')).toLowerCase().includes(q)));
+ const L=W.KD.filter(d=>!clubHidden(d.id)&&(!PK.sk||d.sk===PK.sk)&&(!PK.small||clubMinPl(d)<=3)&&(!q||(d.n+' '+d.aim+' '+(W.KSK[d.sk]||'')).toLowerCase().includes(q)));
  box.innerHTML=L.slice(0,PK.n).map(d=>`<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)"><span class="bchip" style="color:${clubCol(d.sk)};border-color:${clubCol(d.sk)}55;background:${clubCol(d.sk)}14">${esc(CLUB_SK[d.sk]||d.sk)}</span><div class="sp" style="min-width:0"><b style="cursor:pointer" onclick="closeModal();openClub('${d.id}')">${esc(d.n)}</b><div class="muted small">${esc(d.lv)} · ${esc(d.pl)} players · ${esc(d.aim)}</div></div><span class="muted small">${d.t}m</span><button class="btn sm ${inPlan.has(d.id)?'':'pri'}" onclick="addClubToPlan('${d.id}')" ${inPlan.has(d.id)?'disabled':''}>${inPlan.has(d.id)?'Added':'Add'}</button></div>`).join('')+(L.length>PK.n?`<div style="text-align:center;padding:12px"><button class="btn sm" onclick="PK.n+=60;pickList()">Show more (${L.length-PK.n} left)</button></div>`:'')||'<div class="empty">No club drills match.</div>'}
 
 /* ---------- run mode: per-player tally and animated club drills ---------- */
@@ -2594,7 +2595,7 @@ R.library=function(){
  <div class="lib" id="libGrid"></div>`;
  libGrid();
 };
-function showDrill(id){const d=drill(id);if(!d)return;const src=d.src&&SOURCES[d.src];
+function showDrillBase(id){const d=drill(id);if(!d)return;const src=d.src&&SOURCES[d.src];
  openModal(`<div class="row" style="gap:8px;margin-bottom:6px">${bchip(d.b)}<span class="tag">${LEVELS[d.lv-1]}</span><span class="tag">${d.min} min</span>${d.w?'<span class="tag w">✓ worked on</span>':''}${d.mine?'<span class="tag m">my drill</span>':''}${d.edited?'<span class="tag m">edited</span>':''}${S.hidden[d.id]?'<span class="tag">removed</span>':''}</div>
  <h1 style="font-size:28px;margin:0 0 4px">${esc(d.n)}</h1><p class="ink2" style="margin:0 0 16px;font-size:15px">${esc(d.aim)}</p>
  <div class="dgrid"><div>
@@ -2772,7 +2773,9 @@ function clubWire(w){const doc=w.document;
  try{w.requestAnimationFrame=window.requestAnimationFrame.bind(window);w.cancelAnimationFrame=window.cancelAnimationFrame.bind(window)}catch(e){}
  // "Add to session" in the club library adds to this app's session plan
  try{w.sessionList=()=>clubPlanIds()}catch(e){}
- doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dadd]');if(!t)return;e.stopPropagation();e.preventDefault();
+ try{const kAll0=w.kAll;w.kAll=function(){return kAll0.apply(this,arguments).filter(d=>!clubHidden(d.id))}}catch(e){}
+ try{const kOpen0=w.kOpen;w.kOpen=function(id){kOpen0.apply(this,arguments);const top=w.document.querySelector('#kdOv .kdm-top');if(top&&!top.querySelector('[data-unuse]')){const b=w.document.createElement('button');b.className='kd-ib';b.setAttribute('data-unuse',id);b.title='Move to Unused';b.style.cssText='width:auto;padding:0 12px;font-size:12px;font-weight:700';b.textContent='Move to Unused';const cl=top.querySelector('[data-kclose]');top.insertBefore(b,cl)}}}catch(e){}
+ doc.addEventListener('click',e=>{const u=e.target.closest&&e.target.closest('[data-unuse]');if(u){e.stopPropagation();e.preventDefault();clubUnuse(u.getAttribute('data-unuse'));return}const t=e.target.closest&&e.target.closest('[data-dadd]');if(!t)return;e.stopPropagation();e.preventDefault();
   const id=t.dataset.dadd;if(clubPlanIds().includes(id)){const s=curSession();s.items=s.items.filter(i=>i.bt!==id);save();toast('Taken out of the plan');clubRefresh();if(PAGE==='plan')R.plan()}else addClubToPlan(id)},true);
  const hint=doc.querySelector('.khero p');if(hint)hint.insertAdjacentHTML('beforeend',' <b style="color:#F6D272">Tap Add to session to put a drill straight into your next morning plan.</b>')}
 function clubRefresh(){const w=CLUB.win;if(!w)return;try{if(w.renderKids)w.renderKids();const ov=w.document.getElementById('kdOv');if(ov&&ov.classList.contains('on')){const b=ov.querySelector('[data-dadd]');if(b){const on=clubPlanIds().includes(b.dataset.dadd);b.classList.toggle('on',on);b.textContent=on?'✓ In plan':'+ Add to session'}}}catch(e){}}
@@ -2858,6 +2861,218 @@ R.timed=function(){
 };
 // stopwatch with both players: keep running until each has a finish time
 function tmStop(finished){if(tmMulti()&&TM.kind==='time'&&!finished&&TM.on){const mt=tmMT();S.players.forEach(p=>{if(mt[p.id].time==null)mt[p.id].time=+TM.el.toFixed(1)})}clearInterval(TM.t);TM.on=false;if(finished||TM.kind==='time')TM.done=true;R.timed()}
+
+/* ---------- Unused drills (ours and the club library's) ---------- */
+const clubHidden=id=>!!(S.hidden&&S.hidden['bt:'+id]);
+async function delDrill(id){const d=drill(id);if(!d)return;
+ if(!await ask('Move "'+d.n+'" to Unused? It leaves the library and the drill picker, and you can bring it back any time from Unused.','Move to Unused',false))return;
+ S.hidden[id]=1;delete S.favs[id];save();closeModal();toast('Moved to Unused');if(PAGE==='library')R.library()}
+async function deleteForGood(id){const d=drill(id);if(!d||!d.mine)return;if(!await ask('Delete "'+d.n+'" for good? This cannot be undone.','Delete'))return;S.custom=S.custom.filter(x=>x.id!==id);delete S.hidden[id];save();closeModal();toast('Drill deleted');if(PAGE==='library')R.library()}
+function restoreDrill(id){delete S.hidden[id];save();closeModal();toast('Back in the library');if(PAGE==='library')R.library()}
+function clubUnuse(id){S.hidden['bt:'+id]=1;save();toast('Moved to Unused');try{const w=CLUB.win;if(w.kClose)w.kClose();if(w.renderKids)w.renderKids()}catch(e){}if($('#pkl'))pickList()}
+function clubRestore(id){delete S.hidden['bt:'+id];save();toast('Back in the club library');try{CLUB.win.renderKids()}catch(e){}if(PAGE==='library')R.library()}
+const unusedCount=()=>Object.keys(S.hidden||{}).filter(k=>S.hidden[k]).length;
+R.library=function(){
+ const all=allDrills();const cnt=b=>all.filter(d=>d.b===b).length;const un=unusedCount();
+ $('#p-library').innerHTML=`<div class="ph"><div><div class="eyebrow">Drill library · ${all.length} of our drills${CLUB.has?' · plus the club library':''}</div><h1>The <span class="o">drill</span> library</h1><p class="sub">Our own drills for the morning sessions. Open any drill and tap Move to Unused to take it out of the way. Everything you move sits in Unused until you bring it back.</p></div><div class="row"><button class="btn" onclick="go('club')">▶ Club library${CLUB.n?' · '+CLUB.n.toLocaleString():''}</button><button class="btn pri" onclick="drillForm()">+ Create a drill</button></div></div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="row"><input type="search" id="lq" name="lq-${uid()}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search by name, aim or cue…" value="${esc(LF.q)}" style="flex:1;min-width:200px" oninput="LF.q=this.value;libGrid()">
+  <select onchange="LF.lv=+this.value;libGrid()"><option value="0">Any level</option>${LEVELS.map((l,i)=>`<option value="${i+1}" ${LF.lv===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="chips" style="margin-top:12px"><button class="chip ${!LF.b?'on':''}" onclick="LF.b='';R.library()">All <span class="n">${all.length}</span></button>${BK.map(b=>`<button class="chip ${LF.b===b?'on':''}" onclick="LF.b='${b}';R.library()"><i class="dot" style="background:${BLOCKS[b].hex}"></i>${BLOCKS[b].n} <span class="n">${cnt(b)}</span></button>`).join('')}</div>
+  <div class="chips" style="margin-top:8px">${[['','Everything'],['g','🎉 Fun games'],['t','⏱ Timed / scored'],['w','✓ Already worked on'],['f','★ Favourites'],['m','My drills'],['e','Edited'],['n','Has my notes']].map(([k,l])=>`<button class="chip ${LF.flag===k?'on':''}" onclick="LF.flag='${k}';R.library()">${l}</button>`).join('')}<button class="chip unusedchip ${LF.flag==='x'?'on':''}" onclick="LF.flag='x';R.library()">Unused <span class="n">${un}</span></button></div>
+ </div>
+ ${LF.flag==='x'?`<div class="note" style="margin-bottom:14px">These drills are out of the library and the drill picker. Tap one to bring it back.</div>`:''}
+ <div class="lib" id="libGrid"></div><div id="clubUnused"></div>`;
+ libGrid();
+ if(LF.flag==='x'){const ids=Object.keys(S.hidden).filter(k=>S.hidden[k]&&k.startsWith('bt:')).map(k=>k.slice(3));const box=$('#clubUnused');
+  if(ids.length){const show=()=>{const A=CLUB.api;box.innerHTML=`<div class="card" style="margin-top:16px"><h2>Unused club drills · ${ids.length}</h2>${ids.map(id=>{const d=A&&A.KD_BY[id];return `<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)">${d?`<span class="bchip" style="color:${clubCol(d.sk)};border-color:${clubCol(d.sk)}55">${esc(CLUB_SK[d.sk]||d.sk)}</span>`:''}<div class="sp"><b>${esc(d?d.n:id)}</b>${d?`<div class="muted small">${esc(d.lv)} · ${esc(d.pl)} players</div>`:''}</div><button class="btn sm pur" onclick="clubRestore('${id}')">Bring back</button></div>`}).join('')}</div>`};
+   if(CLUB.api)show();else{box.innerHTML='<div class="empty" style="margin-top:16px">Loading unused club drills…</div>';ensureClub().then(()=>{if(PAGE==='library'&&LF.flag==='x')show()})}}}
+};
+function libGrid(){const q=LF.q.toLowerCase();
+ const L=(LF.flag==='x'?everyDrill().filter(d=>S.hidden[d.id]):allDrills()).filter(d=>(!LF.b||d.b===LF.b)&&(!LF.lv||d.lv===LF.lv)&&(!q||[d.n,d.aim,d.set,...(d.cues||[]),...(d.steps||[])].join(' ').toLowerCase().includes(q))
+  &&(!LF.flag||(LF.flag==='w'&&d.w)||(LF.flag==='g'&&d.fun)||(LF.flag==='t'&&d.t)||(LF.flag==='f'&&S.favs[d.id])||(LF.flag==='m'&&d.mine)||(LF.flag==='e'&&d.edited)||(LF.flag==='x')||(LF.flag==='n'&&S.drillNotes[d.id])));
+ $('#libGrid').innerHTML=L.map(d=>`<div class="dcard" style="--c:${BLOCKS[d.b].hex}" onclick="showDrill('${d.id}')">${S.favs[d.id]?'<span class="fav">★</span>':''}
+  <div class="row" style="gap:6px">${bchip(d.b)}${lvDots(d.lv)}</div><h3>${esc(d.n)}</h3><p>${esc(d.aim)}</p>
+  <div class="meta"><span>${d.min} min</span><span>·</span><span>${esc(d.eq)}</span>${d.fun?'<span class="tag t">🎉 fun</span>':''}${d.w?'<span class="tag w">✓ worked on</span>':''}${d.t?'<span class="tag t">⏱ '+(d.t.k==='outof'?'scored':'timed')+'</span>':''}${d.mine?'<span class="tag m">mine</span>':''}${d.edited?'<span class="tag m">edited</span>':''}${S.hidden[d.id]?'<span class="tag">unused</span>':''}${S.drillNotes[d.id]?'<span class="tag">✎ note</span>':''}</div></div>`).join('')||(LF.flag==='x'?(Object.keys(S.hidden).some(k=>S.hidden[k]&&k.startsWith('bt:'))?'':'<div class="empty" style="grid-column:1/-1">Nothing in Unused. Open any drill and tap Move to Unused to take it out of the library.</div>'):'<div class="empty" style="grid-column:1/-1">No drills match those filters.</div>')}
+function showDrill(id){showDrillBase(id);const d=drill(id);if(!d)return;const row=[...$$('#mbox .row')].pop();if(!row)return;
+ row.querySelectorAll('.btn.danger,.btn.pur').forEach(b=>b.remove());
+ if(S.hidden[d.id])row.insertAdjacentHTML('beforeend',`<button class="btn pur" onclick="restoreDrill('${d.id}')">Bring back to library</button>${d.mine?`<button class="btn danger" onclick="deleteForGood('${d.id}')">Delete for good</button>`:''}`);
+ else row.insertAdjacentHTML('beforeend',`<button class="btn danger" onclick="delDrill('${d.id}')">Move to Unused</button>`);
+ const tags=$('#mbox .row');if(tags){tags.querySelectorAll('.tag').forEach(t=>{if(t.textContent==='removed')t.textContent='unused'});if(d.fun)tags.insertAdjacentHTML('beforeend','<span class="tag t">🎉 fun game</span>')}}
+
+/* ===== MORE SHOOTING (Dec 2026): timed shooting drills ===== */
+X('SH','30-Second Form Frenzy',1,3,'Ball, hoop','Quick, repeatable one-hand form makes under a short clock.',
+ 'One step in front of the rim, guide hand behind the back. Coach or the other player rebounds.',
+ ['On "go", one-hand form shots from the same spot for 30 seconds.','Rebounder feeds the ball straight back to the shooting pocket.','Count makes only.'],
+ ['Hold the follow-through even when rushing','Same set point every shot','Soft knees'],
+ 'Take one step back, or add the guide hand.','45 seconds, or stand right under the rim.',{t:{k:'makes',s:30,l:'Form makes in 30 s'},d:'p@front|c@rim|shot@front'});
+X('SH','Block-to-Block Bank Race',2,4,'Ball, hoop','Bank-shot touch from both blocks while moving.',
+ 'Start on the right block facing the glass.',
+ ['Bank shot from the right block, get your own rebound.','Slide across and bank one from the left block.','Keep alternating for 60 seconds.'],
+ ['Top corner of the square','Square the shoulders before each shot','Quick feet, slow shot'],
+ 'Must use a drop step before every shot.','Shoot from the short corners closer to the rim.',{t:{k:'makes',s:60,l:'Block-to-block banks in 60 s'},d:'p@rb|cut@rb>lb|shot@lb'});
+X('SH','Elbow Shuffle Shots',2,4,'Ball, hoop, passer','Shooting on balance after moving sideways between the elbows.',
+ 'Shooter on the right elbow, passer under the rim.',
+ ['Catch and shoot from the right elbow.','Defensive shuffle to the left elbow, show hands, catch and shoot.','Keep going for 60 seconds.'],
+ ['Feet set before the ball arrives','Hands ready on the shuffle','Same shot both elbows'],
+ '90 seconds, or add a shot fake on every other catch.','Shoot from just inside the elbows.',{t:{k:'makes',s:60,l:'Elbow shuffle makes in 60 s'},d:'c@rim|p@re|cut@re>le|pass@rim>le|shot@le'});
+X('SH','Free Throw Minute',1,3,'Ball, hoop, rebounder','Free throw routine when the clock is running.',
+ 'Free throw line (or a step inside). Rebounder passes back fast.',
+ ['Shoot as many free throws as you can in 60 seconds.','Keep the full routine every time, even under the clock.','Count makes and attempts.'],
+ ['Routine first, then shoot','Breathe out','Do not rush the release'],
+ 'Two dribbles minimum in the routine, every shot.','Move a step closer.',{t:{k:'makes',s:60,l:'Free throws in 60 s'},d:'p@ft|c@rim|shot@ft'});
+X('SH','Five-Spot Speed Round',2,5,'Ball, hoop, 5 cones','Moving between spots and making one from each as fast as possible.',
+ 'Five cones in an arc at a comfortable range.',
+ ['Start the stopwatch.','Make one shot from cone 1, then move to cone 2, and so on to cone 5.','Stop the clock on the fifth make.'],
+ ['Sprint between spots, then set your feet','One routine at every cone','Rebound and go'],
+ 'Two makes per cone.','Cones closer to the rim.',{t:{k:'time',l:'Seconds to make one from all 5 spots'},d:'k@lw|k@le|k@ft|k@re|k@rw|p@lw|shot@lw'});
+X('SH','Ten Makes Race',2,5,'Ball, hoop','Making ten from one spot as quickly as possible.',
+ 'Coach picks a spot (block, elbow or free throw line).',
+ ['Start the stopwatch.','Shoot and rebound your own ball until you have 10 makes.','Stop the clock on make ten.'],
+ ['Fast feet, calm shot','Same shot every time','Catch the rebound before it bounces twice'],
+ 'Change spot after every 3 makes.','Five makes instead of ten.',{t:{k:'time',l:'Seconds to make 10'}});
+X('SH','Layup Ladder 45',2,3,'Ball, hoop','Fast layups with the correct hand on both sides.',
+ 'Start at the right wing, one dribble from the rim.',
+ ['Right-hand layup, rebound, dribble out to the left wing.','Left-hand layup, rebound, dribble out to the right wing.','Keep going for 45 seconds.'],
+ ['Correct hand, correct foot','High off the glass','Dribble out wide, attack in'],
+ 'Only makes with the correct footwork count.','Start one step from the rim, no dribble.',{t:{k:'makes',s:45,l:'Layups in 45 s'},d:'p@rw|drib@rw>rb|shot@rb'});
+X('SH','Pull-Up Minute',3,4,'Ball, hoop, 2 cones','One-dribble pull-ups from both sides under time pressure.',
+ 'Cones at each elbow, start at the top of the key.',
+ ['One hard dribble to the right cone, pull up and shoot.','Rebound, dribble back to the top.','Go to the left cone next time. Keep going for 60 seconds.'],
+ ['Hard last dribble','Stop, then rise','Shoulders square at the top'],
+ 'Add a hesitation before the dribble.','Catch, one dribble, stop, then shoot with no clock.',{t:{k:'makes',s:60,l:'Pull-up makes in 60 s'},d:'p@top|k@le|k@re|drib@top>le|shot@le'});
+X('SH','Catch & Shoot 20',2,6,'Ball, hoop, passer','Catch-and-shoot accuracy over a full set.',
+ 'Shooter moves between 4 spots, passer under the rim.',
+ ['Five catch-and-shoot attempts from each of 4 spots.','Hop or 1-2 into every catch.','Count makes out of 20.'],
+ ['Hands ready before the pass','Feet set as the ball arrives','Hold the follow-through'],
+ 'Passer gives slightly off-target passes.','Two spots only, closer in.',{t:{k:'outof',n:20,l:'Catch & shoot makes out of 20'},d:'c@rim|p@le|pass@rim>le|shot@le'});
+X('SH','Around the Key 90',2,4,'Ball, hoop, 7 spots','Shooting while moving round the key against the clock.',
+ 'Seven spots round the key, rebounder under the rim.',
+ ['Shoot from spot 1, move to spot 2, and keep going round and back.','90 seconds on the clock.','Count makes and attempts.'],
+ ['Turn the feet to the rim at every spot','Call for the ball','Same release'],
+ 'Must make it to move on.','60 seconds, five spots.',{t:{k:'makes',s:90,l:'Around the key makes in 90 s'},d:'k@lbc|k@lb|k@le|k@ft|k@re|k@rb|k@rbc|p@lbc'});
+X('SH','Swish Streak',2,3,'Ball, hoop','Arc and centre of the rim, counting swishes only.',
+ 'Any close spot she shoots well from.',
+ ['Shoot for 60 seconds.','Only swishes (nothing but net) count.','Coach counts out loud.'],
+ ['High arc','Aim just over the front of the rim','Same shot every time'],
+ 'From a step further out.','Count makes as well, swishes score double.',{t:{k:'count',s:60,l:'Swishes in 60 s'}});
+X('SH','25-Shot Challenge',2,8,'Ball, hoop, 5 cones','A full shooting set to beat each week.',
+ 'Five cones: both blocks, both elbows, free throw line.',
+ ['Five shots from each cone.','Log the makes out of 25.','Try to beat last week\'s score.'],
+ ['Treat every shot the same','Reset after a miss','Hold the follow-through'],
+ 'Two dribble pull-up at each cone.','Five shots from three cones only.',{t:{k:'outof',n:25,l:'Makes out of 25'},d:'k@lb|k@rb|k@le|k@re|k@ft|p@lb|shot@lb'});
+X('SH','Lightning Free Throws',2,4,'Ball, hoop, timer','Free throws with a five-second shot clock.',
+ 'Free throw line, coach counts five seconds on each shot.',
+ ['Ball in hands, coach starts counting.','Full routine and shot before "five".','Ten shots, count makes.'],
+ ['Short, same routine','Breathe out early','Smooth, not rushed'],
+ 'Four-second shot clock.','Seven-second shot clock.',{t:{k:'outof',n:10,l:'Lightning free throws out of 10'},d:'p@ft|shot@ft'});
+X('SH','Reverse Layup Rush',3,3,'Ball, hoop','Reverse layups on both sides at speed.',
+ 'Start on the right baseline.',
+ ['Dribble under the rim and finish a reverse layup on the left side.','Rebound, go back out to the left baseline.','Reverse layup on the right side. Keep going for 30 seconds.'],
+ ['Use the rim to protect the ball','Look up at the far square','Soft spin'],
+ '45 seconds.','Start under the rim with no dribble.',{t:{k:'makes',s:30,l:'Reverse layups in 30 s'},d:'p@rbc|drib@rbc>lclose|shot@lclose'});
+X('SH','Off-the-Bounce 15',3,6,'Ball, hoop, 3 cones','Pull-up accuracy from three angles.',
+ 'Cones at the left elbow, free throw line and right elbow.',
+ ['Start at the top, one dribble to a cone and pull up.','Five shots to each cone.','Count makes out of 15.'],
+ ['Pound the last dribble','Stop your momentum','Rise straight up'],
+ 'Two dribbles and a crossover before each shot.','Catch, one dribble, set, shoot.',{t:{k:'outof',n:15,l:'Pull-up makes out of 15'},d:'p@top|k@le|k@ft|k@re|drib@top>ft|shot@ft'});
+X('SH','Two In A Row Times Five',2,6,'Ball, hoop','Pressure shooting: five sets of back-to-back makes.',
+ 'Choose a spot for the day.',
+ ['Start the stopwatch.','Make two in a row, then move to a new spot.','Do it at five spots. Stop the clock on the last make.'],
+ ['Routine on every shot','No change after a miss','Breathe'],
+ 'Three in a row at each spot.','Three spots.',{t:{k:'time',l:'Seconds for 5 sets of 2 in a row'}});
+X('SH','Power Layup Pound',2,3,'Ball, hoop','Strong two-foot finishes, again and again.',
+ 'Start on the right block.',
+ ['Jump stop, chin the ball, power up off two feet.','Rebound and step across to the left block.','Keep going for 30 seconds.'],
+ ['Two feet, two hands, up strong','Chin it first','Use the glass'],
+ 'Coach bumps with a pad.','Hand the ball back each time.',{t:{k:'makes',s:30,l:'Power layups in 30 s'},d:'p@rb|shot@rb'});
+
+/* ===== MORE SHOOTING: fun shooting games ===== */
+X('SH','PIG',1,8,'Ball, hoop','The classic copy-my-shot game, short version for young players.',
+ 'Two players (or player and coach). Decide who goes first.',
+ ['Player 1 calls a shot (spot and type) and shoots it.','If it goes in, player 2 must copy it. Miss the copy and get a letter.','If player 1 misses, player 2 calls the next shot.','First to spell P-I-G loses. Play best of three.'],
+ ['Pick shots you can make, not show-offs','Same routine every shot','Cheer the good ones'],
+ 'Spell HORSE instead.','Allow a second try on a copy shot.',{fun:1,d:'p@le|c@re|shot@le'});
+X('SH','Knockout',2,8,'2 balls, hoop','Fast, fun pressure shooting between two players and the coach.',
+ 'Players line up at the free throw line (or a closer spot), first two have a ball.',
+ ['First player shoots. The second can shoot as soon as the first ball leaves the hand.','If you miss, rebound and keep shooting from anywhere until you score.','If the player behind scores before you, you are knocked out.','Last one standing wins.'],
+ ['Follow your shot quickly','Stay calm after a miss','Close shot after the rebound is fine'],
+ 'Shoot from the elbows.','Coach joins in and plays at half speed.',{fun:1,d:'p@ft|c@ft|shot@ft'});
+X('SH','21',2,10,'Ball, hoop','Scoring game that rewards making the first shot and following it up.',
+ 'Free throw line (or a step inside).',
+ ['Shot from the line is worth 2 points.','If it misses, grab the rebound and shoot from where you caught it for 1 point.','Players take turns. First to exactly 21 wins. Go over and you drop back to 13.'],
+ ['Follow your shot','Finish strong close to the rim','Keep score out loud'],
+ 'Line shots must be swishes to score 3.','Play to 11.',{fun:1,d:'p@ft|shot@ft'});
+X('SH','Hot Shot',2,5,'Ball, hoop, 6 cones, timer','Pick your spots and score as many points as you can in a minute.',
+ 'Cones with points: close spots 1 point, blocks 2, elbows 3, free throw line 4.',
+ ['On "go", shoot from any cone. No spot twice in a row.','Count the points for every make.','60 seconds on the clock.'],
+ ['Choose shots you can make','Move fast between spots','Keep score out loud'],
+ 'No spot more than twice.','Two-point cones closer in.',{fun:1,t:{k:'count',s:60,l:'Hot Shot points in 60 s'},d:'k@front|k@lb|k@rb|k@le|k@re|k@ft|p@ft'});
+X('SH','Shooting Tic-Tac-Toe',1,8,'Ball, hoop, 9 cones or markers','Two-player game where makes claim squares on a 3 by 3 grid.',
+ 'Lay out 9 markers round the key in three rows of three. Each player has a colour (bibs or cones).',
+ ['Players take turns to pick a marker and shoot from it.','Make it and claim that square.','Three in a row wins.'],
+ ['Think ahead about which square to take','Same routine every shot','Celebrate good shots'],
+ 'Must bank the shot from the side squares.','Markers closer to the rim.',{fun:1});
+X('SH','Battleship',2,8,'Ball, hoop, cones','Hidden targets: sink the other player\'s ships with makes.',
+ 'Each player secretly writes down three "ship" spots out of seven marked spots.',
+ ['Players take turns to shoot from a spot.','If you make it and it is one of the other player\'s ships, it is sunk.','First to sink all three ships wins.'],
+ ['Make every shot count','Pick your spots wisely','Stay calm'],
+ 'A ship needs two makes to sink.','Use five spots only.',{fun:1});
+X('SH','Coach Says Shoot',1,6,'Ball, hoop','Listening game that sneaks in lots of form shots.',
+ 'Close to the rim, ball in hands.',
+ ['Coach says "Coach says..." then a move: one-hand shot, bank shot, layup, swish only.','Only do it if the call starts with "Coach says".','Make the shot to score a point. Moving on a trick call costs a point.'],
+ ['Listen first, then shoot','Same form every shot','Have fun with it'],
+ 'Faster calls.','Slower calls, closer shots.',{fun:1});
+X('SH','Shooting Bingo',1,10,'Ball, hoop, bingo card','Fill a card of different shots and spots.',
+ 'Draw a 3 by 3 card with a shot in each square (left layup, right block bank, free throw, elbow, reverse layup and so on).',
+ ['Pick any square and try the shot.','Make it and cross it off.','First to get a line shouts Bingo. Full card for the big win.'],
+ ['Try your weaker side too','Same routine','Pick your next square quickly'],
+ '4 by 4 card.','Easier shots on the card.',{fun:1});
+X('SH','Bank It or Swish It',2,6,'Ball, hoop','Call your shot before you take it.',
+ 'Any spot within range.',
+ ['Before each shot, call "bank" or "swish".','Make it the way you called it for 2 points. Make it the other way for 0.','First to 10 points.'],
+ ['Pick the right shot for the angle','Commit to the call','Arc matters for both'],
+ 'Add "rim in" calls for 1 point.','Any make scores 1, called makes score 2.',{fun:1,d:'p@rclose|shot@rclose'});
+X('SH','Dice Shooting',1,8,'Ball, hoop, 2 dice, 6 cones','Roll the dice to pick the spot and the shot.',
+ 'Number six cones round the key 1 to 6.',
+ ['Roll one die for the cone.','Roll the other for the shot: 1-2 set shot, 3-4 catch and shoot, 5 one dribble pull-up, 6 layup from that side.','Make it for a point. Most points after 12 rolls wins.'],
+ ['Treat every shot like it counts','Quick reset between rolls','Smile, it is a game'],
+ 'Roll a third die for number of shots in a row needed.','Cones closer.',{fun:1});
+X('SH','Around the World Relay',2,8,'2 balls, hoop, 7 spots','Two players race each other round the world.',
+ 'Seven spots round the key. Players start at opposite ends.',
+ ['On "go", both shoot from their first spot.','Make it to move to the next spot.','First to make it all the way round wins.'],
+ ['Do not rush the shot','Rebound fast','Feet set before shooting'],
+ 'Must make two at each spot.','Five spots.',{fun:1,d:'k@lbc|k@lb|k@le|k@ft|k@re|k@rb|k@rbc|p@lbc|c@rbc'});
+X('SH','Beat the Target Together',1,6,'Ball, hoop','Team game: both players add their makes to beat a target.',
+ 'Coach sets a target, for example 15 makes in 2 minutes.',
+ ['Players take turns shooting, the other rebounds and passes.','Every make counts towards the team total.','Beat the target to win. Raise it next time.'],
+ ['Good passes help your teammate','Encourage each other','Quick swaps'],
+ 'Higher target or less time.','Lower target.',{fun:1,t:{k:'makes',s:120,l:'Team makes in 2 minutes'}});
+X('SH','Mystery Spot',1,6,'Ball, hoop, cones, a token','Find the hidden treasure by making shots.',
+ 'Coach hides a token under one of six cones.',
+ ['Player picks a cone and shoots from it.','Make it and lift the cone to check for the token.','Find the token in the fewest shots to win.'],
+ ['Make it count before you look','Same routine every shot','Keep it fun'],
+ 'Two tokens, both must be found.','Cones closer to the rim.',{fun:1});
+X('SH','Musical Shots',1,6,'Ball, hoop, music','Dribbling while the music plays, shooting when it stops.',
+ 'Music on a phone, player dribbles around the key.',
+ ['While the music plays, dribble around the key.','When it stops, jump stop and shoot from where you are.','Make it for a point.'],
+ ['Jump stop, then shoot','Eyes up while dribbling','Balance before the shot'],
+ 'Weak-hand dribbling only.','Stop closer to the rim.',{fun:1});
+X('SH','Shot Bucket List',2,8,'Ball, hoop, list','Make one of every shot on the list before time runs out.',
+ 'List of 8 shots: left layup, right layup, reverse layup, both blocks, both elbows, free throw.',
+ ['Start the clock.','Make each shot on the list in any order and tick it off.','Stop the clock when the list is done.'],
+ ['Pick the order smartly','Fast feet, calm shots','Tick off as you go'],
+ 'Add a pull-up from each elbow.','Five shots on the list.',{fun:1,t:{k:'time',l:'Seconds to finish the bucket list'}});
+X('SH','Power-Up Shooting',1,8,'Ball, hoop, power-up cards','A video-game style shooting game with power-up cards.',
+ 'Write cards like "next make counts double", "shoot from closer", "steal a point", "free shot".',
+ ['Players take turns shooting from an agreed spot.','Every make earns a power-up card.','Use the cards to win the race to 10 points.'],
+ ['Make shots to earn power-ups','Use them at the right moment','Keep it friendly'],
+ 'Shoot from further out.','Every turn gets a card.',{fun:1});
+X('SH','Beat the Coach: Double Trouble',2,8,'Ball, hoop','Both players team up against the coach.',
+ 'Players take turns from a chosen spot.',
+ ['A make scores 1 point for the players.','A miss scores 2 points for the coach.','First to 11. Change spot each game.'],
+ ['Treat every shot like it counts','Support your teammate','Same routine'],
+ 'Miss gives the coach 3.','Make gives the players 2.',{fun:1});
 
 /* ================= GOOGLE SHEET SYNC (installable app version) ================= */
 // The app saves to this phone first (IndexedDB), then sends changed parts to David's own
