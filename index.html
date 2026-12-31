@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Isabella 1-to-1 Training</title>
+<title>Morning Sessions Training</title>
 <style>:root{color-scheme:dark;
   --bg:#07080A; --bg2:#0C0D11; --panel:#111218; --panel2:#171821; --line:#23252F; --line2:#2E3140;
   --ink:#F3F1EA; --ink2:#B9B6C6; --mute:#7D7A8C;
@@ -280,6 +280,36 @@ footer{color:var(--mute);font-size:11px;margin-top:40px;text-align:center}
 .btn.dangerfill{background:var(--red);border-color:var(--red);color:#1a0808}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- v2: players, club library ---- */
+.pbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:rgba(17,18,24,.8);position:sticky;top:8px;z-index:15;backdrop-filter:blur(8px)}
+.pbar[hidden]{display:none}
+.pbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-right:4px}
+.pbtn{cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:transparent;border-radius:99px;padding:8px 14px;font-weight:600;color:var(--ink2)}
+.pbtn i{width:9px;height:9px;border-radius:50%;background:var(--pc)}
+.pbtn.on{background:color-mix(in srgb,var(--pc) 18%,transparent);border-color:var(--pc);color:var(--ink)}
+.pcard{border-top:3px solid var(--pc)}
+.seg{display:flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+.seg button{flex:1;cursor:pointer;border:0;background:transparent;padding:10px 12px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--goldDim);color:var(--gold2)}
+.ptally{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:14px}
+.pt{border:1px solid var(--line2);border-top:3px solid var(--pc);border-radius:14px;padding:10px}
+.pt-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}.pt-h b{color:var(--pc);font-size:16px}.pt-h span{font-family:var(--disp);font-size:18px}
+.pt .bigbtn{padding:18px 6px;font-size:19px}
+.runclub{margin:6px 0 14px}
+.rc-stage{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0B0C10}
+.rc-court{aspect-ratio:4/3;display:flex;max-height:52vh;margin:0 auto}.rc-court svg{width:100%;height:100%}
+.rc-cap{padding:10px 12px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line)}.rc-cap b{color:var(--gold2);margin-right:6px}
+.clubbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+#clubHost iframe{width:100%;height:calc(100vh - 120px);height:calc(100dvh - 120px);border:1px solid var(--line);border-radius:14px;background:#060708;display:block}
+body.clubon footer{display:none}
+@media (max-width:760px){
+ .pbar{top:calc(70px + env(safe-area-inset-top,0px));margin:0 0 12px;padding:6px 8px}
+ .pbtn{padding:7px 11px;font-size:13px}.pbl{display:none}
+ #clubHost iframe{height:calc(100dvh - 140px - env(safe-area-inset-top,0px));border-radius:10px}
+ body.clubon main{padding-left:8px;padding-right:8px}
+ .ptally{grid-template-columns:1fr 1fr;gap:8px}.pt .bigbtn{padding:16px 4px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -289,30 +319,33 @@ footer{color:var(--mute);font-size:11px;margin-top:40px;text-align:center}
 <nav class="nav" id="nav">
   <div class="brand">
     <div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C542" stroke-width="1.6"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5v19M5.2 5.2c3.6 3.2 3.6 10.4 0 13.6M18.8 5.2c-3.6 3.2-3.6 10.4 0 13.6"/></svg></div>
-    <div><b id="brandName">Isabella</b><small>1-to-1 Training</small></div>
+    <div><b id="brandName">Isabella</b><small>Morning sessions</small></div>
   </div>
   <div class="sync" id="syncPill"><i class="dot" style="background:#7D7A8C"></i>Saved on this device</div>
   <button data-p="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Overview</button>
   <button data-p="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2v4M16 2v4M8 11h8M8 15h5"/></svg>Session planner</button>
   <button data-p="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Session log</button>
   <button data-p="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>Drill library</button>
+  <button data-p="club"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M10 8.5v5l4-2.5z" fill="currentColor"/><path d="M8 21h8"/></svg>Club library</button>
   <button data-p="timed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>Timed drills</button>
   <button data-p="shooting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></svg>Shooting accuracy</button>
   <button data-p="skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Skills tracker</button>
   <div class="sep"></div>
-  <button data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Player &amp; data</button>
+  <button data-p="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Players &amp; data</button>
   <div class="next" id="navNext"></div>
 </nav>
 <main>
+  <div class="pbar" id="pbar" hidden></div>
   <section class="page on" id="p-home"></section>
   <section class="page" id="p-plan"></section>
   <section class="page" id="p-sessions"></section>
   <section class="page" id="p-library"></section>
+  <section class="page" id="p-club"></section>
   <section class="page" id="p-timed"></section>
   <section class="page" id="p-shooting"></section>
   <section class="page" id="p-skills"></section>
   <section class="page" id="p-settings"></section>
-  <footer>Isabella 1-to-1 Training · saved in this browser (IndexedDB) · back up from Player &amp; data · Build 01 Oct 2026 10:58</footer>
+  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 31 Dec 2026 14:28</footer>
 </main>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -2230,8 +2263,11 @@ function rpTrend(pts){const W=640,H=230,m={l:40,r:14,t:14,b:30},iw=W-m.l-m.r,ih=
  const last=pts[pts.length-1];g+=`<text x="${Math.min(X(pts.length-1),W-m.r-4)}" y="${Y(last.y)-10}" text-anchor="end" font-family="Arial" font-weight="700" font-size="13" fill="#18162A">${last.y}%</text>`;
  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${g}</svg>`}
 function rpPng(svg,w,h){return new Promise(res=>{try{const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=w*3;c.height=h*3;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);res(c.toDataURL('image/png'))}catch(e){res(null)}};img.onerror=()=>res(null);img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}catch(e){res(null)}})}
-async function pdfReport(){
+async function pdfReport(pidArg){
  if(!window.jspdf){toast('PDF tool did not load');return}
+ let RPID=pidArg||(curP()?curP().id:null);
+ if(!RPID){if(S.players.length>1){const r=await askForm('Report for which player?',[{id:'p',label:'Player',type:'select',value:S.players[0].id,options:S.players.map(p=>[p.id,p.name])}]);if(!r)return;RPID=r.p}else RPID=P0()}
+ const RPL=pById(RPID)||oneP();window._rpName=RPL.name;const mineS=S.shots.filter(s=>(s.pid||P0())===RPID);//keep
  toast('Building the report…');
  const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});const PW=210,PH=297,M=16;let y=0;
  const col=c=>doc.setTextColor(c[0],c[1],c[2]),fill=c=>doc.setFillColor(c[0],c[1],c[2]),draw=c=>doc.setDrawColor(c[0],c[1],c[2]);
@@ -2240,9 +2276,9 @@ async function pdfReport(){
  const now=new Date();let from='0000',fromLbl='',prevFrom=null,prevTo=null;
  if(SF.range){const f=new Date();f.setDate(f.getDate()-SF.range);from=iso(f);const pf=new Date(f);pf.setDate(pf.getDate()-SF.range);prevFrom=iso(pf);prevTo=from}
  const typeOk=s=>!SF.view||s.type===SF.view;
- const F=S.shots.filter(s=>s.date>=from&&typeOk(s)).sort((a,b)=>a.date<b.date?-1:1);
+ const F=mineS.filter(s=>s.date>=from&&typeOk(s)).sort((a,b)=>a.date<b.date?-1:1);
  const sum=a=>({m:a.reduce((x,s)=>x+s.m,0),a:a.reduce((x,s)=>x+s.a,0)});const tot=sum(F);
- const prev=prevFrom?sum(S.shots.filter(s=>s.date>=prevFrom&&s.date<prevTo&&typeOk(s))):null;
+ const prev=prevFrom?sum(mineS.filter(s=>s.date>=prevFrom&&s.date<prevTo&&typeOk(s))):null;
  const firstD=F.length?F[0].date:null,lastD=F.length?F[F.length-1].date:null;
  const days={};F.forEach(s=>{const d=days[s.date]=days[s.date]||{m:0,a:0};d.m+=s.m;d.a+=s.a});const dayKeys=Object.keys(days).sort();
  const byType={};F.forEach(s=>{const t=byType[s.type]=byType[s.type]||{m:0,a:0};t.m+=s.m;t.a+=s.a});
@@ -2252,8 +2288,8 @@ async function pdfReport(){
  // ----- header band -----
  fill(RP.band);doc.rect(0,0,PW,40,'F');fill(RP.gold);doc.rect(0,40,PW,1.2,'F');
  T('SHOOTING ACCURACY REPORT',M,12,{s:9,b:1,c:[245,197,66]});
- T(S.player.name,M,24,{s:22,b:1,c:[243,241,234]});
- T(S.player.team+' · 1-to-1 programme',M,31,{s:9.5,c:[196,173,255]});
+ T(RPL.name,M,24,{s:22,b:1,c:[243,241,234]});
+ T(RPL.team+' · morning sessions',M,31,{s:9.5,c:[196,173,255]});
  T(periodLbl+(SF.view?' · '+SF.view:' · All shot types'),M,36.5,{s:8.5,c:[185,182,198]});
  T('Generated '+fmtDY(today()),PW-M,12,{s:8,a:'right',c:[185,182,198]});
  T('Coach: '+(S.player.coach||'David'),PW-M,17,{s:8,a:'right',c:[185,182,198]});
@@ -2294,23 +2330,463 @@ async function pdfReport(){
   const hdr=()=>{let x=M;head.forEach((h,i)=>{T(h.toUpperCase(),aligns[i]==='right'?x+widths[i]:x,y,{s:6.5,b:1,c:RP.mute,a:aligns[i]});x+=widths[i]});y+=2;draw(RP.line);doc.line(M,y,PW-M,y);y+=4.6};hdr();
   rows.forEach((r,ri)=>{if(y>PH-16){doc.addPage();y=M+4;hdr()}let x=M;r.forEach((c,i)=>{const s=pdfTxt(c);T(s.length>60?s.slice(0,58)+'...':s,aligns[i]==='right'?x+widths[i]:x,y,{s:8.5,a:aligns[i]});x+=widths[i]});y+=2;draw([240,238,245]);doc.line(M,y,PW-M,y);y+=4.4});y+=6};
  // ----- timed shooting -----
- const tShoot=S.timed.filter(t=>t.date>=from&&t.att&&(()=>{const d=drill(t.key);return d?d.b==='SH':true})()).sort((a,b)=>a.date<b.date?1:-1);
- if(tShoot.length){const pbk=pbs();table('Timed & scored shooting drills',['Date','Challenge','Result','%','PB'],[24,86,30,20,18],tShoot.slice(0,25).map(t=>[fmtD(t.date),t.label,t.kind==='makes'?t.makes+' in '+t.secs+' s':t.makes+'/'+t.att,t.att?pct(t.makes,t.att)+'%':'',pbk[t.key]&&pbk[t.key].t.id===t.id?'PB':'']),['left','left','right','right','right'])}
+ const tShoot=S.timed.filter(t=>(t.pid||P0())===RPID&&t.date>=from&&t.att&&(()=>{const d=drill(t.key);return d?d.b==='SH':true})()).sort((a,b)=>a.date<b.date?1:-1);
+ if(tShoot.length){const pbk=pbs(RPID);table('Timed & scored shooting drills',['Date','Challenge','Result','%','PB'],[24,86,30,20,18],tShoot.slice(0,25).map(t=>[fmtD(t.date),t.label,t.kind==='makes'?t.makes+' in '+t.secs+' s':t.makes+'/'+t.att,t.att?pct(t.makes,t.att)+'%':'',pbk[t.key]&&pbk[t.key].t.id===t.id?'PB':'']),['left','left','right','right','right'])}
  // ----- coach notes from sessions in period -----
- const notes=S.sessions.filter(s=>s.status==='done'&&s.date>=from&&(s.went||s.work||s.homework)).sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
+ const notes=S.sessions.filter(s=>s.status==='done'&&s.date>=from&&sessPlayers(s).includes(RPID)&&(s.went||s.work||s.homework||(s.pnotes&&s.pnotes[RPID]))).sort((a,b)=>a.date<b.date?1:-1).slice(0,6);
  if(notes.length){if(y>PH-50){doc.addPage();y=M+4}T("Coach's notes",M,y,{s:11,b:1});y+=6;
-  notes.forEach(s=>{const lines=[];if(s.went)lines.push('Went well: '+s.went);if(s.work)lines.push('Work on: '+s.work);if(s.homework)lines.push('Homework: '+s.homework);
+  notes.forEach(s=>{const lines=[];if(s.went)lines.push('Went well: '+s.went);if(s.work)lines.push('Work on: '+s.work);if(s.homework)lines.push('Homework: '+s.homework);if(s.pnotes&&s.pnotes[RPID])lines.push('For '+RPL.name+': '+s.pnotes[RPID]);
    const wrapped=lines.flatMap(l=>doc.splitTextToSize(pdfTxt(l),PW-2*M-30));if(y+wrapped.length*4.4+4>PH-14){doc.addPage();y=M+4}
    T(fmtD(s.date),M,y,{s:8.5,b:1});doc.setFont('helvetica','normal');doc.setFontSize(8.5);col(RP.ink);doc.text(wrapped,M+30,y);y+=wrapped.length*4.4+3})}
  // ----- full log -----
  table('Shot log',['Date','Shot type','Spot','From','Made','%'],[24,36,38,46,20,14],F.slice().reverse().map(s=>[fmtD(s.date),s.type,s.spot?SPOTNAME[s.spot]:'-',s.src==='timed'?'Timed: '+(s.drill||''):s.src==='run'?'Session: '+(s.drill||''):'Logged',s.m+'/'+s.a,pct(s.m,s.a)+'%']),['left','left','left','left','right','right']);
  // footer on every page
- const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);T(S.player.name+' · Shooting accuracy report',M,PH-8,{s:7,c:RP.mute});T('Page '+i+' of '+n,PW-M,PH-8,{s:7,c:RP.mute,a:'right'})}
+ const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);T(RPL.name+' · Shooting accuracy report',M,PH-8,{s:7,c:RP.mute});T('Page '+i+' of '+n,PW-M,PH-8,{s:7,c:RP.mute,a:'right'})}
  return rpSave(doc);
 }
-async function rpSave(doc){const fn=pdfTxt(S.player.name)+' shooting report '+today()+'.pdf';const blob=doc.output('blob');
+async function rpSave(doc){const fn=pdfTxt(window._rpName||'Player')+' shooting report '+today()+'.pdf';const blob=doc.output('blob');
  if(window.claude&&typeof claude.use==='function'){let dl=null;try{dl=await claude.use('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data:blob});toast('Report saved')}catch(e){if(!e||e.code!=='declined')toast('Could not save the report here')}return}toast('Downloads are not available in this view');return}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Report downloaded')}
+
+/* =====================================================================
+   V2 (Dec 2026): more than one player (Isabella + Sofia) and the
+   Bedford Thunder club drill library fused in.
+   Function declarations here replace the earlier ones of the same name.
+   ===================================================================== */
+const PCOL=['#A07BFF','#38BDF8','#F5C542','#34D399','#FF9A3C','#F87171'];
+const P0=()=>(S.players&&S.players[0]?S.players[0].id:'isabella');
+function blankPlayer(id,name){return{id,name,age:'',team:'Bedford Thunder · U12 Girls',focus:'',goals:'',worked:[],skills:{}}}
+// Turns the single-player data into the players model. Safe to run any number of times.
+function migratePlayers(){let ch=false;
+ if(!Array.isArray(S.players)||!S.players.length){const p=S.player||{};
+  S.players=[{id:'isabella',name:p.name||'Isabella',age:p.age||8,team:p.team||'Bedford Thunder · U12 Girls',focus:p.focus||'Shooting form',goals:p.goals||'',worked:(p.worked||[]).slice(),skills:Object.assign({},S.skills||{})},blankPlayer('sofia','Sofia')];ch=true}
+ const p0=P0();
+ (S.shots||[]).forEach(r=>{if(!r.pid){r.pid=p0;ch=true}});
+ (S.timed||[]).forEach(r=>{if(!r.pid){r.pid=p0;ch=true}});
+ (S.sessions||[]).forEach(s=>{if(!Array.isArray(s.players)){s.players=[p0];ch=true}if(!s.pnotes){s.pnotes={};ch=true}});
+ S.players.forEach(p=>{if(!p.skills)p.skills={};if(!Array.isArray(p.worked))p.worked=[]});
+ if(!S.players.some(p=>p.id===AP)&&AP!=='all')AP='all';
+ return ch}
+let AP=(()=>{try{return localStorage.getItem('iso_ap')||'all'}catch(e){return'all'}})();
+const pById=id=>(S.players||[]).find(p=>p.id===id);
+const pIdx=id=>Math.max(0,(S.players||[]).findIndex(p=>p.id===id));
+const pCol=id=>PCOL[pIdx(id)%PCOL.length];
+const pName=id=>(pById(id)||{}).name||'Player';
+const apList=()=>AP==='all'?S.players.map(p=>p.id):[AP];
+const curP=()=>AP==='all'?null:pById(AP);
+const oneP=()=>curP()||S.players[0];
+const byP=l=>{const ids=apList();return l.filter(r=>ids.includes(r.pid||P0()))};
+const groupName=()=>S.players.map(p=>p.name).join(' & ');
+const apLabel=()=>curP()?curP().name:(S.players.length>1?groupName():S.players[0].name);
+const pDot=id=>`<i class="dot" style="background:${pCol(id)}"></i>`;
+const pChip=id=>`<span class="pill" style="border-color:${pCol(id)}66;color:${pCol(id)}">${esc(pName(id))}</span>`;
+const sessPlayers=s=>Array.isArray(s.players)&&s.players.length?s.players:[P0()];
+const sessHas=s=>sessPlayers(s).some(id=>apList().includes(id));
+function setAP(id){AP=id;try{localStorage.setItem('iso_ap',id)}catch(e){}if(id!=='all'){TM.pid=id;SF.pid=id}renderPbar();navNext();(R[PAGE]||(()=>{}))()}
+const PBAR_PAGES=new Set(['home','sessions','timed','shooting','skills']);
+function renderPbar(){const el=$('#pbar');if(!el)return;if(!PBAR_PAGES.has(PAGE)||S.players.length<2){el.hidden=true;return}el.hidden=false;
+ el.innerHTML=`<span class="pbl">Showing</span>${S.players.map(p=>`<button class="pbtn ${AP===p.id?'on':''}" style="--pc:${pCol(p.id)}" onclick="setAP('${p.id}')"><i></i>${esc(p.name)}</button>`).join('')}<button class="pbtn ${AP==='all'?'on':''}" style="--pc:#F5C542" onclick="setAP('all')"><i></i>Both</button>`}
+function playerPicker(cur,fn){return `<div class="chips">${S.players.map(p=>`<button class="chip ${cur===p.id?'on':''}" onclick="${fn}('${p.id}')">${pDot(p.id)}${esc(p.name)}</button>`).join('')}</div>`}
+
+/* ---------- state hooks ---------- */
+async function load(){await DB.open();const d=await DB.get('state');if(d&&d.v){S=Object.assign(defState(),d);S.player=Object.assign(defState().player,d.player||{})}if(migratePlayers())save()}
+PARTS.profile=s=>({v:s.v,player:s.player,players:s.players,skills:s.skills,favs:s.favs,drillNotes:s.drillNotes,custom:s.custom,hidden:s.hidden||{},created:s.created});
+function applyPart(k,d){if(!d)return;if(k==='profile'){S.player=Object.assign(defState().player,d.player||{});if(Array.isArray(d.players)&&d.players.length)S.players=d.players;S.skills=d.skills||S.skills||{};S.favs=d.favs||{};S.drillNotes=d.drillNotes||{};S.custom=d.custom||[];S.hidden=d.hidden||{};if(d.created)S.created=d.created}else S[k]=Array.isArray(d.list)?d.list.slice():[];migratePlayers()}
+function skillPct(b,p){p=p||oneP();const L=SKILLS[b];return Math.round(L.reduce((a,s)=>a+((p.skills||{})[b+'|'+s]||0),0)/(L.length*4)*100)}
+function pbs(pid){const out={};S.timed.forEach(t=>{if(pid&&(t.pid||P0())!==pid)return;const k=t.key;const v=t.kind==='time'?t.time:(t.kind==='count'?t.count:t.makes);if(v==null)return;const better=t.kind==='time'||/lower/i.test(t.label||'')?(a,b)=>a<b:(a,b)=>a>b;if(!out[k]||better(v,out[k].v))out[k]={v,t}});return out}
+
+/* ---------- nav ---------- */
+function go(p){PAGE=p;menu(false);const nb=$$('.nav button').find(b=>b.dataset.p===p);if(nb&&$('#tbTitle'))$('#tbTitle').textContent=nb.textContent.trim();$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));$$('.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+p));document.body.classList.toggle('clubon',p==='club');renderPbar();(R[p]||(()=>{}))();window.scrollTo(0,0);try{localStorage.setItem('iso_page',p)}catch(e){}}
+function navNext(){const n=nextInfo();if($('#tbNext'))$('#tbNext').textContent=n?'Next: '+fmtD(n.date)+' '+S.player.start+' · '+n.rel:apLabel();$('#brandName').textContent=apLabel();$('#navNext').innerHTML=n?`<small>Next session</small><b>${n.rel}</b><span>${n.label}</span>`:'<small>No session days set</small>'}
+
+/* ---------- club drill metadata helpers ---------- */
+const CLUBMAP={dribbling:'DR',passing:'PA',shooting:'SH',layups:'SH',footwork:'FW',defence:'DE',homedef:'DE',hspeed:'FW',hreact:'FW',hplyo:'FW',hvert:'FW',hrun:'FW'};
+const CLUBCOL={dribbling:'#f59e0b',passing:'#3b82f6',shooting:'#ef4444',layups:'#a855f7',footwork:'#14b8a6',defence:'#22c55e',homedef:'#e11d48',rotation:'#0ea5e9',motion:'#84cc16',screens:'#ec4899',handoffs:'#6366f1'};
+const clubCol=sk=>CLUBCOL[sk]||'#8B93A1';
+const itemBlock=it=>{if(it.did){const d=drill(it.did);return d?d.b:null}if(it.bt)return CLUBMAP[it.sk]||null;return null};
+const itemName=it=>{if(it.did){const d=drill(it.did);return d?d.n:(it.name||'Drill')}return it.name||'Drill'};
+const itemCol=it=>{if(it.did){const d=drill(it.did);return d?BLOCKS[d.b].hex:'#7D7A8C'}if(it.bt)return clubCol(it.sk);return '#3a3b48'};
+function sessMins(s){const m={};BK.forEach(b=>m[b]=0);(s.items||[]).forEach(it=>{const b=itemBlock(it);if(b)m[b]+=+it.mins||0});return m}
+
+/* ================= OVERVIEW ================= */
+function pStats(pid){const since=new Date();since.setDate(since.getDate()-30);const s30=iso(since);
+ const mine=S.shots.filter(s=>(s.pid||P0())===pid);const sh30=mine.filter(s=>s.date>=s30);
+ const days={};mine.forEach(s=>{const d=days[s.date]=days[s.date]||{m:0,a:0};d.m+=s.m;d.a+=s.a});
+ return{m30:sh30.reduce((a,s)=>a+s.m,0),a30:sh30.reduce((a,s)=>a+s.a,0),allA:mine.reduce((a,s)=>a+s.a,0),pb:pbs(pid),days,timedN:S.timed.filter(t=>(t.pid||P0())===pid).length}}
+function trendPts(days){return Object.keys(days).sort().slice(-14).map(d=>({x:pd(d).getDate()+' '+MON[pd(d).getMonth()],y:pct(days[d].m,days[d].a),t:`<b>${pct(days[d].m,days[d].a)}%</b> · ${days[d].m}/${days[d].a} · ${fmtD(d)}`}))}
+R.home=function(){
+ const n=nextInfo(),done=doneSessions().filter(sessHas);const one=curP();
+ const nextPlan=n&&S.sessions.find(s=>s.date===n.date&&s.status!=='done');
+ const hero=`<div class="hero">
+  <div class="eyebrow">${one?esc(one.team)+' · ':''}${S.players.length>1?'Morning small group':'1-to-1 programme'}</div>
+  <div class="big">${esc(one?one.name:apLabel())} <span class="o">${S.players.length>1?'Mornings':'1-to-1'}</span></div>
+  <div class="row" style="margin-bottom:16px">
+   ${one?`<span class="pill gold">Focus: <b>${esc(one.focus||'Not set yet')}</b></span>`:S.players.map(p=>`<span class="pill" style="border-color:${pCol(p.id)}66;color:${pCol(p.id)}">${esc(p.name)} · <b style="color:var(--ink)">${esc(p.focus||'focus not set')}</b></span>`).join('')}
+   <span class="pill pur">${S.player.days.map(d=>DOW[d]).join(' & ')} · ${S.player.start}-${S.player.end}</span>
+   ${one&&one.age?`<span class="pill">Age <b>${esc(one.age)}</b></span>`:''}
+  </div>
+  <div class="row"><button class="btn pri" onclick="planNext()">${nextPlan?'Open next session plan':'Plan the next session'}</button><button class="btn" onclick="go('timed')">Start a timed drill</button><button class="btn" onclick="go('shooting')">Log shots</button><button class="btn ghost" onclick="go('library')">Browse drills</button></div>
+ </div>`;
+ const recent=`<div class="card"><div class="ch"><h2>Recent sessions</h2><button class="btn sm ghost" onclick="go('sessions')">All →</button></div>
+   ${done.slice(0,5).map(s=>`<div class="sess" onclick="openSession('${s.id}')"><div class="d"><b>${pd(s.date).getDate()}</b><small>${MON[pd(s.date).getMonth()]}</small></div><div><b>${esc(s.focus||'Session')}</b><div class="muted small">${sessPlayers(s).map(pName).join(' & ')} · ${(s.items||[]).length} drills${s.effort?' · effort '+'★'.repeat(s.effort):''}</div>${miniBars(s)}</div><span class="muted">›</span></div>`).join('')||'<div class="empty">No completed sessions yet.<br>Plan one, run it, then mark it complete.</div>'}
+  </div>`;
+ if(one){const st=pStats(one.id);
+  $('#p-home').innerHTML=hero+`
+  <div class="grid g4" style="margin-bottom:16px">
+   <div class="card kpi"><small>Next session</small><b style="color:var(--gold)">${n?n.rel:'—'}</b><span>${n?n.label:'Set days in Player & data'}</span></div>
+   <div class="card kpi"><small>Sessions completed</small><b>${done.length}</b><span>${S.sessions.filter(s=>s.status!=='done'&&sessHas(s)).length} planned ahead</span></div>
+   <div class="card kpi"><small>Shooting · last 30 days</small><b>${st.a30?pct(st.m30,st.a30)+'%':'—'}</b><span>${st.m30}/${st.a30} makes · ${st.allA} shots logged all-time</span></div>
+   <div class="card kpi"><small>Timed-drill records</small><b>${Object.keys(st.pb).length}</b><span>${st.timedN} timed attempts logged</span></div>
+  </div>
+  <div class="grid g21" style="margin-bottom:16px">
+   <div class="card glow"><div class="ch"><h2>${esc(one.name)}'s shooting trend</h2><span class="muted small">% made per training day</span></div><div id="homeTrend"></div></div>
+   <div class="card"><div class="ch"><h2>Six building blocks</h2><button class="btn sm ghost" onclick="go('skills')">Tracker →</button></div>
+    ${BK.map(b=>{const v=skillPct(b,one);return `<div style="margin:10px 0"><div class="row small" style="justify-content:space-between"><span><i class="dot" style="background:${BLOCKS[b].hex}"></i> ${BLOCKS[b].full}</span><b>${v}%</b></div><div class="bar" style="margin-top:5px"><i style="width:${v}%;background:${BLOCKS[b].hex}"></i></div></div>`}).join('')}
+    <div class="muted small" style="margin-top:8px">Skill mastery from the Skills tracker (0% not started, 100% game-ready on every skill).</div></div>
+  </div>
+  <div class="grid g3">${recent}
+   <div class="card"><div class="ch"><h2>Personal bests</h2><button class="btn sm ghost" onclick="go('timed')">Timed →</button></div>
+    ${Object.values(st.pb).slice(0,7).map(({t})=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(t.label)}</span><span class="sp"></span><b style="color:var(--gold)">${fmtTimed(t)}</b></div>`).join('')||'<div class="empty">Records appear here as soon as you save a timed drill.</div>'}
+   </div>
+   <div class="card"><div class="ch"><h2>Already worked on</h2><button class="btn sm ghost" onclick="go('settings')">Edit</button></div>
+    <div class="chips">${one.worked.map(w=>`<span class="pill green">✓ ${esc(w)}</span>`).join('')||'<span class="muted small">Nothing listed yet. Add it under Player &amp; data.</span>'}</div>
+    <h3 style="margin-top:16px">Goal</h3><div class="ink2">${esc(one.goals||'Not set yet')}</div>
+   </div>
+  </div>`;
+  lineChart($('#homeTrend'),trendPts(st.days),{yMax:100,unit:'%',color:pCol(one.id),empty:'Log some shots and the accuracy trend appears here.'});
+  return}
+ // Both players
+ $('#p-home').innerHTML=hero+`
+  <div class="grid g2" style="margin-bottom:16px">${S.players.map(p=>{const st=pStats(p.id);const pb=Object.values(st.pb);return `<div class="card pcard" style="--pc:${pCol(p.id)}">
+   <div class="ch"><h2 style="color:${pCol(p.id)}">${esc(p.name)}</h2><button class="btn sm" onclick="setAP('${p.id}')">Open ${esc(p.name)} →</button></div>
+   <div class="grid g3" style="gap:10px;margin-bottom:10px"><div class="kpi" style="padding:0"><small>Shooting 30 days</small><b>${st.a30?pct(st.m30,st.a30)+'%':'—'}</b><span>${st.m30}/${st.a30}</span></div><div class="kpi" style="padding:0"><small>Records</small><b>${pb.length}</b><span>${st.timedN} timed</span></div><div class="kpi" style="padding:0"><small>Skills</small><b>${Math.round(BK.reduce((a,b)=>a+skillPct(b,p),0)/BK.length)}%</b><span>average</span></div></div>
+   <div id="trend_${p.id}"></div></div>`}).join('')}</div>
+  <div class="grid g2" style="margin-bottom:16px">
+   <div class="card"><div class="ch"><h2>Six building blocks</h2><button class="btn sm ghost" onclick="go('skills')">Tracker →</button></div>
+    <div class="legend" style="margin:0 0 6px">${S.players.map(p=>`<span>${pDot(p.id)} ${esc(p.name)}</span>`).join('')}</div>
+    ${BK.map(b=>`<div style="margin:10px 0"><div class="small"><i class="dot" style="background:${BLOCKS[b].hex}"></i> ${BLOCKS[b].full}</div>${S.players.map(p=>{const v=skillPct(b,p);return `<div class="row small" style="gap:8px;margin-top:4px"><div class="bar sp"><i style="width:${v}%;background:${pCol(p.id)}"></i></div><b style="width:36px;text-align:right">${v}%</b></div>`}).join('')}</div>`).join('')}
+   </div>${recent}</div>`;
+ S.players.forEach(p=>lineChart($('#trend_'+p.id),trendPts(pStats(p.id).days),{yMax:100,unit:'%',h:150,color:pCol(p.id),empty:'No shots logged yet.'}));
+};
+function newSession(date){const s={id:uid(),date,focus:(curP()&&curP().focus)||oneP().focus||'',goal:'',items:[],status:'planned',went:'',work:'',homework:'',effort:0,created:today(),players:S.players.map(p=>p.id),pnotes:{}};S.sessions.push(s);return s}
+function dupSession(){const s=curSession();const u=upcoming(10).find(d=>d>s.date&&!S.sessions.some(x=>x.date===d&&x.status!=='done'));const n=newSession(u||today());n.focus=s.focus;n.goal=s.goal;n.players=sessPlayers(s).slice();n.items=s.items.map(i=>({did:i.did,bt:i.bt,sk:i.sk,name:i.name,mins:i.mins,target:i.target,notes:''}));S.cur=n.id;save();toast('Copied to '+fmtD(n.date));R.plan()}
+
+/* ================= PLANNER ================= */
+function togSessP(id){const s=curSession();const L=sessPlayers(s).slice();const i=L.indexOf(id);if(i>=0){if(L.length===1){toast('A session needs at least one player');return}L.splice(i,1)}else L.push(id);s.players=S.players.map(p=>p.id).filter(x=>L.includes(x));save();R.plan()}
+function pnSet(pid,v){const s=curSession();s.pnotes=s.pnotes||{};s.pnotes[pid]=v;save()}
+function openItem(i){const it=curSession().items[i];if(it.did)showDrill(it.did);else if(it.bt)openClub(it.bt)}
+R.plan=function(){
+ let s=curSession();
+ if(!s){const up=upcoming(6);$('#p-plan').innerHTML=`<div class="ph"><div><div class="eyebrow">Session planner</div><h1>Plan a <span class="o">session</span></h1><p class="sub">Pick a session date to start a plan. Your ${S.player.days.map(d=>DOW[d]).join(' and ')} ${S.player.start} slots are listed first.</p></div></div>
+  <div class="card"><h2>Upcoming sessions</h2><div class="row">${up.map(d=>{const ex=S.sessions.find(x=>x.date===d&&x.status!=='done');return `<button class="btn ${ex?'pur':''}" onclick="pickDate('${d}')">${fmtD(d)}${ex?' · planned':''}</button>`}).join('')}</div>
+  <div class="row" style="margin-top:14px"><label class="f"><span>Or another date</span><input type="date" id="otherDate" value="${today()}"></label><button class="btn" style="align-self:flex-end" onclick="pickDate($('#otherDate').value)">Start plan</button></div></div>`;return}
+ if(!s.pnotes)s.pnotes={};
+ const total=s.items.reduce((a,i)=>a+(+i.mins||0),0),avail=minsBetween(S.player.start,S.player.end);
+ let t=S.player.start;const sp=sessPlayers(s);
+ const rows=s.items.map((it,i)=>{const d=it.did&&drill(it.did);const c=itemCol(it);const st=t;t=addMin(t,+it.mins||0);
+  const chip=d?bchip(d.b):it.bt?`<span class="bchip" style="color:${c};border-color:${c}55;background:${c}14">Club · ${esc(CLUB_SK[it.sk]||it.sk||'drill')}</span>`:'<span class="bchip" style="color:#B9B6C6;border-color:#2E3140">Note</span>';
+  return `<div class="item" style="--c:${c}">
+   <div class="time">${st}<small>${it.mins} min</small></div>
+   <div><div class="row" style="gap:8px">${chip}<span class="nm" ${d||it.bt?`onclick="openItem(${i})"`:''}>${esc(itemName(it))}</span>${d&&d.t?'<span class="tag t">⏱ timed</span>':''}${it.bt?'<span class="tag">▶ animated</span>':''}${s.status==='done'?`<span class="sp"></span><span class="chips">${[1,2,3].map(r=>`<button class="chip ${it.rating>=r?'on':''}" onclick="rate(${i},${r})" title="How did it go?">★</button>`).join('')}</span>`:''}</div>
+    <div class="flds"><input type="text" placeholder="Target (e.g. 7/10 per spot)" value="${esc(it.target||'')}" oninput="itSet(${i},'target',this.value)"><input type="text" placeholder="Notes / what to watch" value="${esc(it.notes||'')}" oninput="itSet(${i},'notes',this.value)"></div></div>
+   <div class="ctl noprint"><div class="stepper"><button onclick="itMin(${i},-1)">−</button><b>${it.mins}m</b><button onclick="itMin(${i},1)">+</button></div><div class="row" style="gap:4px"><button class="btn sm icon" onclick="itMove(${i},-1)" title="Up">↑</button><button class="btn sm icon" onclick="itMove(${i},1)" title="Down">↓</button><button class="btn sm icon danger" onclick="itDel(${i})" title="Remove">✕</button></div></div>
+  </div>`}).join('');
+ const segs=s.items.map(it=>`<div style="flex:${it.mins};background:${itemCol(it)}" title="${esc(itemName(it))} · ${it.mins} min">${it.mins>=4?esc(itemName(it).split(/[:(]/)[0]):''}</div>`).join('')+(total<avail?`<div class="rest" style="flex:${avail-total}">${avail-total} min free</div>`:'');
+ const mins=sessMins(s);
+ $('#p-plan').innerHTML=`
+ <div class="ph"><div><div class="eyebrow">Session planner ${s.status==='done'?'· completed':'· planned'}</div><h1>${fmtD(s.date)} <span class="o">${S.player.start}</span></h1></div>
+  <div class="row noprint"><button class="btn" onclick="S.cur=null;save();R.plan()">← All dates</button>${window.claude?'':'<button class="btn" onclick="printPlan()">Print</button>'}${s.status!=='done'?`<button class="btn pur" onclick="runSession()" ${s.items.length?'':'disabled'}>▶ Run session</button><button class="btn pri" onclick="completeSession()">Mark complete</button>`:`<button class="btn" onclick="reopen()">Reopen</button>`}</div></div>
+ <div class="grid g21">
+  <div>
+   <div class="card" style="margin-bottom:14px">
+    ${S.players.length>1?`<div class="row" style="margin-bottom:12px"><span class="small muted" style="text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Players in this session</span>${S.players.map(p=>`<button class="chip ${sp.includes(p.id)?'on':''}" onclick="togSessP('${p.id}')">${pDot(p.id)}${esc(p.name)}</button>`).join('')}</div>`:''}
+    <div class="grid g2"><label class="f"><span>Session focus</span><input type="text" value="${esc(s.focus)}" oninput="sSet('focus',this.value)"></label><label class="f"><span>Goal for today</span><input type="text" placeholder="e.g. 20 swishes from the 3 close spots" value="${esc(s.goal)}" oninput="sSet('goal',this.value)"></label></div>
+    <div style="margin-top:14px"><div class="row small" style="justify-content:space-between;margin-bottom:6px"><b>${total} of ${avail} min planned</b><span class="${total>avail?'':'muted'}" style="${total>avail?'color:var(--red)':''}">${total>avail?(total-avail)+' min over':total===avail?'Full hour ✓':''}</span></div><div class="tl">${segs||'<div class="rest" style="flex:1">Empty. Add drills below</div>'}</div><div class="tlscale"><span>${S.player.start}</span><span>${addMin(S.player.start,avail/2)}</span><span>${S.player.end}</span></div></div>
+   </div>
+   <div class="row noprint"><button class="btn pri" onclick="pickDrill()">+ Add drill</button><button class="btn" onclick="addNote()">+ Add break / note</button><span class="sp"></span><select id="tpl" onchange="applyTpl(this.value)"><option value="">Load a template…</option>${Object.keys(TEMPLATES).map(k=>`<option>${k}</option>`).join('')}</select></div>
+   <div class="items">${rows||'<div class="empty">No drills yet. Add from our drills or the club library, or load a template to start from.</div>'}</div>
+  </div>
+  <div>
+   <div class="card" style="margin-bottom:14px"><h2>Time by building block</h2>${BK.map(b=>`<div class="row small" style="margin:7px 0"><span style="width:92px"><i class="dot" style="background:${BLOCKS[b].hex}"></i> ${BLOCKS[b].n}</span><div class="bar sp"><i style="width:${total?mins[b]/Math.max(total,1)*100:0}%;background:${BLOCKS[b].hex}"></i></div><b style="width:42px;text-align:right">${mins[b]}m</b></div>`).join('')}</div>
+   <div class="card"><h2>Session review</h2>
+    <label class="f"><span>What went well</span><textarea oninput="sSet('went',this.value)">${esc(s.went)}</textarea></label>
+    <label class="f" style="margin-top:10px"><span>Work-ons for next time</span><textarea oninput="sSet('work',this.value)">${esc(s.work)}</textarea></label>
+    <label class="f" style="margin-top:10px"><span>Homework</span><textarea placeholder="e.g. 50 lying-down form flicks a day" oninput="sSet('homework',this.value)">${esc(s.homework)}</textarea></label>
+    ${S.players.length>1?sp.map(id=>`<label class="f" style="margin-top:10px"><span>${pDot(id)} Notes for ${esc(pName(id))}</span><textarea placeholder="Just about ${esc(pName(id))} today" oninput="pnSet('${id}',this.value)">${esc(s.pnotes[id]||'')}</textarea></label>`).join(''):''}
+    <div class="row" style="margin-top:10px"><span class="small muted">Effort / focus</span>${[1,2,3,4,5].map(r=>`<button class="chip ${s.effort>=r?'on':''}" onclick="sSet('effort',${r});R.plan()">★</button>`).join('')}</div>
+    <div class="row noprint" style="margin-top:14px"><button class="btn sm" onclick="dupSession()">Duplicate to next slot</button><span class="sp"></span><button class="btn sm danger" onclick="delSession()">Delete</button></div>
+   </div>
+  </div>
+ </div>`;
+};
+function addClubToPlan(id){const d=CLUB.api&&CLUB.api.KD_BY&&CLUB.api.KD_BY[id];if(!d){toast('Club library not loaded yet');return}
+ let s=curSession();if(!s||s.status==='done'){const n=nextInfo();s=S.sessions.find(x=>n&&x.date===n.date&&x.status!=='done')||newSession(n?n.date:today());S.cur=s.id}
+ if(s.items.some(it=>it.bt===id)){toast('Already in the '+fmtD(s.date)+' plan');return}
+ s.items.push({bt:id,sk:d.sk,name:d.n,mins:+d.t||8,target:'',notes:''});save();toast('Added to '+fmtD(s.date)+' plan');clubRefresh();if(PAGE==='plan')R.plan();if($('#pkl'))pickList()}
+
+/* ---------- drill picker: our drills or the club library ---------- */
+const PK={src:'ours',sk:'',small:true,n:40};
+function pickDrill(){
+ openModal(`<div class="row" style="justify-content:space-between;padding-right:48px"><h2 style="margin:0">Add a drill</h2><button class="btn sm" onclick="drillForm()">+ Create a drill</button></div>
+ <div class="seg" style="margin:12px 0"><button class="${PK.src==='ours'?'on':''}" onclick="PK.src='ours';pickDrill()">Our drills · ${allDrills().length}</button><button class="${PK.src==='club'?'on':''}" onclick="PK.src='club';pickDrill()">Club library${CLUB.n?' · '+CLUB.n.toLocaleString():''}</button></div>
+ <div class="row" style="margin-bottom:12px"><input type="search" id="pkq" name="pkq-${uid()}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search drills…" style="flex:1" oninput="PK.n=40;pickList()">
+ ${PK.src==='ours'?`<select id="pkb" onchange="pickList()"><option value="">All blocks</option>${BK.map(b=>`<option value="${b}">${BLOCKS[b].n}</option>`).join('')}</select>`:`<select id="pks" onchange="PK.sk=this.value;PK.n=40;pickList()"><option value="">All skills</option>${Object.entries(CLUB_SK).map(([k,v])=>`<option value="${k}" ${PK.sk===k?'selected':''}>${esc(v)}</option>`).join('')}</select>`}</div>
+ ${PK.src==='club'?`<label class="small ink2" style="display:flex;gap:8px;align-items:center;margin:-4px 0 10px"><input type="checkbox" ${PK.small?'checked':''} onchange="PK.small=this.checked;PK.n=40;pickList()"> Only drills that work with 1 to 3 players</label>`:''}
+ <div id="pkl" style="max-height:60vh;overflow:auto"></div>`);pickList();if(matchMedia('(hover:hover) and (pointer:fine)').matches)setTimeout(()=>$('#pkq').focus(),50)}
+function pickList(){const q=(($('#pkq')||{}).value||'').toLowerCase();const box=$('#pkl');if(!box)return;
+ if(PK.src==='ours'){const b=($('#pkb')||{}).value;
+  box.innerHTML=allDrills().filter(d=>(!b||d.b===b)&&(!q||(d.n+' '+d.aim).toLowerCase().includes(q))).map(d=>`<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)">${bchip(d.b)}<div class="sp"><b>${esc(d.n)}</b><div class="muted small">${esc(d.aim)}</div></div><span class="muted small">${d.min}m</span><button class="btn sm pri" onclick="addToPlan('${d.id}')">Add</button></div>`).join('')||'<div class="empty">No drills match.</div>';return}
+ if(!CLUB.win){box.innerHTML='<div class="empty">Loading the club library…</div>';ensureClub().then(w=>{if(w)pickList();else box.innerHTML='<div class="empty">The club library could not be loaded. Check that library.html is uploaded next to index.html.</div>'});return}
+ const W=CLUB.api,s=curSession();const inPlan=new Set((s&&s.items||[]).filter(i=>i.bt).map(i=>i.bt));
+ const L=W.KD.filter(d=>(!PK.sk||d.sk===PK.sk)&&(!PK.small||clubMinPl(d)<=3)&&(!q||(d.n+' '+d.aim+' '+(W.KSK[d.sk]||'')).toLowerCase().includes(q)));
+ box.innerHTML=L.slice(0,PK.n).map(d=>`<div class="row" style="padding:9px 4px;border-bottom:1px solid var(--line)"><span class="bchip" style="color:${clubCol(d.sk)};border-color:${clubCol(d.sk)}55;background:${clubCol(d.sk)}14">${esc(CLUB_SK[d.sk]||d.sk)}</span><div class="sp" style="min-width:0"><b style="cursor:pointer" onclick="closeModal();openClub('${d.id}')">${esc(d.n)}</b><div class="muted small">${esc(d.lv)} · ${esc(d.pl)} players · ${esc(d.aim)}</div></div><span class="muted small">${d.t}m</span><button class="btn sm ${inPlan.has(d.id)?'':'pri'}" onclick="addClubToPlan('${d.id}')" ${inPlan.has(d.id)?'disabled':''}>${inPlan.has(d.id)?'Added':'Add'}</button></div>`).join('')+(L.length>PK.n?`<div style="text-align:center;padding:12px"><button class="btn sm" onclick="PK.n+=60;pickList()">Show more (${L.length-PK.n} left)</button></div>`:'')||'<div class="empty">No club drills match.</div>'}
+
+/* ---------- run mode: per-player tally and animated club drills ---------- */
+function runSession(){const s=curSession();RUN={i:0,left:(+s.items[0].mins||1)*60,on:false,t:null,tally:{},pl:null};drawRun()}
+function runHit(pid,make){const T=RUN.tally[pid]=RUN.tally[pid]||{m:0,a:0};T.a++;if(make)T.m++;beep(make?1200:300,.05,.08);drawRun()}
+function drawRun(){const s=curSession();const it=s.items[RUN.i];const d=it.did&&drill(it.did);const nx=s.items[RUN.i+1];const nd=nx&&itemName(nx);
+ const sp=sessPlayers(s);const isShoot=(d&&d.b==='SH')||(it.bt&&(it.sk==='shooting'||it.sk==='layups'));
+ const tallyHTML=!isShoot?'':sp.length===1?(()=>{const T=RUN.tally[sp[0]]||{m:0,a:0};return `<div class="score"><div><b style="color:var(--green)">${T.m}</b><small>Makes</small></div><div><b>${T.a}</b><small>Attempts</small></div><div><b style="color:var(--gold)">${T.a?pct(T.m,T.a)+'%':'—'}</b><small>Accuracy</small></div></div>
+   <div class="tally" style="margin-bottom:14px"><button class="bigbtn make" onclick="runHit('${sp[0]}',1)">Make</button><button class="bigbtn miss" onclick="runHit('${sp[0]}',0)">Miss</button></div>`})()
+  :`<div class="ptally">${sp.map(id=>{const T=RUN.tally[id]||{m:0,a:0};return `<div class="pt" style="--pc:${pCol(id)}"><div class="pt-h"><b>${esc(pName(id))}</b><span>${T.m}/${T.a}${T.a?' · '+pct(T.m,T.a)+'%':''}</span></div><div class="tally"><button class="bigbtn make" onclick="runHit('${id}',1)">Make</button><button class="bigbtn miss" onclick="runHit('${id}',0)">Miss</button></div></div>`}).join('')}</div>`;
+ openModal(`<div class="run">
+  <div class="row"><span class="eyebrow">Drill ${RUN.i+1} of ${s.items.length}</span><span class="sp"></span>${d?bchip(d.b):it.bt?`<span class="bchip" style="color:${clubCol(it.sk)};border-color:${clubCol(it.sk)}55">Club · ${esc(CLUB_SK[it.sk]||'')}</span>`:''}</div>
+  <div class="now">${esc(itemName(it))}</div>${it.target?`<div class="pill gold">Target: <b>${esc(it.target)}</b></div>`:''}
+  <div class="clock ${RUN.on?'live':''} ${RUN.left<=0?'done':''}" id="runClock">${Math.floor(Math.max(0,RUN.left)/60)}:${pad(Math.max(0,RUN.left)%60)}</div>
+  <div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn" onclick="runStep(-1)" ${RUN.i?'':'disabled'}>← Prev</button><button class="btn pri" onclick="runToggle()">${RUN.on?'Pause':'Start'}</button><button class="btn" onclick="RUN.left=(+curSession().items[RUN.i].mins||1)*60;drawRun()">Reset</button><button class="btn" onclick="runStep(1)">${nx?'Next →':'Finish'}</button></div>
+  ${tallyHTML}${isShoot?`<div class="muted small" style="text-align:center;margin-bottom:10px">Shots here are saved to Shooting accuracy for each player when you move on.</div>`:''}
+  ${it.bt?`<div id="runClub" class="runclub"><div class="empty">Loading the drill animation…</div></div>`:''}
+  ${d?`<div class="grid g2"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Coaching cues</h4><ul class="ink2">${d.cues.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Steps</h4><ol class="ink2 small">${d.steps.map(c=>`<li>${esc(c)}</li>`).join('')}</ol></div></div>`:''}
+  <label class="f"><span>Notes on this drill</span><input type="text" value="${esc(it.notes||'')}" oninput="itSet(${RUN.i},'notes',this.value)"></label>
+  ${nd?`<div class="muted small" style="margin-top:12px">Up next: <b class="ink2">${esc(nd)}</b> · ${nx.mins} min</div>`:''}
+ </div>`,()=>{runFlush();clearInterval(RUN.t);if(RUN.pl){RUN.pl.pause();RUN.pl=null}RUN=null;R.plan()});
+ if(it.bt)mountClubPlayer($('#runClub'),it.bt)}
+function runFlush(){if(!RUN)return;const s=curSession();const it=s.items[RUN.i];const d=it.did&&drill(it.did);let any=false;
+ Object.entries(RUN.tally||{}).forEach(([pid,T])=>{if(!T.a)return;S.shots.push({id:uid(),pid,date:s.date,type:d?shotType(d):(it.sk==='layups'?'Layups (mixed)':'Stationary'),spot:'',m:T.m,a:T.a,src:'run',sid:s.id,drill:itemName(it)});any=true});
+ RUN.tally={};if(any)save()}
+async function runStep(dir){runFlush();clearInterval(RUN.t);RUN.on=false;if(RUN.pl){RUN.pl.pause();RUN.pl=null}const s=curSession();const j=RUN.i+dir;if(j>=s.items.length){closeModal();if(await ask('Session finished. Mark it complete?','Mark complete',false))completeSession();return}RUN.i=Math.max(0,j);RUN.left=(+s.items[RUN.i].mins||1)*60;drawRun()}
+
+/* ================= SESSION LOG ================= */
+R.sessions=function(){
+ const up=S.sessions.filter(s=>s.status!=='done'&&sessHas(s)).sort((a,b)=>a.date<b.date?-1:1),done=doneSessions().filter(sessHas);
+ const row=s=>`<div class="sess" onclick="openSession('${s.id}')"><div class="d"><b>${pd(s.date).getDate()}</b><small>${MON[pd(s.date).getMonth()]}</small></div><div><b>${esc(s.focus||'Session')}</b> <span class="muted small">· ${DOW[pd(s.date).getDay()]} · ${(s.items||[]).length} drills · ${(s.items||[]).reduce((a,i)=>a+(+i.mins||0),0)} min</span>${s.effort?` <span style="color:var(--gold)">${'★'.repeat(s.effort)}</span>`:''}
+   <div class="small" style="margin:3px 0">${sessPlayers(s).map(id=>`<span style="color:${pCol(id)}">${esc(pName(id))}</span>`).join(' · ')}</div>
+   ${s.went?`<div class="small ink2">✓ ${esc(s.went.slice(0,140))}</div>`:''}${s.work?`<div class="small muted">→ ${esc(s.work.slice(0,140))}</div>`:''}${apList().filter(id=>s.pnotes&&s.pnotes[id]).map(id=>`<div class="small ink2">${pDot(id)} ${esc(s.pnotes[id].slice(0,140))}</div>`).join('')}${miniBars(s)}</div><span class="muted">›</span></div>`;
+ const allNotes=Object.entries(S.drillNotes).filter(([k,v])=>v&&drill(k));
+ $('#p-sessions').innerHTML=`<div class="ph"><div><div class="eyebrow">Session log · ${esc(apLabel())}</div><h1>Every <span class="o">session</span></h1><p class="sub">Planned sessions, completed ones with your review notes, and all your drill notes in one place.</p></div><button class="btn pri" onclick="planNext()">+ Plan next session</button></div>
+ <div class="grid g21"><div>
+  <div class="card" style="margin-bottom:14px"><h2>Planned</h2>${up.map(row).join('')||'<div class="empty">Nothing planned yet.</div>'}</div>
+  <div class="card"><h2>Completed · ${done.length}</h2>${done.map(row).join('')||'<div class="empty">Completed sessions will appear here with your notes.</div>'}</div></div>
+  <div class="card"><h2>My drill notes</h2>${allNotes.map(([k,v])=>{const d=drill(k);return `<div style="padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer" onclick="showDrill('${k}')"><div class="row">${bchip(d.b)}<b>${esc(d.n)}</b></div><div class="small ink2" style="margin-top:4px;white-space:pre-wrap">${esc(v)}</div></div>`}).join('')||'<div class="empty">Notes you add to any drill in the library collect here.</div>'}</div>
+ </div>`;
+};
+
+/* ================= LIBRARY (our drills) ================= */
+R.library=function(){
+ const all=allDrills();const cnt=b=>all.filter(d=>d.b===b).length;
+ $('#p-library').innerHTML=`<div class="ph"><div><div class="eyebrow">Drill library · ${all.length} of our drills${CLUB.has?' · plus the club library':''}</div><h1>The <span class="o">drill</span> library</h1><p class="sub">Our own drills for the morning sessions: aim, set-up, steps, coaching cues, how to make it harder or easier, and a court diagram where it helps.</p></div><div class="row"><button class="btn" onclick="go('club')">▶ Club library${CLUB.n?' · '+CLUB.n.toLocaleString():''}</button><button class="btn pri" onclick="drillForm()">+ Create a drill</button></div></div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="row"><input type="search" id="lq" name="lq-${uid()}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="Search by name, aim or cue…" value="${esc(LF.q)}" style="flex:1;min-width:200px" oninput="LF.q=this.value;libGrid()">
+  <select onchange="LF.lv=+this.value;libGrid()"><option value="0">Any level</option>${LEVELS.map((l,i)=>`<option value="${i+1}" ${LF.lv===i+1?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="chips" style="margin-top:12px"><button class="chip ${!LF.b?'on':''}" onclick="LF.b='';R.library()">All <span class="n">${all.length}</span></button>${BK.map(b=>`<button class="chip ${LF.b===b?'on':''}" onclick="LF.b='${b}';R.library()"><i class="dot" style="background:${BLOCKS[b].hex}"></i>${BLOCKS[b].n} <span class="n">${cnt(b)}</span></button>`).join('')}</div>
+  <div class="chips" style="margin-top:8px">${[['','Everything'],['w','✓ Already worked on'],['t','⏱ Timed / scored'],['f','★ Favourites'],['m','My drills'],['e','Edited'],['n','Has my notes'],['x','Removed ('+Object.keys(S.hidden).length+')']].map(([k,l])=>`<button class="chip ${LF.flag===k?'on':''}" onclick="LF.flag='${k}';R.library()">${l}</button>`).join('')}</div>
+ </div>
+ <div class="lib" id="libGrid"></div>`;
+ libGrid();
+};
+function showDrill(id){const d=drill(id);if(!d)return;const src=d.src&&SOURCES[d.src];
+ openModal(`<div class="row" style="gap:8px;margin-bottom:6px">${bchip(d.b)}<span class="tag">${LEVELS[d.lv-1]}</span><span class="tag">${d.min} min</span>${d.w?'<span class="tag w">✓ worked on</span>':''}${d.mine?'<span class="tag m">my drill</span>':''}${d.edited?'<span class="tag m">edited</span>':''}${S.hidden[d.id]?'<span class="tag">removed</span>':''}</div>
+ <h1 style="font-size:28px;margin:0 0 4px">${esc(d.n)}</h1><p class="ink2" style="margin:0 0 16px;font-size:15px">${esc(d.aim)}</p>
+ <div class="dgrid"><div>
+  <h4>Set-up</h4><div class="ink2">${esc(d.set)} <span class="muted">· Kit: ${esc(d.eq)}</span></div>
+  <h4>Steps</h4><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+  <h4>Coaching cues</h4><ul>${d.cues.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>
+  <div class="grid g2"><div><h4>Make it harder</h4><div class="ink2 small">${esc(d.prog)}</div></div><div><h4>Make it easier</h4><div class="ink2 small">${esc(d.reg)}</div></div></div>
+  ${d.t?`<h4>Timed / scored version</h4><div class="pill gold">⏱ ${esc(d.t.l)}</div>`:''}
+  ${src?`<h4>Source</h4><div class="small">${src[1]?`<a href="${src[1]}" target="_blank" rel="noopener">${esc(src[0])}</a>`:esc(src[0])}</div>`:''}
+ </div><div>
+  ${d.d?court(d.d,{label:d.n})+courtKey.replace('Isabella','Player'):`<div class="empty" style="margin-bottom:10px">No diagram needed. This one is done on the spot.</div>`}
+  <h4>My notes on this drill</h4><textarea id="dnote" placeholder="What works for the girls, tweaks, cues they respond to…" oninput="S.drillNotes['${d.id}']=this.value;save()">${esc(S.drillNotes[d.id]||'')}</textarea>
+  <div class="row" style="margin-top:12px"><button class="btn pri" onclick="addToPlan('${d.id}')">+ Add to next plan</button>${d.t?`<button class="btn" onclick="closeModal();startTimed('${d.id}')">⏱ Run timed</button>`:''}<button class="btn" onclick="S.favs['${d.id}']=!S.favs['${d.id}'];save();showDrill('${d.id}');if(PAGE==='library')libGrid()">${S.favs[d.id]?'★ Favourited':'☆ Favourite'}</button><button class="btn" onclick="drillForm('${d.id}')">Edit</button>${S.hidden[d.id]?`<button class="btn pur" onclick="restoreDrill('${d.id}')">Restore to library</button>`:`<button class="btn danger" onclick="delDrill('${d.id}')">${d.mine?'Delete drill':'Remove from library'}</button>`}${d.edited?`<button class="btn ghost" onclick="resetDrill('${d.id}')">Undo my edits</button>`:''}</div>
+ </div></div>`)}
+
+/* ================= TIMED DRILLS ================= */
+function tmP(){if(!TM.pid||!pById(TM.pid))TM.pid=curP()?curP().id:P0();return TM.pid}
+function setTmP(id){TM.pid=id;tmReset()}
+function tmSave(){if(!TM.a&&!TM.c&&!TM.el){toast('Nothing to save yet');return}const pid=tmP();const d=TM.did&&drill(TM.did);const rec={id:uid(),pid,date:today(),key:TM.key,label:TM.label,kind:TM.kind,secs:TM.kind==='outof'?null:TM.secs,makes:TM.m,att:TM.a,count:TM.c,time:TM.kind==='time'?+TM.el.toFixed(1):null,note:($('#tmNote')||{}).value||'',sid:S.cur};
+ const pb=pbs(pid)[TM.key];S.timed.push(rec);
+ if(d&&d.b==='SH'&&TM.a&&($('#tmToShots')||{}).checked)S.shots.push({id:uid(),pid,date:today(),type:shotType(d),spot:'',m:TM.m,a:TM.a,src:'timed',drill:d.n});
+ save();const v=TM.kind==='time'?rec.time:TM.kind==='count'?rec.count:rec.makes;const lower=TM.kind==='time'||/lower/i.test(TM.label);
+ toast(pName(pid)+': '+(!pb?'saved, first record set!':(lower?v<pb.v:v>pb.v)?'NEW PERSONAL BEST! 🏆':'saved'));tmReset()}
+R.timed=function(){
+ const pid=tmP();const L=timedList(),pb=pbs(pid),hist=S.timed.filter(t=>t.key===TM.key&&(t.pid||P0())===pid).sort((a,b)=>a.date<b.date?-1:1);
+ const others=S.players.filter(p=>p.id!==pid).map(p=>({p,b:pbs(p.id)[TM.key]})).filter(x=>x.b);
+ const d=TM.did&&drill(TM.did);const kindTxt={makes:'Makes in the time',count:'Reps in the time',outof:'Makes out of '+TM.n,time:'Stopwatch, fastest time'};
+ $('#p-timed').innerHTML=`<div class="ph"><div><div class="eyebrow">Timed drills</div><h1>Beat the <span class="o">clock</span></h1><p class="sub">Pick a challenge and who is going, hit start (3, 2, 1 beeps) and tap Make or Miss as she shoots. Save the result and personal bests track themselves for each player.</p></div></div>
+ <div class="grid g12">
+  <div class="card"><div class="ch"><h2>Challenges</h2><button class="btn sm" onclick="customTimed()">+ Custom</button></div>
+   <select style="width:100%;margin-bottom:10px" onchange="LFT=this.value;R.timed()"><option value="">All blocks</option>${BK.map(b=>`<option value="${b}" ${LFT===b?'selected':''}>${BLOCKS[b].n}</option>`).join('')}</select>
+   <div style="max-height:560px;overflow:auto">${L.filter(x=>!LFT||x.b===LFT).map(x=>`<div class="row" style="padding:8px 6px;border-radius:8px;cursor:pointer;${TM.key===x.id?'background:var(--purDim)':''}" onclick="selTimed('${x.id}')"><i class="dot" style="background:${BLOCKS[x.b].hex}"></i><div class="sp"><b class="small">${esc(x.t.l)}</b><div class="muted small">${esc(x.n)}</div></div>${pb[x.id]?`<span class="pill gold" title="${esc(pName(pid))}'s personal best">${fmtTimed(pb[x.id].t)}</span>`:''}</div>`).join('')}</div>
+  </div>
+  <div>
+   <div class="card glow" style="margin-bottom:14px">
+    ${S.players.length>1?`<div class="row" style="margin-bottom:12px"><span class="small muted" style="text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Who is going?</span>${playerPicker(pid,'setTmP')}</div>`:''}
+    ${!TM.key?'<div class="empty" style="padding:60px">Choose a challenge to load the timer.</div>':`
+    <div class="row">${d?bchip(d.b):'<span class="tag m">custom</span>'}<b style="font-size:16px">${esc(TM.label)}</b><span class="sp"></span>${pb[TM.key]?`<span class="pill gold">${esc(pName(pid))}'s PB <b>${fmtTimed(pb[TM.key].t)}</b></span>`:`<span class="pill">No record yet for ${esc(pName(pid))}</span>`}</div>
+    ${others.length?`<div class="muted small" style="margin-top:4px">${others.map(x=>`${esc(x.p.name)}'s PB: <b class="ink2">${fmtTimed(x.b.t)}</b>`).join(' · ')}</div>`:''}
+    <div class="muted small" style="margin-top:4px">${kindTxt[TM.kind]}${TM.kind!=='outof'&&TM.kind!=='time'?' · <input type="number" min="5" style="width:70px;padding:3px 6px" value="'+TM.secs+'" onchange="TM.secs=+this.value||60;tmReset()"> seconds':''}${TM.kind==='outof'?' · <input type="number" min="1" style="width:60px;padding:3px 6px" value="'+TM.n+'" onchange="TM.n=+this.value||10;tmReset()"> shots':''}</div>
+    <div class="clock ${TM.on?'live':''} ${TM.done?'done':''}" id="tmClock" style="color:${TM.on?'':pCol(pid)}">${tmClock()}</div>
+    ${TM.kind!=='count'&&TM.kind!=='time'?`<div class="score"><div><b style="color:var(--green)">${TM.m}</b><small>Makes</small></div><div><b>${TM.a}</b><small>Attempts</small></div><div><b style="color:var(--gold)">${TM.a?pct(TM.m,TM.a)+'%':'—'}</b><small>Accuracy</small></div></div>`:''}
+    ${TM.kind==='count'?`<div class="score"><div><b style="color:var(--gold)">${TM.c}</b><small>Reps</small></div></div>`:''}
+    <div class="row" style="justify-content:center;margin-bottom:14px"><button class="btn pri" style="padding:12px 28px;font-size:16px" onclick="tmStart()">${TM.on?(TM.kind==='time'?'■ Stop':'Pause'):TM.done?'Go again':'▶ Start'}</button><button class="btn" onclick="tmReset()">Reset</button></div>
+    ${TM.kind==='time'?'':TM.kind==='count'?`<div class="tally"><button class="bigbtn plus" onclick="tmHit(1)">+1 rep</button></div>`:`<div class="tally"><button class="bigbtn make" onclick="tmHit(1)">Make</button><button class="bigbtn miss" onclick="tmHit(0)">Miss</button></div>`}
+    ${(TM.done||(!TM.on&&(TM.a||TM.c||TM.el)))?`<div class="row" style="margin-top:14px"><input type="text" id="tmNote" placeholder="Note (optional)" style="flex:1">${d&&d.b==='SH'&&TM.a?'<label class="small ink2"><input type="checkbox" id="tmToShots" checked> add to shooting accuracy</label>':''}<button class="btn pri" onclick="tmSave()">Save for ${esc(pName(pid))}</button></div>`:''}`}
+   </div>
+   <div class="card"><div class="ch"><h2>History${TM.key?' · '+esc(TM.label):''} · ${esc(pName(pid))}</h2></div><div id="tmHist"></div>
+    ${hist.length?`<div class="tscroll"><table style="margin-top:10px"><tr><th>Date</th><th class="num">Result</th><th class="hm">Note</th><th></th></tr>${hist.slice().reverse().slice(0,12).map(h=>`<tr><td>${fmtD(h.date)}</td><td class="num"><b>${fmtTimed(h)}</b></td><td class="small ink2 hm">${esc(h.note)}</td><td class="num"><button class="btn sm icon danger" onclick="delTimed('${h.id}')">✕</button></td></tr>`).join('')}</table></div>`:''}
+   </div>
+  </div></div>`;
+ if(TM.key){const val=h=>h.kind==='time'?h.time:h.kind==='count'?h.count:(h.kind==='outof'||h.kind==='makes')?h.makes:0;
+  lineChart($('#tmHist'),hist.map(h=>({x:pd(h.date).getDate()+' '+MON[pd(h.date).getMonth()],y:val(h),t:`<b>${fmtTimed(h)}</b> · ${fmtD(h.date)}`})),{ticks:null,color:pCol(pid),empty:'No attempts saved for '+pName(pid)+' on this challenge yet.',unit:''})}
+};
+
+/* ================= SHOOTING ACCURACY ================= */
+function shP(){if(!SF.pid||!pById(SF.pid))SF.pid=curP()?curP().id:P0();return SF.pid}
+function setShP(id){SF.pid=id;R.shooting()}
+R.shooting=function(){
+ SF.date=SF.date||today();const lp=shP();const both=AP==='all'&&S.players.length>1;
+ const since=new Date();since.setDate(since.getDate()-SF.range);const from=SF.range?iso(since):'0000';
+ const mine=byP(S.shots);
+ const F=mine.filter(s=>s.date>=from&&(!SF.view||s.type===SF.view));
+ const M=F.reduce((a,s)=>a+s.m,0),A=F.reduce((a,s)=>a+s.a,0);
+ const byType={};mine.filter(s=>s.date>=from).forEach(s=>{const t=byType[s.type]=byType[s.type]||{m:0,a:0};t.m+=s.m;t.a+=s.a});
+ const bySpot={};F.filter(s=>s.spot).forEach(s=>{const t=bySpot[s.spot]=bySpot[s.spot]||{m:0,a:0};t.m+=s.m;t.a+=s.a});
+ const best=Object.entries(bySpot).filter(([k,v])=>v.a>=5).sort((a,b)=>b[1].m/b[1].a-a[1].m/a[1].a);
+ const spotsSvg=SHOTSPOTS.map(k=>{const [x,y]=SPOT[k];const v=bySpot[k];const p=v?pct(v.m,v.a):null;
+  return `<g class="spots" onclick="SF.spot='${k}';R.shooting()"><circle cx="${x}" cy="${y}" r="${SF.spot===k?22:19}" fill="${seq(p)}" stroke="${SF.spot===k?'#F5C542':'#0B0C10'}" stroke-width="${SF.spot===k?3:2}"><title>${SPOTNAME[k]}${v?': '+v.m+'/'+v.a+' ('+p+'%)':''}</title></circle><text x="${x}" y="${y+4}" text-anchor="middle" font-size="12" font-weight="700" fill="${p!=null&&p>=60?'#0E0A1C':'#F3F1EA'}" font-family="Segoe UI,sans-serif" pointer-events="none">${p!=null?p+'%':'·'}</text></g>`}).join('');
+ const cmp=both?`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>Side by side</h2><span class="muted small">${SF.range?'last '+SF.range+' days':'all time'}${SF.view?' · '+SF.view:''}</span></div><div class="grid g2">${S.players.map(p=>{const P_=S.shots.filter(s=>(s.pid||P0())===p.id&&s.date>=from&&(!SF.view||s.type===SF.view));const m=P_.reduce((a,s)=>a+s.m,0),a=P_.reduce((x,s)=>x+s.a,0);return `<div class="row" style="gap:12px"><b style="color:${pCol(p.id)};width:80px">${esc(p.name)}</b><div class="bar sp"><i style="width:${a?pct(m,a):0}%;background:${pCol(p.id)}"></i></div><b style="width:90px;text-align:right">${a?pct(m,a)+'%':'—'} <span class="muted small">${m}/${a}</span></b></div>`}).join('')}</div></div>`:'';
+ $('#p-shooting').innerHTML=`<div class="ph"><div><div class="eyebrow">Shooting accuracy · ${esc(apLabel())}</div><h1>Every <span class="o">shot</span> counts</h1><p class="sub">Log sets by player, shot type and court spot. Timed shooting drills and shots tapped in Run mode land here too.</p></div>
+  <div class="row"><select onchange="SF.range=+this.value;R.shooting()">${[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days'],[0,'All time']].map(([v,l])=>`<option value="${v}" ${SF.range===v?'selected':''}>${l}</option>`).join('')}</select><select onchange="SF.view=this.value;R.shooting()"><option value="">All shot types</option>${SHOTTYPES.map(t=>`<option ${SF.view===t?'selected':''}>${t}</option>`).join('')}</select><button class="btn pri" onclick="pdfReport()">PDF report</button></div></div>
+ <div class="grid g4" style="margin-bottom:16px">
+  <div class="card kpi"><small>Accuracy${both?' · both':''}</small><b style="color:var(--gold)">${A?pct(M,A)+'%':'—'}</b><span>${SF.view||'All shot types'}</span></div>
+  <div class="card kpi"><small>Makes / attempts</small><b>${M}<span style="font-size:18px;color:var(--mute)">/${A}</span></b><span>${SF.range?'last '+SF.range+' days':'all time'}</span></div>
+  <div class="card kpi"><small>Best spot (5+ shots)</small><b style="font-size:20px;margin-top:10px">${best[0]?SPOTNAME[best[0][0]]:'—'}</b><span>${best[0]?pct(best[0][1].m,best[0][1].a)+'% · '+best[0][1].m+'/'+best[0][1].a:'Log shots with a spot'}</span></div>
+  <div class="card kpi"><small>Work-on spot</small><b style="font-size:20px;margin-top:10px">${best.length>1?SPOTNAME[best[best.length-1][0]]:'—'}</b><span>${best.length>1?pct(best[best.length-1][1].m,best[best.length-1][1].a)+'% · '+best[best.length-1][1].m+'/'+best[best.length-1][1].a:'Needs 2+ spots logged'}</span></div>
+ </div>${cmp}
+ <div class="grid g2" style="margin-bottom:16px">
+  <div class="card glow"><div class="ch"><h2>Log a set</h2><span class="muted small">Tap a spot on the court</span></div>
+   ${S.players.length>1?`<div class="row" style="margin-bottom:10px"><span class="small muted" style="text-transform:uppercase;letter-spacing:.1em;font-size:10.5px">Shooter</span>${playerPicker(lp,'setShP')}</div>`:''}
+   <div>
+    <svg class="court" style="max-width:560px;margin:0 auto 14px" viewBox="0 0 500 345" role="img" aria-label="Shot spots">${courtBase()}${spotsSvg}</svg>
+    <div class="grid g3" style="gap:10px;align-items:end">
+     <label class="f"><span>Date</span><input type="date" value="${SF.date}" onchange="SF.date=this.value"></label>
+     <label class="f"><span>Shot type</span><select onchange="SF.type=this.value">${SHOTTYPES.map(t=>`<option ${SF.type===t?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label class="f"><span>Spot</span><select onchange="SF.spot=this.value;R.shooting()"><option value="">No spot</option>${SHOTSPOTS.map(k=>`<option value="${k}" ${SF.spot===k?'selected':''}>${SPOTNAME[k]}</option>`).join('')}</select></label>
+     <label class="f"><span>Makes</span><div class="stepper"><button onclick="SF.m=Math.max(0,SF.m-1);R.shooting()">−</button><b>${SF.m}</b><button onclick="SF.m++;if(SF.m>SF.a)SF.a=SF.m;R.shooting()">+</button></div></label>
+     <label class="f"><span>Attempts</span><div class="stepper"><button onclick="SF.a=Math.max(SF.m,SF.a-1);R.shooting()">−</button><b>${SF.a}</b><button onclick="SF.a++;R.shooting()">+</button></div></label>
+     <div class="chips">${[5,10,20,25].map(n=>`<button class="chip" onclick="SF.a=${n};SF.m=Math.min(SF.m,${n});R.shooting()">${n} shots</button>`).join('')}</div>
+     <button class="btn pri" onclick="logShots()" ${SF.a?'':'disabled'}>Save ${SF.m}/${SF.a}${SF.a?' ('+pct(SF.m,SF.a)+'%)':''} for ${esc(pName(lp))}</button>
+    </div></div>
+   <div class="legend"><span>Spot colour = accuracy:</span>${[['#3B2F63','0-20%'],['#5A45A0','20-40%'],['#7A5CD6','40-60%'],['#A07BFF','60-80%'],['#C9B3FF','80%+']].map(([c,l])=>`<span><i class="dot" style="background:${c}"></i> ${l}</span>`).join('')}</div>
+  </div>
+  <div class="card"><div class="ch"><h2>Accuracy over time</h2><span class="muted small">${SF.view||'all types'} · per day</span></div><div id="shTrend"></div>
+   <h2 style="margin-top:18px">By shot type</h2>
+   <table><tr><th>Type</th><th class="num">Made</th><th class="num">%</th><th style="width:40%"></th></tr>${SHOTTYPES.filter(t=>byType[t]).map(t=>{const v=byType[t],p=pct(v.m,v.a);return `<tr style="cursor:pointer" onclick="SF.view=SF.view==='${t}'?'':'${t}';R.shooting()"><td>${SF.view===t?'<b style="color:var(--gold)">'+t+'</b>':t}</td><td class="num">${v.m}/${v.a}</td><td class="num"><b>${p}%</b></td><td><div class="bar"><i style="width:${p}%;background:${seq(p)}"></i></div></td></tr>`}).join('')||'<tr><td colspan="4" class="muted">No shots in this period.</td></tr>'}</table>
+  </div>
+ </div>
+ <div class="card"><div class="ch"><h2>Shot log</h2><span class="muted small">${F.length} sets</span></div>
+  <div class="tscroll"><table><tr><th>Date</th>${both?'<th>Player</th>':''}<th>Type</th><th class="hm">Spot</th><th class="hm">From</th><th class="num">Made</th><th class="num">%</th><th></th></tr>
+  ${F.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,40).map(s=>`<tr><td>${fmtD(s.date)}</td>${both?`<td style="color:${pCol(s.pid||P0())}">${esc(pName(s.pid||P0()))}</td>`:''}<td>${esc(s.type)}</td><td class="ink2 hm">${s.spot?SPOTNAME[s.spot]:'—'}</td><td class="small muted hm">${s.src==='timed'?'⏱ '+esc(s.drill||''):s.src==='run'?'▶ '+esc(s.drill||''):'Logged'}</td><td class="num">${s.m}/${s.a}</td><td class="num"><b>${pct(s.m,s.a)}%</b></td><td class="num"><button class="btn sm icon danger" onclick="delShot('${s.id}')">✕</button></td></tr>`).join('')||'<tr><td colspan="8" class="muted">Nothing logged yet.</td></tr>'}</table></div></div>`;
+ const days={};F.forEach(s=>{days[s.date]=days[s.date]||{m:0,a:0};days[s.date].m+=s.m;days[s.date].a+=s.a});
+ lineChart($('#shTrend'),Object.keys(days).sort().map(d=>({x:pd(d).getDate()+' '+MON[pd(d).getMonth()],y:pct(days[d].m,days[d].a),t:`<b>${pct(days[d].m,days[d].a)}%</b> · ${days[d].m}/${days[d].a} · ${fmtD(d)}`})),{yMax:100,unit:'%',color:curP()?pCol(curP().id):'#A07BFF',empty:'Log a set to start the trend.'});
+};
+function logShots(){const pid=shP();S.shots.push({id:uid(),pid,date:SF.date,type:SF.type,spot:SF.spot,m:SF.m,a:SF.a,src:'log'});save();toast(pName(pid)+': logged '+SF.m+'/'+SF.a+' · '+SF.type);SF.m=0;R.shooting()}
+
+/* ================= SKILLS ================= */
+R.skills=function(){const p=oneP();
+ $('#p-skills').innerHTML=`<div class="ph"><div><div class="eyebrow">Skills tracker</div><h1>${esc(p.name)} · <span class="o">building blocks</span></h1><p class="sub">Tap the bars to set where ${esc(p.name)} is on each skill.${AP==='all'&&S.players.length>1?' Pick a player at the top to switch.':''}</p></div>
+  <div class="legend">${SKLV.map((l,i)=>`<span><b>${i}</b> ${l}</span>`).join('')}</div></div>
+ ${AP==='all'&&S.players.length>1?`<div class="row" style="margin-bottom:14px">${playerPicker(p.id,'setAP')}</div>`:''}
+ <div class="grid g3">${BK.map(b=>`<div class="card" style="--c:${BLOCKS[b].hex}"><div class="ch"><h2 style="color:${BLOCKS[b].hex}">${BLOCKS[b].full}</h2><b>${skillPct(b,p)}%</b></div>
+  ${SKILLS[b].map(s=>{const k=b+'|'+s,v=p.skills[k]||0;return `<div class="sk"><span class="sp">${esc(s)}</span><span class="lvl" title="Tap a bar to set level">${[1,2,3,4].map(i=>`<i class="${i<=v?'f':''}" onclick="setSk('${k.replace(/'/g,"\\'")}',${i})"></i>`).join('')}</span><span class="lab">${SKLV[v]}</span></div>`}).join('')}
+  <button class="btn sm ghost" style="margin-top:10px" onclick="LF.b='${b}';LF.flag='';go('library')">See ${allDrills().filter(d=>d.b===b).length} ${BLOCKS[b].n.toLowerCase()} drills →</button></div>`).join('')}</div>`;
+};
+function setSk(k,i){const p=oneP();p.skills[k]=(p.skills[k]===i?i-1:i);save();R.skills()}
+
+/* ================= SETTINGS ================= */
+let EDP=null;
+function pSet(id,k,v){const p=pById(id);if(!p)return;p[k]=v;save();if(k==='name'){navNext();renderPbar()}}
+async function addPlayer(){const r=await askForm('Add a player',[{id:'n',label:'Name',value:''},{id:'a',label:'Age',type:'number',value:''},{id:'f',label:'Main focus',value:''}]);if(!r||!r.n)return;
+ let id=slug(r.n)||'p';while(pById(id))id+='-2';S.players.push(Object.assign(blankPlayer(id,r.n),{age:r.a,focus:r.f}));save();EDP=id;toast(r.n+' added');renderPbar();R.settings()}
+async function delPlayer(id){const p=pById(id);if(!p)return;if(S.players.length<2){toast('You need at least one player');return}
+ const n=S.shots.filter(s=>s.pid===id).length+S.timed.filter(t=>t.pid===id).length;
+ if(!await ask('Remove '+p.name+'?'+(n?' Their '+n+' shooting and timed records stay saved but will be hidden.':''),'Remove'))return;
+ S.players=S.players.filter(x=>x.id!==id);S.sessions.forEach(s=>{if(Array.isArray(s.players))s.players=s.players.filter(x=>x!==id)});if(AP===id)AP='all';save();renderPbar();navNext();R.settings()}
+R.settings=function(){const sch=S.player;EDP=EDP&&pById(EDP)?EDP:(curP()?curP().id:S.players[0].id);const p=pById(EDP);
+ $('#p-settings').innerHTML=`<div class="ph"><div><div class="eyebrow">Players &amp; data</div><h1>Player <span class="o">profiles</span></h1></div></div>
+ <div class="grid g2"><div class="card"><div class="ch"><h2>Players</h2><button class="btn sm pri" onclick="addPlayer()">+ Add player</button></div>
+  <div class="chips" style="margin-bottom:14px">${S.players.map(x=>`<button class="chip ${x.id===EDP?'on':''}" onclick="EDP='${x.id}';R.settings()">${pDot(x.id)}${esc(x.name)}</button>`).join('')}</div>
+  <div class="grid g2">
+  <label class="f"><span>Name</span><input type="text" value="${esc(p.name)}" oninput="pSet('${p.id}','name',this.value)"></label>
+  <label class="f"><span>Age</span><input type="number" value="${esc(p.age)}" oninput="pSet('${p.id}','age',this.value)"></label>
+  <label class="f"><span>Team</span><input type="text" value="${esc(p.team)}" oninput="pSet('${p.id}','team',this.value)"></label>
+  <label class="f"><span>Main focus</span><input type="text" value="${esc(p.focus)}" oninput="pSet('${p.id}','focus',this.value)"></label></div>
+  <label class="f" style="margin-top:12px"><span>Goal</span><textarea oninput="pSet('${p.id}','goals',this.value)">${esc(p.goals)}</textarea></label>
+  <label class="f" style="margin-top:12px"><span>Already worked on (one per line)</span><textarea style="min-height:150px" oninput="pSet('${p.id}','worked',this.value.split('\\n').map(s=>s.trim()).filter(Boolean))">${esc(p.worked.join('\n'))}</textarea></label>
+  ${S.players.length>1?`<div class="row" style="margin-top:12px"><span class="sp"></span><button class="btn sm danger" onclick="delPlayer('${p.id}')">Remove ${esc(p.name)}</button></div>`:''}
+ </div>
+ <div><div class="card" style="margin-bottom:14px"><h2>Session slots</h2>
+  <div class="chips">${[1,2,3,4,5,6,0].map(d=>`<button class="chip ${sch.days.includes(d)?'on':''}" onclick="togDay(${d})">${DOW[d]}</button>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><label class="f"><span>Start</span><input type="time" value="${sch.start}" onchange="S.player.start=this.value;save();navNext()"></label><label class="f"><span>End</span><input type="time" value="${sch.end}" onchange="S.player.end=this.value;save();navNext()"></label></div></div>
+ <div class="card"><h2>Backup &amp; restore</h2><p class="ink2 small">Download a backup now and then. To move everything to another device, restore the file there.</p>
+  <div class="row"><button class="btn pri" onclick="backup()">Download backup</button><label class="btn">Restore from file<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label><span class="sp"></span><button class="btn danger" onclick="wipe()">Reset everything</button></div>
+  <div class="muted small" style="margin-top:10px">${S.players.length} players · ${S.sessions.length} sessions · ${S.shots.length} shot sets · ${S.timed.length} timed results · ${S.custom.length} own drills · ${Object.values(S.drillNotes).filter(Boolean).length} drill notes</div></div></div></div>`};
+async function backup(){const txt=JSON.stringify(S,null,1),fn='Morning sessions backup '+today()+'.json';
+ if(window.claude){let dl=null;try{dl=await claude.use('downloads')}catch(e){}if(dl){try{await dl.save({filename:fn,data:txt});toast('Backup saved')}catch(e){if(e&&e.code!=='declined')toast('Could not save the backup here')}return}toast('Downloads are not available in this view');return}
+ const b=new Blob([txt],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function restore(f){if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.v)throw 0;if(!await ask('Replace everything here with this backup?'))return;S=Object.assign(defState(),d);migratePlayers();save();toast('Backup restored');renderPbar();go('home');navNext()}catch(e){toast('That file is not a backup from this dashboard')}};r.readAsText(f)}
+async function wipe(){if(!await ask('Delete ALL sessions, shots, timed results and notes? Download a backup first if unsure.'))return;S=defState();migratePlayers();save();go('home');navNext()}
+
+/* =====================================================================
+   CLUB DRILL LIBRARY (Bedford Thunder Drill Library.html, served as library.html)
+   It runs in its own frame so its code and styles stay separate. This page
+   reaches into it (same site) to add drills to the plan and play animations.
+   ===================================================================== */
+const CLUB={win:null,api:null,frame:null,p:null,has:false,n:0};
+// The library keeps its drill list in script constants, which are not window properties, so read them through the frame's own eval
+function clubApi(w){try{return w.eval('({KD:typeof KD!=="undefined"?KD:null,KD_BY:typeof KD_BY!=="undefined"?KD_BY:null,KSK:typeof KSK!=="undefined"?KSK:null,KPlayer:typeof KPlayer!=="undefined"?KPlayer:null})')}catch(e){return null}}
+const CLUB_SK={dribbling:'Dribbling',passing:'Passing',shooting:'Shooting',layups:'Layups',footwork:'Footwork',defence:'Defence',homedef:'Home defence',rotation:'Rotation',motion:'Pass and cut',screens:'Screens',handoffs:'Handoffs',hstrength:'Strength',hspeed:'Speed',hrun:'Running',hvert:'Vertical jump',hplyo:'Plyometrics',hcardio:'Cardio',hreact:'Reaction',g11:'1 v 1',g22:'2 v 2',g33:'3 v 3',g44:'4 v 4',g55:'5 v 5',g21:'2 v 1',g32:'3 v 2',g43:'4 v 3',g54:'5 v 4',g12:'1 v 2',g23:'2 v 3',g34:'3 v 4',g45:'4 v 5',gsc:'Game scenarios'};
+const clubMinPl=d=>{const n=parseInt(String(d.pl||'').replace(/^\D+/,''));return isNaN(n)?99:n};
+const CLUB_CSS=`header.top,.libfoot{display:none!important}.ksess,#kSessBox{display:none!important}.klay{grid-template-columns:1fr!important}main{padding-top:10px!important}`;
+function ensureClub(){if(CLUB.p)return CLUB.p;
+ CLUB.p=new Promise(res=>{const host=$('#clubHost');const f=document.createElement('iframe');f.id='clubFrame';f.title='Club drill library';f.src='library.html';f.setAttribute('loading','eager');
+  let done=false;const fin=w=>{if(done)return;done=true;res(w)};
+  f.onload=()=>{try{const w=f.contentWindow;const api=w&&clubApi(w);if(!api||!api.KD){fin(null);return}CLUB.api=api;clubWire(w);CLUB.win=w;CLUB.has=true;CLUB.n=api.KD.length;fin(w)}catch(e){fin(null)}};
+  f.onerror=()=>fin(null);setTimeout(()=>fin(CLUB.win),25000);host.appendChild(f);CLUB.frame=f});
+ CLUB.p.then(w=>{if(!w){CLUB.p=null;const h=$('#clubHost');if(h&&PAGE==='club')h.insertAdjacentHTML('afterbegin','<div class="empty" style="margin:16px">The club library could not be loaded. Upload library.html next to index.html, then reload.</div>')}});
+ return CLUB.p}
+function clubPlanIds(){const s=curSession();const L=(s&&s.status!=='done'?s.items:[])||[];return L.filter(i=>i.bt).map(i=>i.bt)}
+function clubWire(w){const doc=w.document;
+ const st=doc.createElement('style');st.textContent=CLUB_CSS;doc.head.appendChild(st);
+ // Animations keep running even while the library page itself is hidden
+ try{w.requestAnimationFrame=window.requestAnimationFrame.bind(window);w.cancelAnimationFrame=window.cancelAnimationFrame.bind(window)}catch(e){}
+ // "Add to session" in the club library adds to this app's session plan
+ try{w.sessionList=()=>clubPlanIds()}catch(e){}
+ doc.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-dadd]');if(!t)return;e.stopPropagation();e.preventDefault();
+  const id=t.dataset.dadd;if(clubPlanIds().includes(id)){const s=curSession();s.items=s.items.filter(i=>i.bt!==id);save();toast('Taken out of the plan');clubRefresh();if(PAGE==='plan')R.plan()}else addClubToPlan(id)},true);
+ const hint=doc.querySelector('.khero p');if(hint)hint.insertAdjacentHTML('beforeend',' <b style="color:#F6D272">Tap Add to session to put a drill straight into your next morning plan.</b>')}
+function clubRefresh(){const w=CLUB.win;if(!w)return;try{if(w.renderKids)w.renderKids();const ov=w.document.getElementById('kdOv');if(ov&&ov.classList.contains('on')){const b=ov.querySelector('[data-dadd]');if(b){const on=clubPlanIds().includes(b.dataset.dadd);b.classList.toggle('on',on);b.textContent=on?'✓ In plan':'+ Add to session'}}}catch(e){}}
+function openClub(id){go('club');ensureClub().then(w=>{if(w&&id&&w.kOpen)setTimeout(()=>{try{w.kOpen(id)}catch(e){}},60)})}
+R.club=function(){const pg=$('#p-club');if(!pg.dataset.built){pg.dataset.built=1;pg.innerHTML=`<div class="clubbar"><b>Club drill library</b><span class="muted small" id="clubCount">Loading…</span><span class="sp"></span><button class="btn sm" onclick="go('library')">Our drills</button><button class="btn sm pri" onclick="go('plan')">Session plan</button></div><div id="clubHost"></div>`}
+ if(CLUB.frame&&CLUB.frame.parentNode!==$('#clubHost'))$('#clubHost').appendChild(CLUB.frame);
+ ensureClub().then(w=>{const c=$('#clubCount');if(c)c.textContent=w?CLUB.n.toLocaleString()+' animated drills · Add to session puts a drill in your next plan':'Not available';if(w)clubRefresh()})};
+// A step-through animation of a club drill inside this page (Run mode)
+function mountClubPlayer(host,id){if(!host)return;ensureClub().then(w=>{if(!host.isConnected)return;if(!w){host.innerHTML='<div class="empty">The club library is not available, so the animation cannot be shown.</div>';return}
+ const d=CLUB.api.KD_BY[id];const cs=d&&w.kcs(d);if(!cs){host.innerHTML='<div class="empty">No animation for this drill.</div>';return}
+ host.innerHTML=`<div class="rc-stage"><div class="rc-court" id="rcCourt"></div><div class="rc-cap" id="rcCap"></div></div>
+  <div class="row" style="justify-content:center;margin:8px 0 12px"><button class="btn sm" onclick="RUN&&RUN.pl&&RUN.pl.go(RUN.pl.si-1)">← Step</button><button class="btn sm pri" id="rcPP" onclick="RUN&&RUN.pl&&RUN.pl.toggle()">Pause</button><button class="btn sm" onclick="RUN&&RUN.pl&&RUN.pl.go(RUN.pl.si+1)">Step →</button><button class="btn sm ghost" onclick="closeModal();openClub('${id}')">Full drill</button></div>
+  <div class="grid g2"><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Coaching points</h4><ul class="ink2">${(d.cp||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${d.score?`<h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Make it a game</h4><p class="ink2 small">${esc(d.score)}</p>`:''}</div><div><h4 class="muted small" style="text-transform:uppercase;letter-spacing:.12em">Set up</h4><p class="ink2 small">${esc(d.setup||'')}</p>${d.easier?`<p class="small"><b>Easier:</b> <span class="ink2">${esc(d.easier)}</span></p>`:''}${d.harder?`<p class="small"><b>Harder:</b> <span class="ink2">${esc(d.harder)}</span></p>`:''}</div></div>`;
+ try{if(RUN&&RUN.pl)RUN.pl.pause();const pl=new CLUB.api.KPlayer($('#rcCourt',host),cs,{onStep:si=>{const c=$('#rcCap',host);if(c)c.innerHTML=`<b>Step ${si+1} of ${cs.steps.length}</b> ${esc(cs.steps[si].c)}`},onState:p=>{const b=$('#rcPP',host);if(b)b.textContent=p?'Pause':'Play'}});if(RUN)RUN.pl=pl;pl.play()}catch(e){host.innerHTML='<div class="empty">The animation could not start on this device.</div>'}})}
 
 /* ================= GOOGLE SHEET SYNC (installable app version) ================= */
 // The app saves to this phone first (IndexedDB), then sends changed parts to David's own
@@ -2340,7 +2816,8 @@ async function shSync(){
   Object.entries(j.parts||{}).forEach(([k,p])=>{if(!PARTS[k]||!p)return;const m=SH.meta[k]=SH.meta[k]||{};if(m.dirty)return;
    if(!m.u||p.updated>m.u){applyPart(k,p.data);m.u=p.updated;m.h=shHash(stable(PARTS[k](S)));changed=true}});
   SH.lastOk=Date.now();SH.lastErr='';shSaveCfg();
-  if(changed){DB.set('state',JSON.parse(JSON.stringify(S)));rerender()}
+  if(changed){migratePlayers();DB.set('state',JSON.parse(JSON.stringify(S)));renderPbar();rerender()}
+  {const pp=(j.parts||{}).profile;if(pp&&pp.data&&!pp.data.players&&S.players){const m=SH.meta.profile=SH.meta.profile||{};m.dirty=true;m.u=Date.now();shSaveCfg()}}
   setSync(shPending()?'saving':'synced');
  }catch(e){SH.lastErr=String(e&&e.message||e);setSync(navigator.onLine?'error':'offline')}
  finally{SH.busy=false;if(shPending())shSchedule(SH.lastErr?20000:1500);if(PAGE==='settings'&&!isBusy())R.settings()}
