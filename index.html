@@ -370,7 +370,7 @@ body.clubon footer{display:none}
   <section class="page" id="p-skills"></section>
   <section class="page" id="p-reports"></section>
   <section class="page" id="p-settings"></section>
-  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 01 Jan 2027 13:19</footer>
+  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 01 Jan 2027 13:27</footer>
 </main>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -3564,7 +3564,12 @@ async function yearReport(year,pidArg){
  const yd=yearData(year);const snapP=yd.snap?(yd.snap.players||[]).find(p=>p.id===PID):null;const live=pById(PID);
  const PL=yd.live?live:(snapP||live);if(!PL){toast('No player found');return}
  const mine=r=>(r.pid||P0())===PID;
- const sess=yd.sessions.filter(s=>s.status==='done'&&sessPlayers(s).includes(PID)).sort((a,b)=>a.date<b.date?-1:1);
+ const mineAll=r=>(r.pid||P0())===PID;const dataDates=new Set();yd.shots.filter(mineAll).forEach(r=>dataDates.add(r.date));yd.timed.filter(mineAll).forEach(r=>dataDates.add(r.date));
+ yd.gl.forEach(g=>(g.rows||[]).forEach(r=>{if(r.name.trim().toLowerCase()===String((pById(PID)||{}).name||'').trim().toLowerCase())dataDates.add(g.date)}));
+ const sessReal=yd.sessions.filter(s=>sessPlayers(s).includes(PID)&&(s.status==='done'||(s.date<=today()&&((s.items||[]).length||dataDates.has(s.date)||s.went||s.work))));
+ const sDates=new Set(sessReal.map(s=>s.date));
+ const recDrills=dt=>{const n=new Set();yd.timed.filter(r=>mineAll(r)&&r.date===dt).forEach(r=>{const d=drill(r.key);n.add(d?d.n:r.label)});yd.shots.filter(r=>mineAll(r)&&r.date===dt).forEach(r=>n.add(r.drill||('Shooting log: '+r.type)));return[...n]};
+ const sess=sessReal.concat([...dataDates].filter(d=>!sDates.has(d)).map(d=>({id:'day-'+d,date:d,focus:'',items:[],status:'done',synthetic:1,players:[PID]}))).sort((a,b)=>a.date<b.date?-1:1);
  const planned=yd.live?S.sessions.filter(s=>s.status!=='done'&&sessPlayers(s).includes(PID)&&s.date>=today()).length:0;
  const shots=yd.shots.filter(mine).sort((a,b)=>a.date<b.date?-1:1);
  const timed=yd.timed.filter(mine).sort((a,b)=>a.date<b.date?-1:1);
@@ -3574,6 +3579,9 @@ async function yearReport(year,pidArg){
  // training mix
  const mixMin={};BK.forEach(b=>mixMin[b]=0);let mins=0,clubMin=0;const drillUse={};
  sess.forEach(s=>(s.items||[]).forEach(i=>{const m=+i.mins||0;mins+=m;if(i.did){const d=drill(i.did);if(d){mixMin[d.b]+=m;drillUse[i.did]=(drillUse[i.did]||0)+1}}else if(i.bt){clubMin+=m;const b=CLUBMAP[i.sk];if(b)mixMin[b]+=m}}));
+ const byName={};everyDrill().forEach(d=>byName[d.n.toLowerCase()]=d.id);
+ const recUse={};yd.timed.filter(r=>(r.pid||P0())===PID).forEach(r=>{if(drill(r.key))recUse[r.date+'|'+r.key]=r.key});yd.shots.filter(r=>(r.pid||P0())===PID&&r.drill).forEach(r=>{const id=byName[String(r.drill).toLowerCase()];if(id)recUse[r.date+'|'+id]=id});
+ Object.keys(recUse).forEach(k=>{const id=recUse[k];const dt=k.split('|')[0];const s0=sess.find(x=>x.date===dt);if(s0&&(s0.items||[]).some(i=>i.did===id))return;drillUse[id]=(drillUse[id]||0)+1});
  const worked=new Set(Object.keys(drillUse));if(!yd.live&&yd.snap&&year==='2026')(yd.snap.drillsWorked||[]).forEach(id=>worked.add(id));
  const sum=a=>({m:a.reduce((x,s)=>x+(+s.m||0),0),a:a.reduce((x,s)=>x+(+s.a||0),0)});const tot=sum(shots);
  const months={};sess.forEach(s=>{const k=s.date.slice(5,7);months[k]=(months[k]||0)+1});
@@ -3594,7 +3602,7 @@ async function yearReport(year,pidArg){
  const tile=(x,w,h,lab,val,sub,c)=>{fill([248,247,252]);draw(RP.line);doc.roundedRect(x,y,w,h,2,2,'FD');T(lab.toUpperCase(),x+4,y+6,{s:6.3,b:1,c:RP.mute});T(val,x+4,y+15.5,{s:String(val).length>8?12:17,b:1,c:c||RP.ink});if(sub)T(sub,x+4,y+21,{s:6.6,c:RP.mute,w:w-6})};
  const img=async(svg,w,h,x,ww)=>{const p=await rpJpg(svg,w,h,2);const hh=ww*h/w;if(p)doc.addImage(p,'JPEG',x,y,ww,hh);return hh};
  const table=(head,widths,rows,aligns,o={})=>{const hdr=()=>{let x=M;fill([244,242,250]);doc.rect(M,y-4,PW-2*M,6.4,'F');head.forEach((h,i)=>{T(h.toUpperCase(),aligns[i]==='right'?x+widths[i]-2:x+2,y,{s:6.5,b:1,c:RP.mute,a:aligns[i]});x+=widths[i]});y+=6};need(20);hdr();
-  rows.forEach(r=>{const cells=r.map((c,i)=>doc.splitTextToSize(pdfTxt(c),widths[i]-4));const h=Math.max(...cells.map(c=>c.length))*4+2.4;if(y+h>PH-16){doc.addPage();pageHead();hdr()}
+  rows.forEach(r=>{doc.setFont('helvetica','normal');doc.setFontSize(8.3);const cells=r.map((c,i)=>doc.splitTextToSize(pdfTxt(c),widths[i]-4));const h=Math.max(...cells.map(c=>c.length))*4+2.4;if(y+h>PH-16){doc.addPage();pageHead();hdr()}
    let x=M;cells.forEach((c,i)=>{doc.setFont('helvetica',o.boldFirst&&i===0?'bold':'normal');doc.setFontSize(8.3);col(RP.ink);doc.text(c,aligns[i]==='right'?x+widths[i]-2:x+2,y,{align:aligns[i]||'left',lineHeightFactor:4/(8.3*0.3528)});x+=widths[i]});y+=h;draw([238,236,244]);doc.line(M,y-3.2,PW-M,y-3.2)});y+=4};
  // ---------- cover ----------
  fill(RP.band);doc.rect(0,0,PW,92,'F');fill([30,24,52]);doc.circle(PW-18,8,52,'F');fill([44,32,82]);doc.circle(PW-8,-6,30,'F');fill(RP.gold);doc.rect(0,92,PW,1.6,'F');
@@ -3607,13 +3615,13 @@ async function yearReport(year,pidArg){
  T('Coach: '+(S.player.coach||'David')+'   ·   Generated '+fmtDY(today()),M,84,{s:8,c:[160,156,176]});
  y=104;
  const kw=(PW-2*M-10)/3;
- const kt=[['Sessions completed',String(sess.length),firstD?fmtD(firstD)+' to '+fmtD(lastD):(planned?planned+' planned':'none yet')],['Training time',(Math.round(mins/6)/10)+' h',mins+' minutes on court'],['Drills used',String(Object.keys(drillUse).length),(clubMin?clubMin+' min of club drills too':worked.size+' drills worked on')],
-  ['Shooting accuracy',tot.a?pct(tot.m,tot.a)+'%':'-',tot.a?tot.m+' made of '+tot.a:'no shots logged'],['Timed challenges',String(timed.length),Object.keys(pbMap).length+' personal bests set'],['Average effort',effAvg!=null?effAvg+' / 5':'-',effort.length?'from '+effort.length+' rated sessions':'not rated yet']];
+ const kt=[['Training days',String(sess.length),firstD?fmtD(firstD)+' to '+fmtD(lastD):(planned?planned+' planned':'none yet')],['Shots taken',String(tot.a),tot.a?'across '+new Set(shots.map(x=>x.date)).size+' training days':'none logged yet'],['Drills used',String(Object.keys(drillUse).length),worked.size+' drills worked on'],
+  ['Shooting accuracy',tot.a?pct(tot.m,tot.a)+'%':'-',tot.a?tot.m+' made of '+tot.a:'no shots logged'],['Timed challenges',String(timed.length),Object.keys(pbMap).length+' personal bests on record'],effAvg!=null?['Average effort',effAvg+' / 5','from '+effort.length+' rated sessions']:['Time planned',(Math.round(mins/6)/10)+' h',mins?'from drills in session plans':'no drill plans logged']];
  kt.forEach((k,i)=>{const x=M+(i%3)*(kw+5);if(i===3)y+=30;tile(x,kw,25,k[0],k[1],k[2],i===3?RP.pur:null)});y+=34;
  // summary paragraph
  H2('Year at a glance');
  const topB=BK.slice().sort((a,b)=>mixMin[b]-mixMin[a]).filter(b=>mixMin[b]);
- let summ='';if(sess.length){summ=`${PL.name} completed ${sess.length} morning session${sess.length===1?'':'s'}${firstD?' between '+fmtDY(firstD)+' and '+fmtDY(lastD):''}, spending ${Math.round(mins/6)/10} hours on court. `;
+ let summ='';if(sess.length){summ=`${PL.name} trained on ${sess.length} morning${sess.length===1?'':'s'}${firstD?' between '+fmtDY(firstD)+' and '+fmtDY(lastD):''}, using ${Object.keys(drillUse).length} different drills. `;
   if(topB.length)summ+=`Most of the time went on ${BLOCKS[topB[0]].n.toLowerCase()} (${Math.round(mixMin[topB[0]]/Math.max(1,mins)*100)}%)${topB[1]?', followed by '+BLOCKS[topB[1]].n.toLowerCase()+' ('+Math.round(mixMin[topB[1]]/Math.max(1,mins)*100)+'%)':''}. `;
   if(tot.a)summ+=`${tot.a} shots were logged at ${pct(tot.m,tot.a)}% accuracy. `;if(Object.keys(pbMap).length)summ+=`${Object.keys(pbMap).length} timed challenge${Object.keys(pbMap).length===1?' has':'s have'} a personal best on record. `;
   if(effAvg!=null)summ+=`Average effort was ${effAvg} out of 5.`}else summ=yd.live?`The ${year} season has just started. This report fills in automatically as sessions, shots and timed challenges are logged.`:`No sessions were logged for ${PL.name} in ${year}.`;
@@ -3623,7 +3631,7 @@ async function yearReport(year,pidArg){
   BK.forEach(b=>{const w=bw*mixMin[b]/tm;if(w>0){fill(hex2rgb(BLOCKS[b].hex));doc.rect(x,y,w,7,'F');if(w>12)T(Math.round(mixMin[b]/tm*100)+'%',x+w/2,y+4.8,{s:7,b:1,a:'center',c:[24,22,34]});x+=w}});y+=12;
   let lx=M;BK.forEach(b=>{fill(hex2rgb(BLOCKS[b].hex));doc.roundedRect(lx,y-2.6,3,3,.6,.6,'F');T(BLOCKS[b].n+' '+mixMin[b]+'m',lx+4.5,y,{s:7.5,c:RP.mute});lx+=29});y+=8}
  // sessions per month
- const mk=Object.keys(months).sort();if(mk.length){need(58);H2('Sessions per month');const data=(yd.live?MONS.slice(0,Math.max(+today().slice(5,7),+mk[mk.length-1])):MONS).map((n,i)=>({x:n,v:months[String(i+1).padStart(2,'0')]||0,c:'#6A46D8'}));
+ const mk=Object.keys(months).sort();if(mk.length){need(58);H2('Training days per month');const data=(yd.live?MONS.slice(0,Math.max(+today().slice(5,7),+mk[mk.length-1])):MONS).map((n,i)=>({x:n,v:months[String(i+1).padStart(2,'0')]||0,c:'#6A46D8'}));
   const firstIdx=Math.max(0,data.findIndex(d=>d.v));const dd=data.slice(Math.min(firstIdx,data.length-1));y+=await img(svgBars(dd,{h:150}),640,150,M,PW-2*M)+4}
  // ---------- skills ----------
  doc.addPage();pageHead();
@@ -3640,10 +3648,10 @@ async function yearReport(year,pidArg){
   if(bi%2===1||bi===BK.length-1){const hPrev=bi%2===1?20+SKILLS[BK[bi-1]].length*5.2:0;y=y0+Math.max(h,hPrev)+5}}
  doc.setFontSize(7);let lx=M;SKLV.forEach((l,i)=>{for(let k=0;k<4;k++){const cx=lx+k*3.2;if(k<i){fill([110,76,220]);doc.circle(cx,y-1,1,'F')}else{draw([205,202,216]);doc.circle(cx,y-1,1,'S')}}T(l,lx+14,y,{s:7,c:RP.mute});lx+=35});y+=9;
  const flat=[];BK.forEach(b=>SKILLS[b].forEach(s=>flat.push({b,s,v:skills[b+'|'+s]||0})));
- const strong=flat.filter(f=>f.v>=3).sort((a,b)=>b.v-a.v).slice(0,6),grow=flat.filter(f=>f.v<=1).slice(0,6);
+ let strong=flat.filter(f=>f.v>=3).sort((a,b)=>b.v-a.v).slice(0,6);const strongT=strong.length?'Strengths':'Strongest so far';if(!strong.length)strong=flat.filter(f=>f.v>=2).slice(0,6);const grow=flat.filter(f=>f.v<=1).slice(0,6);
  need(40);const hw=(PW-2*M-6)/2;const ys=y;
  const box=(x,title,items,c)=>{let yy=ys;fill(c===RP.green?[236,248,242]:[255,244,230]);const h=10+Math.max(1,items.length)*5;doc.roundedRect(x,yy,hw,h,2,2,'F');T(title,x+4,yy+6.5,{s:9.5,b:1,c});yy+=12;(items.length?items:[{s:'Nothing yet',b:null,v:0}]).forEach(f=>{T((f.b?BLOCKS[f.b].n+': ':'')+f.s,x+4,yy,{s:8,w:hw-8});yy+=5});return h};
- const h1=box(M,'Strengths',strong,RP.green),h2=box(M+hw+6,'Room to grow',grow,[196,110,20]);y=ys+Math.max(h1,h2)+8;
+ const h1=box(M,strongT,strong,RP.green),h2=box(M+hw+6,'Room to grow',grow,[196,110,20]);y=ys+Math.max(h1,h2)+8;
  // worked on
  const wk=[...worked].map(id=>drill(id)).filter(Boolean);const topics=yd.live?(live.worked||[]):(snapP?snapP.worked:[])||[];
  if(topics.length||wk.length){H2(yd.live?'Worked on so far this year':'What we worked on in '+year);
@@ -3657,6 +3665,12 @@ async function yearReport(year,pidArg){
   const smk=Object.keys(shotM).sort();const fm=smk[0],lm=smk[smk.length-1];const delta=smk.length>1?pct(shotM[lm].m,shotM[lm].a)-pct(shotM[fm].m,shotM[fm].a):null;
   tile(M+2*(kw2+5),kw2,25,'First month to latest',delta!=null?(delta>=0?'+':'')+delta+' pts':'-',delta!=null?MONS[+fm-1]+' '+pct(shotM[fm].m,shotM[fm].a)+'% to '+MONS[+lm-1]+' '+pct(shotM[lm].m,shotM[lm].a)+'%':'one month of data',delta!=null?(delta>=0?RP.green:RP.red):null);y+=32;
   if(smk.length){T('Accuracy by month',M,y,{s:9.5,b:1});y+=3;y+=await img(svgBars(smk.map(k=>({x:MONS[+k-1],v:pct(shotM[k].m,shotM[k].a),c:'#E8892B'})),{h:180,pct:1,min:100}),640,180,M,PW-2*M)+5}
+  const bySpot={};shots.filter(x=>x.spot).forEach(x=>{const t=bySpot[x.spot]=bySpot[x.spot]||{m:0,a:0};t.m+=+x.m||0;t.a+=+x.a||0});
+  if(Object.keys(bySpot).length){need(80);T('Accuracy by court spot',M,y,{s:9.5,b:1});T('all logged spot shooting',PW-M,y,{s:8,a:'right',c:RP.mute});y+=3;const cw2=110,ch2=cw2*345/500;const cimg=await rpJpg(rpCourt(bySpot),500,345,2);if(cimg){draw(RP.line);doc.addImage(cimg,'JPEG',M,y,cw2,ch2);doc.rect(M,y,cw2,ch2)}
+   const rk=Object.entries(bySpot).filter(([,v])=>v.a>=10).sort((a,b)=>b[1].m/b[1].a-a[1].m/a[1].a);let ty=y+6;const tx=M+cw2+8;
+   T('Best spots',tx,ty,{s:9,b:1,c:RP.green});ty+=5;rk.slice(0,3).forEach(([k,v])=>{T(SPOTNAME[k]||k,tx,ty,{s:8.2,w:PW-M-tx});T(pct(v.m,v.a)+'%',PW-M,ty,{s:8.2,b:1,a:'right'});ty+=4.8});ty+=4;
+   T('Spots to work on',tx,ty,{s:9,b:1,c:[196,110,20]});ty+=5;rk.slice(-3).reverse().forEach(([k,v])=>{T(SPOTNAME[k]||k,tx,ty,{s:8.2,w:PW-M-tx});T(pct(v.m,v.a)+'%',PW-M,ty,{s:8.2,b:1,a:'right'});ty+=4.8});
+   y+=ch2+6}
   table(['Shot type','Made','Attempts','Accuracy'],[70,36,36,36],SHOTTYPES.concat(Object.keys(byType).filter(t=>!SHOTTYPES.includes(t))).filter(t=>byType[t]).map(t=>[t,byType[t].m,byType[t].a,pct(byType[t].m,byType[t].a)+'%']),['left','right','right','right'],{boldFirst:1})}
  else{para('No shots were logged'+(yd.live?' yet this year.':' this year.'),M,PW-2*M,{c:RP.mute});y+=4}
  if(glRows.length){H2('Greenlight Shooting',glRows.length+' test'+(glRows.length===1?'':'s'));
@@ -3664,10 +3678,11 @@ async function yearReport(year,pidArg){
  if(Object.keys(pbMap).length){H2('Timed challenges: personal bests');
   table(['Challenge','Best','First','Tries','Date of best'],[76,26,26,18,32],Object.values(pbMap).sort((a,b)=>a.t.label<b.t.label?-1:1).map(o=>{const f=v=>o.t.kind==='time'?v+' s':v;return[o.t.label,f(o.v),f(o.first),o.n,fmtD(o.t.date)]}),['left','right','right','right','left'])}
  // ---------- sessions ----------
- if(sess.length){doc.addPage();pageHead();H2('Session log',sess.length+' sessions');
-  table(['Date','Focus','Drills','Min','Effort'],[24,44,82,14,14],sess.map(s=>[fmtD(s.date),s.focus||'-',(s.items||[]).map(itemName).join(', ')||'-',(s.items||[]).reduce((a,i)=>a+(+i.mins||0),0),s.effort?s.effort+'/5':'-']),['left','left','left','right','right']);
-  const notes=sess.filter(s=>s.went||s.work||s.homework||(s.pnotes&&s.pnotes[PID])).slice(-10).reverse();
-  if(notes.length){H2("Coach's notes",'most recent first');notes.forEach(s=>{const L=[];if(s.went)L.push(['Went well',s.went]);if(s.work)L.push(['Work on',s.work]);if(s.homework)L.push(['Homework',s.homework]);if(s.pnotes&&s.pnotes[PID])L.push(['For '+PL.name,s.pnotes[PID]]);
+ if(sess.length){doc.addPage();pageHead();H2('Session log',sess.length+' training days');
+  table(['Date','Focus','Drills','Min','Effort'],[24,44,82,14,14],sess.map(s=>{const it=(s.items||[]).map(itemName);const rd=recDrills(s.date).filter(n=>!it.includes(n));return[fmtD(s.date),s.focus||'-',it.concat(rd).join(', ')||'-',(s.items||[]).reduce((a,i)=>a+(+i.mins||0),0)||'-',s.effort?s.effort+'/5':'-']}),['left','left','left','right','right']);
+  const tn=dt=>yd.timed.filter(r=>(r.pid||P0())===PID&&r.date===dt&&r.note).map(r=>r.label+': '+r.note);const inotes=s=>(s.items||[]).filter(i=>i.notes).map(i=>itemName(i)+': '+i.notes).concat(tn(s.date));
+  const notes=sess.filter(s=>s.went||s.work||s.homework||(s.pnotes&&s.pnotes[PID])||inotes(s).length).slice(-12).reverse();
+  if(notes.length){H2("Coach's notes",'most recent first');notes.forEach(s=>{const L=[];if(s.went)L.push(['Went well',s.went]);if(s.work)L.push(['Work on',s.work]);if(s.homework)L.push(['Homework',s.homework]);if(s.pnotes&&s.pnotes[PID])L.push(['For '+PL.name,s.pnotes[PID]]);inotes(s).forEach(n=>L.push(['Drill note',n]));
    const wr=L.map(([a,b])=>[a,doc.splitTextToSize(pdfTxt(b),PW-2*M-58)]);const h=wr.reduce((a,w)=>a+w[1].length*4.2,0)+4;need(h+2);T(fmtD(s.date),M,y,{s:8.5,b:1});
    wr.forEach(([a,w])=>{T(a,M+26,y,{s:8,b:1,c:RP.mute});doc.setFont('helvetica','normal');doc.setFontSize(8.3);col(RP.ink);doc.text(w,M+54,y,{lineHeightFactor:4.2/(8.3*0.3528)});y+=w.length*4.2});y+=2.4;draw([238,236,244]);doc.line(M,y-1.6,PW-M,y-1.6);y+=1.4})}}
  // ---------- looking ahead ----------
@@ -3717,6 +3732,24 @@ R.reports=function(){const pg=$('#p-reports');archInit();const Y=curYear();FFP=F
   <label class="f" style="margin-top:12px"><span>Message from you at the top of the form (optional)</span><textarea oninput="S.formFocus=S.formFocus||{};(S.formFocus['${FFP}']=S.formFocus['${FFP}']||{}).note=this.value;save()" placeholder="For example: These sessions are for you, so tell me as much as you can.">${esc(f.note||'')}</textarea></label>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" onclick="shareForm('${FFP}')">📤 Send form link</button><button class="btn" onclick="window.open(formUrl('${FFP}'),'_blank','noopener')">Open the form</button></div></div>
  <div class="card" style="margin-top:16px"><h2>New season</h2><p class="muted small" style="margin-top:0">The app starts a fresh season on 1 January each year. The session log, shooting, timed results, Greenlight tests and "worked on" drills all reset, and the old year is kept safely for its report. Skill levels carry over as the starting point for the new year, so the ${Y} Report can show progress since January.</p></div>`};
+// Add an exported backup file into the archive for past years (never touches the current year)
+function importBackup(f){if(!f)return;const rd=new FileReader();rd.onload=()=>{let d;try{d=JSON.parse(rd.result)}catch(e){toast('That file is not a backup from this app');return}
+ if(!d||!d.v){toast('That file is not a backup from this app');return}
+ archInit();const Y=curYear();const bp=Array.isArray(d.players)&&d.players.length?d.players:[Object.assign({id:'isabella'},d.player||{})];const first=bp[0].id;
+ const mapId=id=>{const b=bp.find(x=>x.id===id)||bp[0];const m=S.players.find(p=>p.name.trim().toLowerCase()===String(b.name||'').trim().toLowerCase());return m?m.id:(b.id||P0())};
+ const n={sessions:0,shots:0,timed:0,gl:0};const years=new Set();
+ const fix=k=>x=>{if(k==='sessions')x.players=(Array.isArray(x.players)&&x.players.length?x.players:[first]).map(mapId);else if(k!=='gl')x.pid=mapId(x.pid||first);return x};
+ const add=(k,list)=>{(list||[]).forEach(r=>{const y=String(r&&r.date||'').slice(0,4);if(!/^\d{4}$/.test(y)||y>=Y)return;const A=S.arch[k][y]=S.arch[k][y]||[];if(A.some(o=>o.id===r.id))return;A.push(fix(k)(JSON.parse(JSON.stringify(r))));n[k]++;years.add(y)})};
+ ['sessions','shots','timed','gl'].forEach(k=>{add(k,d[k]);if(d.arch&&d.arch[k])Object.values(d.arch[k]).forEach(L=>add(k,L))});
+ const yrs=[...years];if(!yrs.length)yrs.push(String(+Y-1));
+ yrs.forEach(y=>{const sn=S.arch.snap[y]=S.arch.snap[y]||{taken:today(),drillsWorked:y==='2026'?W_STATIC.slice():[],players:[]};
+  bp.forEach(b=>{const id=mapId(b.id);const live=pById(id)||{};let e=sn.players.find(p=>p.id===id);if(!e){e={id,name:live.name||b.name,age:b.age||live.age,team:b.team||live.team,focus:b.focus||'',goals:b.goals||'',worked:[],skills:{}};sn.players.push(e)}
+   e.worked=[...new Set((e.worked||[]).concat(b.worked||[]))];const sk=b.skills||(bp.length===1?d.skills:null)||{};e.skills=e.skills||{};Object.entries(sk).forEach(([k,v])=>{e.skills[k]=Math.max(e.skills[k]||0,+v||0)});
+   if(!e.focus&&b.focus)e.focus=b.focus;if(!e.goals&&b.goals)e.goals=b.goals})});
+ save();const tot=n.sessions+n.shots+n.timed+n.gl;toast(tot?'Added to '+yrs.join(', ')+': '+n.sessions+' sessions, '+n.shots+' shot sets, '+n.timed+' timed results'+(n.gl?', '+n.gl+' Greenlight tests':''):'Worked on list and skills added. Everything else was already in the archive');R.reports()};rd.readAsText(f)}
+const _rRep=R.reports;R.reports=function(){_rRep();const pg=$('#p-reports');const cards=pg.querySelectorAll('.card');const last=cards[cards.length-1];
+ last.insertAdjacentHTML('beforebegin',`<div class="card" style="margin-top:16px"><h2>Add an old backup</h2><p class="muted small" style="margin-top:0">If some of last year's work is in a backup file (from Players &amp; data, Download backup), add it here. Anything dated in a past year goes into that year's archive and report. Records already there are skipped, and this year's data is never touched.</p>
+ <label class="btn" style="display:inline-block;cursor:pointer">📂 Choose backup file<input type="file" accept=".json,application/json" hidden onchange="importBackup(this.files[0]);this.value=''"></label></div>`)};
 
 const _pfProf2=PARTS.profile;PARTS.profile=s=>Object.assign(_pfProf2(s),{formFocus:s.formFocus||{}});
 const _apS=applyPartSeason;applyPartSeason=function(k,d){_apS(k,d);if(k==='profile'&&d&&d.formFocus)S.formFocus=d.formFocus};
