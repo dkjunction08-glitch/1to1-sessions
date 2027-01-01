@@ -109,12 +109,8 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:20px}
  <div id="blocks"></div>
 </section>
 
-<section class="card"><div class="sh"><div class="num">4</div><h2>Coach David's focus for you</h2></div><p class="hint">I'm also your team coach, so here are things from team training I'd like us to work on too. Tell me how you feel about each one.</p><div class="who">Player</div>
- <div id="focus"></div>
- <label class="f" style="margin-top:6px"><span>Anything else you want to tell me about these?</span><textarea name="focusNote"></textarea></label>
-</section>
 
-<section class="card"><div class="sh"><div class="num">5</div><h2>How you like to learn</h2></div><p class="hint">Everyone learns differently. This helps me coach you the right way.</p><div class="who">Player</div>
+<section class="card"><div class="sh"><div class="num">4</div><h2>How you like to learn</h2></div><p class="hint">Everyone learns differently. This helps me coach you the right way.</p><div class="who">Player</div>
  <div style="font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px">What helps you learn a new skill? Pick as many as you like</div>
  <div class="chips" style="margin-bottom:14px" data-multi="learn"></div>
  <div style="font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px">When you make a mistake, I'd like the coach to…</div>
@@ -125,7 +121,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:20px}
  <label class="f"><span>Anything else you want Coach David to know?</span><textarea name="extra"></textarea></label>
 </section>
 
-<section class="card"><div class="sh"><div class="num">6</div><h2>Parent or guardian</h2></div><p class="hint">Please fill this part in yourself.</p><div class="who">Parent / guardian</div>
+<section class="card"><div class="sh"><div class="num">5</div><h2>Parent or guardian</h2></div><p class="hint">Please fill this part in yourself.</p><div class="who">Parent / guardian</div>
  <div class="g2">
   <label class="f"><span>Your name *</span><input type="text" name="parent" id="parent" required></label>
   <label class="f"><span>Relationship to the player</span><input type="text" name="rel" placeholder="e.g. Mum, Dad"></label>
@@ -588,7 +584,7 @@ $('#blocks').innerHTML=BK.map(b=>`<div class="block" style="--c:${BLOCKS[b][1]}"
  <label class="prio"><input type="checkbox" name="p_${b}"> ⭐ This is one of my top priorities</label>
  <label class="f" style="margin:12px 0 0"><input type="text" name="n_${b}" placeholder="Anything else about ${BLOCKS[b][0].toLowerCase()}? (optional)"></label></div>`).join('');
 const FL=[];BK.forEach(b=>(FOCUS[b]||[]).forEach(s=>FL.push([b,s])));
-$('#focus').innerHTML=FL.map(([b,s],i)=>`<div class="focus" style="border-left:4px solid ${BLOCKS[b][1]}"><div class="b" style="color:${BLOCKS[b][1]}">${BLOCKS[b][0]}</div><div class="t">${esc(s)}</div><div class="chips">${OPTS.conf.map(v=>chip('f_'+i,v,'radio')).join('')}</div></div>`).join('')||'<p class="hint">No focus skills set.</p>';
+if($('#focus'))$('#focus').innerHTML=FL.map(([b,s],i)=>`<div class="focus" style="border-left:4px solid ${BLOCKS[b][1]}"><div class="b" style="color:${BLOCKS[b][1]}">${BLOCKS[b][0]}</div><div class="t">${esc(s)}</div><div class="chips">${OPTS.conf.map(v=>chip('f_'+i,v,'radio')).join('')}</div></div>`).join('')||'<p class="hint">No focus skills set.</p>';
 if(CFG.m){$('#coachMsg').hidden=false;$('#coachMsg').innerHTML='<b>From Coach David:</b> '+esc(CFG.m)}
 // saving
 function collect(){const fd=new FormData($('#F'));const o={};for(const [k,v] of fd.entries()){if(o[k]!==undefined){o[k]=[].concat(o[k],v)}else o[k]=v}return o}
@@ -597,7 +593,7 @@ let saveT;function persist(){clearTimeout(saveT);saveT=setTimeout(()=>{try{local
 try{const s=localStorage.getItem(KEY);if(s)restore(JSON.parse(s))}catch(e){}
 if(!$('#pname').value)$('#pname').value=CFG.n||'';if(!$('#pteam').value)$('#pteam').value=CFG.t||'Bedford Thunder';if(!$('#fdate').value)$('#fdate').value=new Date().toISOString().slice(0,10);
 $('#F').addEventListener('input',persist);$('#F').addEventListener('change',persist);
-function progress(){const o=collect();const keys=['name','age','year','height','weight','hand','playing','want','goal1','enjoy','hardest','proud','confGame','learn','mistake','morning','parent','pWant'].concat(BK.map(b=>'r_'+b)).concat(FL.map((x,i)=>'f_'+i));
+function progress(){const o=collect();const keys=['name','age','year','height','weight','hand','playing','want','goal1','enjoy','hardest','proud','confGame','learn','mistake','morning','parent','pWant'].concat(BK.map(b=>'r_'+b));
  const done=keys.filter(k=>o[k]&&String(o[k]).trim()).length;const p=Math.round(done/keys.length*100);$('#progBar').style.width=p+'%';$('#progTxt').textContent=p+'% done'}
 progress();
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3200)}
@@ -643,14 +639,10 @@ function buildPdf(){const o=collect();const arr=k=>[].concat(o[k]||[]).filter(Bo
   T(r?RATE[r-1][1]:'Not rated',PW-M-64,y+12,{s:7,c:MUTE});
   doc.setFont('helvetica','normal');doc.setFontSize(9);col(ws.length?INK:[170,166,184]);doc.text(wl,M+6,y+14);if(nl.length){col(MUTE);doc.text(nl,M+6,y+14+wl.length*4.4)}y+=h+4});
  // focus
- H2(4,"Coach David's focus",'Player');
- if(FL.length){const cw=[PW-2*M-62,30,32];need(10);fill([244,242,250]);doc.rect(M,y-4,PW-2*M,6.4,'F');T('SKILL',M+2,y,{s:6.5,b:1,c:MUTE});T('BLOCK',M+cw[0]+2,y,{s:6.5,b:1,c:MUTE});T('HOW I FEEL',PW-M-2,y,{s:6.5,b:1,a:'right',c:MUTE});y+=6;
-  FL.forEach(([b,s],i)=>{need(8);const v=o['f_'+i]||'-';T(s,M+2,y,{s:9});T(BLOCKS[b][0],M+cw[0]+2,y,{s:8.5,c:rgb(BLOCKS[b][1]).map(x=>Math.round(x*.72))});const vc=v==='Confident'?[22,150,100]:v==='Getting there'?[196,146,24]:v==='Not yet'?[200,60,60]:MUTE;T(v,PW-M-2,y,{s:9,b:1,a:'right',c:vc});y+=2.4;draw([238,236,244]);doc.line(M,y,PW-M,y);y+=4.4});y+=2}
- QA('Anything else about these',o.focusNote);
- H2(5,'How I like to learn','Player');
+ y+=5;H2(4,'How I like to learn','Player');
  QA('What helps me learn a new skill',arr('learn').join(', '));QA2([['When I make a mistake, I like the coach to',o.mistake],['6:30 in the morning',o.morning]]);
  QA('Anything that makes me nervous or worried',o.nervous);QA('Anything else for Coach David',o.extra);
- H2(6,'Parent or guardian','Parent');
+ H2(5,'Parent or guardian','Parent');
  QA2([['Name',o.parent],['Relationship',o.rel]]);QA2([['Mobile',o.phone],['Email',o.email]]);
  QA('What I would like my child to get from these sessions',o.pWant);QA("My child's strengths and where they could grow",o.pSee);
  QA('Safety and medical information',o.medical||'None given');QA2([['Emergency contact',o.emName],['Emergency number',o.emPhone]]);QA('Dates or commitments to plan around',o.dates);

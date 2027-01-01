@@ -370,7 +370,7 @@ body.clubon footer{display:none}
   <section class="page" id="p-skills"></section>
   <section class="page" id="p-reports"></section>
   <section class="page" id="p-settings"></section>
-  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 01 Jan 2027 12:59</footer>
+  <footer>Morning sessions training · saved on this device and synced to your Google Sheet · Build 01 Jan 2027 13:19</footer>
 </main>
 </div>
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
@@ -3711,13 +3711,11 @@ R.reports=function(){const pg=$('#p-reports');archInit();const Y=curYear();FFP=F
    return `<div class="card"><div class="ch"><h2>${y} Report</h2><span class="pill">Archived</span></div><p class="muted small" style="margin-top:0">The full review of ${y}: sessions, skills, shooting, timed personal bests, Greenlight and your notes.</p>
    <div class="row" style="gap:8px;flex-wrap:wrap">${pb(y,ids,names)}</div><div class="muted small" style="margin-top:10px">Archived: ${cnt('sessions',y)} sessions · ${cnt('shots',y)} shot sets · ${cnt('timed',y)} timed results · ${cnt('gl',y)} Greenlight tests</div></div>`}).join('')}
  </div>
- <div class="card" style="margin-top:16px"><div class="ch"><h2>Player form for families</h2><span class="muted small" id="ffCount">${ffCount(FFP)}</span></div>
-  <p class="muted small" style="margin-top:0">A form the player fills in on a phone with a parent: about them, what they want from the morning sessions, how they rate themselves in all six building blocks, and how they like to learn. It ends with a Download PDF button so the family can send it back to you on WhatsApp or email. Nothing they type is sent anywhere else.</p>
+ <div class="card" style="margin-top:16px"><div class="ch"><h2>Player form for families</h2></div>
+  <p class="muted small" style="margin-top:0">A form the player fills in on a phone with a parent: about them, what they want from the morning sessions, how they rate themselves in all six building blocks, how they like to learn, and a section for the parent. It ends with a Download PDF button so the family can send it back to you on WhatsApp or email. Nothing they type is sent anywhere else.</p>
   <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px">${S.players.map(x=>`<button class="btn sm ${x.id===FFP?'pri':''}" onclick="FFP='${x.id}';R.reports()">${esc(x.name)}</button>`).join('')}</div>
-  <h3 style="margin:6px 0 4px;font-size:14px">What you want ${esc(p.name)} to work on</h3><p class="muted small" style="margin-top:0">Tick the skills from your team training that you want on the form. They show as "Coach David's focus for you" and the player says how confident she feels with each one.</p>
-  <div class="ffgrid">${BK.map(b=>`<div class="ffb" style="--c:${BLOCKS[b].hex}"><b>${BLOCKS[b].n}</b>${SKILLS[b].map(s=>`<label><input type="checkbox" ${(f[b]||[]).includes(s)?'checked':''} onchange="ffToggle('${FFP}','${b}',${esc(JSON.stringify(s))},this.checked)"> ${esc(s)}</label>`).join('')}</div>`).join('')}</div>
   <label class="f" style="margin-top:12px"><span>Message from you at the top of the form (optional)</span><textarea oninput="S.formFocus=S.formFocus||{};(S.formFocus['${FFP}']=S.formFocus['${FFP}']||{}).note=this.value;save()" placeholder="For example: These sessions are for you, so tell me as much as you can.">${esc(f.note||'')}</textarea></label>
-  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" onclick="shareForm('${FFP}')">📤 Send form link</button><button class="btn" onclick="window.open(formUrl('${FFP}'),'_blank','noopener')">Open the form</button><button class="btn ghost" onclick="ffSuggest('${FFP}')">Suggest from skills tracker</button></div></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn pri" onclick="shareForm('${FFP}')">📤 Send form link</button><button class="btn" onclick="window.open(formUrl('${FFP}'),'_blank','noopener')">Open the form</button></div></div>
  <div class="card" style="margin-top:16px"><h2>New season</h2><p class="muted small" style="margin-top:0">The app starts a fresh season on 1 January each year. The session log, shooting, timed results, Greenlight tests and "worked on" drills all reset, and the old year is kept safely for its report. Skill levels carry over as the starting point for the new year, so the ${Y} Report can show progress since January.</p></div>`};
 
 const _pfProf2=PARTS.profile;PARTS.profile=s=>Object.assign(_pfProf2(s),{formFocus:s.formFocus||{}});
